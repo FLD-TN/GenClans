@@ -1,0 +1,15 @@
+# GenClans — perks.yml (§6)
+# Số thành viên của bang mới tạo (slot mặc định). GenPvP: không theo permission nữa,
+# Minh Chủ mua thêm slot bằng tiền (/clan nangcap), giá ở member-slots trong config.yml.
+default-max-members: 3
+member-limits: []
+
+# Số lớp hoa văn tối đa của clan flag, theo permission của người chỉnh flag
+default-banner-patterns: 6
+banner-patterns:
+  - permission: genclans.banner.6
+    amount: 6
+  - permission: genclans.banner.12
+    amount: 12
+  - permission: genclans.banner.16
+    amount: 16

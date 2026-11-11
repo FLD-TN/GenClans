@@ -1,0 +1,61 @@
+name: GenClans
+version: '${version}'
+main: com.dex.genclans.GenClansPlugin
+api-version: '1.21'
+author: Dex
+description: Clan plugin for the GenPvP server (clans, roles, clan chat, clan points)
+softdepend: [PlaceholderAPI, Vault, LuckPerms, ItemsAdder]
+
+commands:
+  clan:
+    description: Bang hội
+    usage: /clan help
+    aliases: [clans, c]
+  cc:
+    description: Chat bang hội
+    usage: /cc [tin nhắn]
+  ac:
+    description: Chat liên minh (bang hội và đồng minh)
+    usage: /ac <tin nhắn>
+    aliases: [allychat]
+  clanadmin:
+    description: Quản trị bang hội
+    usage: /clanadmin help
+    aliases: [clansadmin, ca]
+
+permissions:
+  genclans.use:
+    description: /clan
+    default: true
+  genclans.create:
+    description: Tạo clan
+    default: true
+  genclans.chat:
+    description: Chat bang hội (/cc, phím tắt !)
+    default: true
+  genclans.spy:
+    description: Xem chat của mọi bang (/clanadmin spy)
+    default: op
+  genclans.rename.bypasscooldown:
+    description: Đổi tên clan không chờ cooldown
+    default: op
+  genclans.admin.antialt:
+    description: Nhận cảnh báo chống farm kill (luật A / B)
+    default: op
+  genclans.antialt.bypass:
+    description: Không bị luật chống farm kill chặn
+    default: false
+  genclans.admin.shop:
+    description: Nút Chỉnh sửa trong Cửa hàng bang hội (thêm / sửa vật phẩm bán)
+    default: op
+  genclans.admin:
+    description: Mọi lệnh /clanadmin
+    default: op
+    children:
+      genclans.admin.shop: true
+      genclans.use: true
+      genclans.create: true
+      genclans.chat: true
+      genclans.spy: true
+      genclans.admin.antialt: true
+  # genclans.members.* và genclans.banner.* nằm trong perks.yml, không cần khai báo

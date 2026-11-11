@@ -1,0 +1,67 @@
+package com.dex.genclans.config;
+
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * GenPvP settings of {@code config.yml} (GenClans 0.1.0): alliances and member slots. Every key has a default in
+ * code, so an older config.yml keeps working after a jar update.
+ *
+ * @param allyMax            allied clans per clan
+ * @param allyRequestSeconds how long an alliance request waits for an answer
+ * @param allyPvp            whether members of allied clans may damage each other
+ * @param allyChatShortcut   chat prefix that sends to the alliance chat ("" = off)
+ * @param slotPrices         member slots -> price in Vault money to reach that number (e.g. 4 -> 100M)
+ */
+public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, String allyChatShortcut,
+                          String allyChatFormat, Map<Integer, Double> slotPrices) {
+
+    public static GenSettings from(YamlConfiguration y) {
+        int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
+        int request = (int) Math.max(10, YamlFiles.integer(y, "ally.request-seconds", 300));
+        boolean pvp = YamlFiles.bool(y, "ally.pvp", false);
+        String shortcut = YamlFiles.string(y, "ally.chat-shortcut", "@");
+        String format = YamlFiles.string(y, "ally.chat-format",
+                "&#7FDBFFLiên minh &8| %clan% %role_color%%player%&8: &f%message%");
+        Map<Integer, Double> prices = new TreeMap<>();
+        // the server's file first, else the bundled defaults (getConfigurationSection alone would return an empty
+        // section created from the defaults, without their keys)
+        String path = "member-slots.prices";
+        ConfigurationSection s = y.contains(path, true) ? y.getConfigurationSection(path)
+                : y.getDefaults() == null ? null : y.getDefaults().getConfigurationSection(path);
+        if (s == null) {
+            prices.put(4, 100_000_000d);
+            prices.put(5, 100_000_000_000d);
+        } else {
+            for (String key : s.getKeys(false)) {
+                try {
+                    int slots = Integer.parseInt(key.trim());
+                    // get(key) also reads the bundled defaults; getDouble(key, def) would not
+                    Object value = s.get(key);
+                    double price = value instanceof Number n ? n.doubleValue() : -1;
+                    if (slots > 0 && price >= 0) prices.put(slots, price);
+                } catch (NumberFormatException ignored) {
+                    // not a number: skipped
+                }
+            }
+        }
+        return new GenSettings(max, request, pvp, shortcut, format, Collections.unmodifiableMap(prices));
+    }
+
+    /** The highest number of slots that can be bought, or {@code current} when nothing is for sale. */
+    public int maxSlots(int current) {
+        int max = current;
+        for (int slots : slotPrices.keySet()) max = Math.max(max, slots);
+        return max;
+    }
+
+    /** Price of the next slot after {@code current}, {@code -1} when the clan is already at the top. */
+    public double nextSlotPrice(int current) {
+        Double price = slotPrices.get(current + 1);
+        return price == null ? -1 : price;
+    }
+}

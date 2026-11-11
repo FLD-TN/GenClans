@@ -1,0 +1,95 @@
+# GenClans - menus/clan-allies.yml: liên minh của bang hội (/clan ally, nút Liên minh trong /clan)
+# Layout: X = bang đồng minh (hoặc lời mời liên minh), I = thông tin, F = đổi chế độ xem,
+# A = cách mời liên minh, P / N = trang, B = quay lại, . = ô trống
+# Minh Chủ và Phó Bang mới chấp nhận / từ chối / huỷ liên minh; thành viên khác chỉ xem.
+
+# Không sửa dòng này (xem giải thích trong menus/clan-detail.yml)
+text-version: 2
+
+title: 'Liên minh | %view%'
+rows: 5
+
+layout:
+  - '.........'
+  - '.XXXXXXX.'
+  - '.XXXXXXX.'
+  - '.........'
+  - 'B..PIN.FA'
+
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: '&e'
+
+view-allies: 'Đồng minh'
+view-requests: 'Lời mời đang chờ'
+empty-description: 'Chưa có mô tả.'
+unlimited: 'Không giới hạn'
+
+# Bang đồng minh. Placeholder của bang: %clan% %key% %members% %max_members% %leader% %score% %rank%
+ally-item:
+  name: '%clan%'
+  lore:
+    - '&#BFC7D5Bang đồng minh'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Minh Chủ: &f%leader%'
+    - '&7• Thành viên: &f%members%&7/&f%max_members%'
+  # Thêm vào khi người xem là Minh Chủ / Phó Bang
+  lore-manage:
+    - ''
+    - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
+
+# Lời mời liên minh gửi tới bang mình. Thêm %expiry%
+request-item:
+  name: '%clan%'
+  lore:
+    - '&#BFC7D5Muốn liên minh với bang của bạn'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Minh Chủ: &f%leader%'
+    - '&7• Thành viên: &f%members%&7/&f%max_members%'
+    - '&7• Hết hạn sau: &e%expiry%'
+  lore-manage:
+    - ''
+    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+    - '&8[&#FF8A8AChuột phải để từ chối&8]'
+
+items:
+  I:
+    material: BOOK
+    name: '&#7FDBFFLiên minh'
+    lore:
+      - '&#BFC7D5Đồng minh không đánh nhau được,'
+      - '&#BFC7D5không phá đồ của nhau và'
+      - '&#BFC7D5chat chung bằng &f/ac'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đồng minh: &f%count%&7/&f%max%'
+      - '&7• Lời mời đang chờ: &f%requests%'
+  F:
+    material: COMPASS
+    name: '&#FFD166Đổi chế độ xem'
+    lore:
+      - '&#BFC7D5Chuyển sang: &f%view%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đổi&8]'
+  A:
+    material: WRITABLE_BOOK
+    name: '&#7CFC9AMời liên minh'
+    lore:
+      - '&#BFC7D5Gửi lời mời tới bang khác'
+      - '&#BFC7D5bằng lệnh &f/clan ally <mã bang>'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'
+  P:
+    material: ARROW
+    name: '&#FFD166Trang trước'
+    lore: []
+  N:
+    material: ARROW
+    name: '&#FFD166Trang sau'
+    lore: []
+  B:
+    material: BARRIER
+    name: '&#FF8A8AQuay lại'
+    lore: []
