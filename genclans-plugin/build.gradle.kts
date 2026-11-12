@@ -12,6 +12,8 @@ dependencies {
     compileOnly("me.clip:placeholderapi:2.11.6")
     // Vault economy: buying member slots (GenClans 0.1.0)
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { isTransitive = false }
+    // GenCore API: the Clan group of the main menu (GenCore stays optional at runtime)
+    compileOnly("com.dex:gencore:0.2.0") { isTransitive = false }
     // LuckPerms API (§6); only hook/LuckPermsHook imports it, LuckPerms stays optional at runtime
     compileOnly("net.luckperms:api:5.4")
 

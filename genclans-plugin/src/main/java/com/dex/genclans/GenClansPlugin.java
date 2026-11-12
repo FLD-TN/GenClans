@@ -79,6 +79,7 @@ public final class GenClansPlugin extends JavaPlugin {
     private com.dex.genclans.command.GenActions genActions;
     private com.dex.genclans.hook.VaultEconomy economy;
     private com.dex.genclans.vault.ClanVault clanVault;
+    private Object clanTabs;
     private final com.dex.genclans.item.ItemCodec itemCodec = com.dex.genclans.item.ItemCodec.PAPER;
     private final IconGlyphs iconGlyphs = new IconGlyphs(System::currentTimeMillis);
     private ItemsAdderHook itemsAdder;
@@ -215,6 +216,10 @@ public final class GenClansPlugin extends JavaPlugin {
             points.cleanup();
         }, 6_000L, 6_000L);
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) registerPlaceholders();
+        // after every plugin is enabled: GenCore may load after GenClans
+        getServer().getScheduler().runTask(this, () -> {
+            if (Bukkit.getPluginManager().isPluginEnabled("GenCore")) hookGenCore();
+        });
         for (Player p : Bukkit.getOnlinePlayers()) {
             manager.onJoin(p.getUniqueId());
             playerSettings.load(p.getUniqueId());
@@ -230,6 +235,16 @@ public final class GenClansPlugin extends JavaPlugin {
             else getLogger().info("Hooked into Vault: member slots are bought with money");
         } catch (Throwable t) {
             getLogger().log(Level.WARNING, "Could not hook into Vault, member slots cannot be bought", t);
+        }
+    }
+
+    /** Separate method: GenCore classes are only loaded when GenCore is installed (Clan group of the main menu). */
+    private void hookGenCore() {
+        try {
+            clanTabs = com.dex.genclans.gencore.ClanTabs.register(this);
+            getLogger().info("Hooked into GenCore: clan tabs added to the main menu");
+        } catch (Throwable t) {
+            getLogger().log(Level.WARNING, "Could not add the clan tabs to GenCore's menu", t);
         }
     }
 
@@ -311,6 +326,13 @@ public final class GenClansPlugin extends JavaPlugin {
             luckPermsHook = null;
         }
         if (clanVault != null) clanVault.saveAll();
+        if (clanTabs != null) {
+            try {
+                ((com.dex.genclans.gencore.ClanTabs) clanTabs).unregister();
+            } catch (Throwable ignored) {
+                // GenCore already gone
+            }
+        }
         if (killEvents != null) killEvents.stop();
         if (killFeedback != null) killFeedback.close();
         getServer().getServicesManager().unregisterAll(this);

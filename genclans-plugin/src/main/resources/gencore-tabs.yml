@@ -1,0 +1,237 @@
+# GenClans - gencore-tabs.yml: nhóm Clan trong menu tổng của GenCore (item ở slot 9).
+# Chỉ dùng khi có GenCore. group = id nhóm trong menu.yml của GenCore.
+group: clan
+
+roles:
+  MinhChu: '&#FFD166Minh Chủ'
+  PhoBang: '&#7FDBFFPhó Bang'
+  ThanhVien: '&#7CFC9AThành Viên'
+
+no-clan:
+  material: BARRIER
+  name: '&#FF8A8AChưa có clan'
+  lore:
+    - '&#BFC7D5Tạo hoặc vào clan ở tab Clan'
+
+tabs:
+  info:
+    title: 'Clan'
+    material: WHITE_BANNER
+    name: '&#7FDBFFClan'
+    # %clan%
+    lore:
+      - '&7• Clan: %clan%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  members:
+    title: 'Thành viên'
+    material: PLAYER_HEAD
+    name: '&#7CFC9AThành viên'
+    # %members% %slots%
+    lore:
+      - '&7• Thành viên: &f%members%&7/&f%slots%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  allies:
+    title: 'Liên minh'
+    material: TOTEM_OF_UNDYING
+    name: '&#7FDBFFLiên minh'
+    # %allies% %max% %requests%
+    lore:
+      - '&7• Đồng minh: &f%allies%&7/&f%max%'
+      - '&7• Lời mời chờ: &f%requests%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  slots:
+    title: 'Nâng slot'
+    material: EXPERIENCE_BOTTLE
+    name: '&#FFB86BNâng slot thành viên'
+    lore:
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  vault:
+    title: 'Kho clan'
+    material: BARREL
+    name: '&#C8A27AKho clan'
+    lore:
+      - '&#BFC7D5Rương chung của cả clan'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  top:
+    title: 'Danh sách clan'
+    material: SPYGLASS
+    name: '&#FFD166Danh sách clan'
+    lore:
+      - '&#BFC7D5Xem các clan khác'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+
+info:
+  on: '&#FF8A8ABật'
+  off: '&#7CFC9ATắt'
+  no-description: '&7Chưa có mô tả'
+  # %clan% %key% %leader% %members% %slots% %allies% %points% %pvp% %description%
+  clan:
+    material: WHITE_BANNER
+    name: '%clan%'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Mã clan: &f%key%'
+      - '&7• Minh Chủ: &f%leader%'
+      - '&7• Thành viên: &f%members%&7/&f%slots%'
+      - '&7• Đồng minh: &f%allies%'
+      - '&7• Danh Vọng: &e%points%'
+      - '&7• PvP trong clan: %pvp%'
+      - '&7• Mô tả: &f%description%'
+  rename:
+    material: NAME_TAG
+    name: '&#FFD166Đổi tên clan'
+    lore:
+      - '&8[&#7CFC9AChuột trái để nhập tên mới&8]'
+  description:
+    material: WRITABLE_BOOK
+    name: '&#FFD166Đổi mô tả'
+    lore:
+      - '&8[&#7CFC9AChuột trái để nhập mô tả&8]'
+  # %pvp%
+  pvp:
+    material: IRON_SWORD
+    name: '&#FF8A8APvP trong clan'
+    lore:
+      - '&7• Hiện tại: %pvp%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đổi&8]'
+  icon:
+    material: SHIELD
+    name: '&#C3A6FFIcon clan'
+    lore:
+      - '&8[&#7CFC9AChuột trái để chọn&8]'
+  flag:
+    material: LOOM
+    name: '&#C3A6FFCờ clan'
+    lore:
+      - '&8[&#7CFC9AChuột trái để thiết kế&8]'
+  history:
+    material: BOOK
+    name: '&#BFC7D5Lịch sử clan'
+    lore:
+      - '&#BFC7D5Hoạt động 30 ngày gần nhất'
+      - ''
+      - '&8[&#7CFC9AChuột trái để xem&8]'
+  chat:
+    material: PAPER
+    name: '&#BFC7D5Chat'
+    lore:
+      - '&7• Chat clan: &f/cc <tin nhắn> &7hoặc &f!'
+      - '&7• Chat liên minh: &f/ac <tin nhắn> &7hoặc &f@'
+  leave:
+    material: OAK_DOOR
+    name: '&#FF8A8ARời clan'
+    lore:
+      - '&8[&#FF8A8AShift + chuột trái để rời&8]'
+  disband:
+    material: TNT
+    name: '&#FF8A8AGiải tán clan'
+    lore:
+      - '&#BFC7D5Toàn bộ thành viên sẽ rời clan'
+      - ''
+      - '&8[&#FF8A8AShift + chuột trái để giải tán&8]'
+  create:
+    material: WHITE_BANNER
+    name: '&#7CFC9ATạo clan'
+    lore:
+      - '&#BFC7D5Clan mới có 3 slot thành viên'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhập tên clan&8]'
+  list:
+    material: SPYGLASS
+    name: '&#FFD166Danh sách clan'
+    lore:
+      - '&8[&#7CFC9AChuột trái để xem&8]'
+  # %clan% %inviter%
+  invite:
+    material: PAPER
+    name: '&#FFD166Lời mời từ %clan%'
+    lore:
+      - '&7• Người mời: &f%inviter%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để vào clan&8]'
+      - '&8[&#FF8A8AChuột phải để từ chối&8]'
+
+members:
+  name: '&f%player%'
+  online: '&#7CFC9AĐang online'
+  offline: '&7Offline'
+  # %role% %points% %status%
+  lore:
+    - '&7• Vai trò: %role%'
+    - '&7• Danh Vọng góp: &e%points%'
+    - '&7• %status%'
+  lore-leader:
+    - ''
+    - '&8[&#7CFC9AChuột trái để lên Phó Bang&8]'
+    - '&8[&#7FDBFFChuột phải để về Thành Viên&8]'
+    - '&8[&#FFD166Shift + chuột trái để chuyển Minh Chủ&8]'
+    - '&8[&#FF8A8AShift + chuột phải để kick&8]'
+  lore-kick:
+    - ''
+    - '&8[&#FF8A8AShift + chuột phải để kick&8]'
+  # %pending%
+  invite:
+    material: LIME_DYE
+    name: '&#7CFC9AMời người chơi'
+    lore:
+      - '&8[&#7CFC9AChuột trái để nhập tên&8]'
+  pending:
+    material: PAPER
+    name: '&#FFD166Lời mời đang chờ: &f%pending%'
+    lore:
+      - '&8[&#7CFC9AChuột trái để xem&8]'
+
+allies:
+  # %leader% %members% %slots%
+  lore:
+    - '&#BFC7D5Đồng minh'
+    - ''
+    - '&7• Minh Chủ: &f%leader%'
+    - '&7• Thành viên: &f%members%&7/&f%slots%'
+  lore-manage:
+    - ''
+    - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
+  # %leader% %members%
+  request-lore:
+    - '&#BFC7D5Muốn liên minh với clan bạn'
+    - ''
+    - '&7• Minh Chủ: &f%leader%'
+    - '&7• Thành viên: &f%members%'
+  request-manage:
+    - ''
+    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+    - '&8[&#FF8A8AChuột phải để từ chối&8]'
+  # %max%
+  invite:
+    material: WRITABLE_BOOK
+    name: '&#7CFC9AMời liên minh'
+    lore:
+      - '&#BFC7D5Tối đa %max% đồng minh'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'
+
+slots:
+  # %slots% %next% %max% %price%
+  buy:
+    material: EXPERIENCE_BOTTLE
+    name: '&#FFB86BNâng lên %next% slot'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Slot hiện tại: &f%slots%&7/&f%max%'
+      - '&7• Giá: &a%price%'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Chỉ Minh Chủ được nâng'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
+  max:
+    material: LIME_DYE
+    name: '&#7CFC9AĐã tối đa slot'
+    lore:
+      - '&7• Slot: &f%slots%'
