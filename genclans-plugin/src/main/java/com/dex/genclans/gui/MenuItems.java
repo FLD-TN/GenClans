@@ -81,7 +81,14 @@ public final class MenuItems {
             }
         }
         meta.addItemFlags(ItemFlag.values());
-        if (head != null && meta instanceof SkullMeta skull) skull.setOwningPlayer(head);
+        if (head != null && meta instanceof SkullMeta skull) {
+            try {
+                // GenCore remembers skins (no Mojang lookup on every redraw: HTTP 429 on offline servers)
+                com.dex.gencore.util.Heads.owner(skull, head.getUniqueId(), head.getName());
+            } catch (NoClassDefFoundError noGenCore) {
+                skull.setOwningPlayer(head);
+            }
+        }
         item.setItemMeta(meta);
         return item;
     }
