@@ -1646,6 +1646,7 @@ help:
   - '&e/clan ally [mã bang] &7- Liên minh (accept / deny / remove <mã>)'
   - '&e/ac <tin nhắn> &7- Chat với bang và đồng minh'
   - '&e/clan nangcap &7- Nâng slot thành viên (Minh Chủ)'
+  - '&e/clan kho &7- Kho chung của clan'
   - '&e/clan icons &7- Chọn icon bang hội'
   - '&e/clan lichsu &7- Lịch sử bang hội'
   - '&e/clan info [mã|người] &7- Thông tin bang hội'

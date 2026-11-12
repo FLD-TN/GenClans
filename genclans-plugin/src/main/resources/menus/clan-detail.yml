@@ -17,7 +17,7 @@ layout:
   - 'XXXXXXXXX'
   - 'XXXXXXXXX'
   - 'XXXXXXXXX'
-  - 'YUA.I.GSL'
+  - 'YUAKI.GSL'
 
 filler:
   material: GRAY_STAINED_GLASS_PANE
@@ -105,6 +105,13 @@ items:
       - ''
       - '&#FFD166Thông tin:'
       - '&7• Đồng minh: &f%count%&7/&f%max%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  K:
+    material: BARREL
+    name: '&#C8A27AKho clan'
+    lore:
+      - '&#BFC7D5Rương chung của cả clan'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   U:

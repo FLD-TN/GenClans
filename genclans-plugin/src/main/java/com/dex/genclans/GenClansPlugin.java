@@ -78,6 +78,7 @@ public final class GenClansPlugin extends JavaPlugin {
     private com.dex.genclans.clan.AllyService allies;
     private com.dex.genclans.command.GenActions genActions;
     private com.dex.genclans.hook.VaultEconomy economy;
+    private com.dex.genclans.vault.ClanVault clanVault;
     private final com.dex.genclans.item.ItemCodec itemCodec = com.dex.genclans.item.ItemCodec.PAPER;
     private final IconGlyphs iconGlyphs = new IconGlyphs(System::currentTimeMillis);
     private ItemsAdderHook itemsAdder;
@@ -185,6 +186,9 @@ public final class GenClansPlugin extends JavaPlugin {
         adminCommand = new ClanAdminCommand(this);
         genActions = new com.dex.genclans.command.GenActions(this);
         command("ac", new com.dex.genclans.command.AllyChatCommand(this));
+        clanVault = new com.dex.genclans.vault.ClanVault(this);
+        getServer().getPluginManager().registerEvents(clanVault, this);
+        getServer().getScheduler().runTaskTimer(this, clanVault::saveAll, 1200L, 1200L);
         command("clan", new ClanCommand(this));
         command("cc", new ClanChatCommand(this));
         command("clanadmin", adminCommand);
@@ -306,6 +310,7 @@ public final class GenClansPlugin extends JavaPlugin {
             }
             luckPermsHook = null;
         }
+        if (clanVault != null) clanVault.saveAll();
         if (killEvents != null) killEvents.stop();
         if (killFeedback != null) killFeedback.close();
         getServer().getServicesManager().unregisterAll(this);
@@ -418,6 +423,10 @@ public final class GenClansPlugin extends JavaPlugin {
 
     public com.dex.genclans.clan.AllyService allies() {
         return allies;
+    }
+
+    public com.dex.genclans.vault.ClanVault clanVault() {
+        return clanVault;
     }
 
     public com.dex.genclans.command.GenActions genActions() {

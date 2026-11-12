@@ -113,3 +113,8 @@ member-slots:
   prices:
     4: 100000000
     5: 100000000000
+
+# Kho chung của clan (/clan kho): số hàng (1-6) và tiêu đề (%clan% = tên clan)
+vault:
+  rows: 6
+  title: 'Kho clan | %clan%'

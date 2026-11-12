@@ -18,7 +18,8 @@ import java.util.TreeMap;
  * @param slotPrices         member slots -> price in Vault money to reach that number (e.g. 4 -> 100M)
  */
 public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, String allyChatShortcut,
-                          String allyChatFormat, Map<Integer, Double> slotPrices) {
+                          String allyChatFormat, Map<Integer, Double> slotPrices, int vaultRows,
+                          String vaultTitle) {
 
     public static GenSettings from(YamlConfiguration y) {
         int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
@@ -49,7 +50,8 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
                 }
             }
         }
-        return new GenSettings(max, request, pvp, shortcut, format, Collections.unmodifiableMap(prices));
+        return new GenSettings(max, request, pvp, shortcut, format, Collections.unmodifiableMap(prices),
+                (int) YamlFiles.integer(y, "vault.rows", 6), YamlFiles.string(y, "vault.title", "Kho clan | %clan%"));
     }
 
     /** The highest number of slots that can be bought, or {@code current} when nothing is for sale. */

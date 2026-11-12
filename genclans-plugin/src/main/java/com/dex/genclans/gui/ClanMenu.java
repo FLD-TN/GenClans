@@ -72,6 +72,7 @@ public final class ClanMenu extends PagedMenu {
         placeStatic('L', click -> plugin.guis().openList(viewer));
         place('I', infoItem(snap), null);
         placeStatic('A', click -> plugin.guis().openSettings(viewer));
+        placeStatic('K', click -> plugin.clanVault().open(viewer));
         placeStatic('Y', click -> new AllyMenu(plugin, viewer).open(),
                 "count", clan.allies().size(), "max", plugin.genSettings().allyMax());
         int slots = clan.maxMembers();

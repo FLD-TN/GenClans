@@ -25,7 +25,7 @@ public final class ClanCommand implements TabExecutor {
 
     static final List<String> SUBCOMMANDS = List.of("create", "disband", "invite", "uninvite", "accept", "deny",
             "invites", "leave", "kick", "setrole", "promote", "demote", "transfer", "rename", "description", "flag",
-            "pvp", "chat", "settings", "icons", "ally", "nangcap", "lichsu", "info", "list", "top", "help");
+            "pvp", "chat", "settings", "icons", "ally", "nangcap", "kho", "lichsu", "info", "list", "top", "help");
 
     private final GenClansPlugin plugin;
 
@@ -135,6 +135,7 @@ public final class ClanCommand implements TabExecutor {
             }
             case "ally", "lienminh" -> ally(p, args);
             case "nangcap", "upgrade" -> plugin.genActions().upgradeSlots(p);
+            case "kho", "vault" -> plugin.clanVault().open(p);
             default -> plugin.messages().send(p, "unknown-command");
         }
         return true;
