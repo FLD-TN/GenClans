@@ -126,20 +126,20 @@ items:
       - '&#FF5555&l(!)&r&#FF5555 giải tán được bang hội!'
 
 # Trạng thái bật / tắt: dòng đang chọn có màu, dòng còn lại màu xám
-pvp-on-enabled: '&#00FF00&l•&r&#00FF00 Bật'
-pvp-on-disabled: '&#AAAAAA&l•&r&#AAAAAA Bật'
-pvp-off-enabled: '&#AAAAAA&l•&r&#AAAAAA Tắt'
-pvp-off-disabled: '&#FF4127&l•&r&#FF4127 Tắt'
+pvp-on-enabled: '&#00FF00⬩ Bật'
+pvp-on-disabled: '&#AAAAAA⬩ Bật'
+pvp-off-enabled: '&#AAAAAA⬩ Tắt'
+pvp-off-disabled: '&#FF4127⬩ Tắt'
 
-chat-on-enabled: '&#00FF00&l•&r&#00FF00 Bật'
-chat-on-disabled: '&#AAAAAA&l•&r&#AAAAAA Bật'
-chat-off-enabled: '&#AAAAAA&l•&r&#AAAAAA Tắt'
-chat-off-disabled: '&#FF4127&l•&r&#FF4127 Tắt'
+chat-on-enabled: '&#00FF00⬩ Bật'
+chat-on-disabled: '&#AAAAAA⬩ Bật'
+chat-off-enabled: '&#AAAAAA⬩ Tắt'
+chat-off-disabled: '&#FF4127⬩ Tắt'
 
-sound-on-enabled: '&#00FF00&l•&r&#00FF00 Bật'
-sound-on-disabled: '&#AAAAAA&l•&r&#AAAAAA Bật'
-sound-off-enabled: '&#AAAAAA&l•&r&#AAAAAA Tắt'
-sound-off-disabled: '&#FF4127&l•&r&#FF4127 Tắt'
+sound-on-enabled: '&#00FF00⬩ Bật'
+sound-on-disabled: '&#AAAAAA⬩ Bật'
+sound-off-enabled: '&#AAAAAA⬩ Tắt'
+sound-off-disabled: '&#FF4127⬩ Tắt'
 
 # Lore của O: mỗi vai trò (từ roles.yml) gồm role-lines, %role% (tên vai trò theo gui-color, kể cả gradient)
 # %color% %display% %key%, rồi các dòng description

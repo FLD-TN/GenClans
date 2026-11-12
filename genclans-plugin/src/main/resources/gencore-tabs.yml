@@ -34,9 +34,9 @@ tabs:
       - '&fand leadership status for your team.'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C&l•&r&#FFD24C &fView member list'
-      - '&#FFD24C&l•&r&#FFD24C &fCheck points contributed'
-      - '&#FFD24C&l•&r&#FFD24C &fOpen & upgrade team vault'
+      - '&#FFD24C⬩ &fView member list'
+      - '&#FFD24C⬩ &fCheck points contributed'
+      - '&#FFD24C⬩ &fOpen & upgrade team vault'
       - ''
       - '&eClick to view members'
   shop:
@@ -48,9 +48,9 @@ tabs:
       - '&fyour team.'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C&l•&r&#FFD24C &fMember slots'
-      - '&#FFD24C&l•&r&#FFD24C &fVault rows'
-      - '&#FFD24C&l•&r&#FFD24C &fTeam icon & banner'
+      - '&#FFD24C⬩ &fMember slots'
+      - '&#FFD24C⬩ &fVault rows'
+      - '&#FFD24C⬩ &fTeam icon & banner'
       - ''
       - '&eClick to open the team shop'
   manage:
@@ -64,9 +64,9 @@ tabs:
       - '&fmanage alliances.'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C&l•&r&#FFD24C &fTeam settings'
-      - '&#FFD24C&l•&r&#FFD24C &fAlliances &7(%requests% requests)'
-      - '&#FFD24C&l•&r&#FFD24C &fToggle friendly fire'
+      - '&#FFD24C⬩ &fTeam settings'
+      - '&#FFD24C⬩ &fAlliances &7(%requests% requests)'
+      - '&#FFD24C⬩ &fToggle friendly fire'
       - ''
       - '&eClick to view'
   logs:
@@ -78,9 +78,9 @@ tabs:
       - '&fView recent events and changes.'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C&l•&r&#FFD24C &fActivity feed'
-      - '&#FFD24C&l•&r&#FFD24C &fJoin/leave & role changes'
-      - '&#FFD24C&l•&r&#FFD24C &fVault & alliance changes'
+      - '&#FFD24C⬩ &fActivity feed'
+      - '&#FFD24C⬩ &fJoin/leave & role changes'
+      - '&#FFD24C⬩ &fVault & alliance changes'
       - ''
       - '&eClick to open logs'
 
@@ -90,21 +90,21 @@ overview:
   name: '&#55FFFFTeam Overview &7(%clan%&7)'
   lore:
     - '&#FFD24CLeadership'
-    - '&#FFD24C&l•&r&#FFD24C &fLeader: %leader%'
-    - '&#FFD24C&l•&r&#FFD24C &fCo-Leaders: %vices%'
+    - '&#FFD24C⬩ &fLeader: %leader%'
+    - '&#FFD24C⬩ &fCo-Leaders: %vices%'
     - ''
     - '&#FFD24CPerformance'
-    - '&#FFD24C&l•&r&#FFD24C &fKills: %kills%'
-    - '&#FFD24C&l•&r&#FFD24C &fDeaths: %deaths%'
+    - '&#FFD24C⬩ &fKills: %kills%'
+    - '&#FFD24C⬩ &fDeaths: %deaths%'
     - ''
     - '&#FFD24CLeaderboard'
-    - '&#FFD24C&l•&r&#FFD24C &fPosition: &e%position%'
-    - '&#FFD24C&l•&r&#FFD24C &fPoints: &#FF6EC7%points%'
+    - '&#FFD24C⬩ &fPosition: &e%position%'
+    - '&#FFD24C⬩ &fPoints: &#FF6EC7%points%'
     - ''
     - '&#FFD24CMembers'
-    - '&#FFD24C&l•&r&#FFD24C &fOnline: %online%'
-    - '&#FFD24C&l•&r&#FFD24C &fOffline: %offline%'
-    - '&#FFD24C&l•&r&#FFD24C &fCapacity: %members%/%slots%'
+    - '&#FFD24C⬩ &fOnline: %online%'
+    - '&#FFD24C⬩ &fOffline: %offline%'
+    - '&#FFD24C⬩ &fCapacity: %members%/%slots%'
 
 member:
   name: '&e%player%'
@@ -114,10 +114,10 @@ member:
   lore:
     - '&7%role% &8- %status%'
     - ''
-    - '&#FFD24C&l•&r&#FFD24C &fK/D: %kills%/%deaths% &7(%kd% KDR)'
-    - '&#FFD24C&l•&r&#FFD24C &fPoints Contributed: &#FF6EC7%points%'
-    - '&#FFD24C&l•&r&#FFD24C &fKillstreak: %streak%'
-    - '&#FFD24C&l•&r&#FFD24C &fHighest Killstreak: %highest%'
+    - '&#FFD24C⬩ &fK/D: %kills%/%deaths% &7(%kd% KDR)'
+    - '&#FFD24C⬩ &fPoints Contributed: &#FF6EC7%points%'
+    - '&#FFD24C⬩ &fKillstreak: %streak%'
+    - '&#FFD24C⬩ &fHighest Killstreak: %highest%'
   lore-manage:
     - ''
     - '&eShift Click to manage this player'
@@ -194,7 +194,7 @@ vault:
     - '&fYou can purchase more Vault Rows'
     - '&ffor &e%price% Xu &feach.'
     - ''
-    - '&#FFD24C&l•&r&#FFD24C &fVault Rows: %rows%/%max%'
+    - '&#FFD24C⬩ &fVault Rows: %rows%/%max%'
     - ''
     - '&eLeft Click to open'
     - '&eRight Click to upgrade'
@@ -254,15 +254,15 @@ slots:
     lore:
       - '&fRaise your member limit.'
       - ''
-      - '&#FFD24C&l•&r&#FFD24C &fSlots: %slots% > %next%'
-      - '&#FFD24C&l•&r&#FFD24C &fPrice: &a%price%'
+      - '&#FFD24C⬩ &fSlots: %slots% > %next%'
+      - '&#FFD24C⬩ &fPrice: &a%price%'
       - ''
       - '&eClick to purchase'
   max:
     material: EXPERIENCE_BOTTLE
     name: '&#55FF55Member Slots'
     lore:
-      - '&#FFD24C&l•&r&#FFD24C &fSlots: %slots% &7(max)'
+      - '&#FFD24C⬩ &fSlots: %slots% &7(max)'
 
 vault-rows:
   # %rows% %max% %price%
@@ -272,15 +272,15 @@ vault-rows:
     lore:
       - '&fMore rows for the team vault.'
       - ''
-      - '&#FFD24C&l•&r&#FFD24C &fRows: %rows%/%max%'
-      - '&#FFD24C&l•&r&#FFD24C &fPrice: &e%price% Xu'
+      - '&#FFD24C⬩ &fRows: %rows%/%max%'
+      - '&#FFD24C⬩ &fPrice: &e%price% Xu'
       - ''
       - '&eClick to purchase'
   max:
     material: BARREL
     name: '&#C8A27AVault Rows'
     lore:
-      - '&#FFD24C&l•&r&#FFD24C &fRows: %rows%/%max% &7(max)'
+      - '&#FFD24C⬩ &fRows: %rows%/%max% &7(max)'
 
 icon:
   material: SHIELD

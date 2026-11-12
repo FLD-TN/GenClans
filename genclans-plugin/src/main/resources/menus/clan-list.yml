@@ -76,8 +76,8 @@ your-clan-button:
     - '&#FFFFFFQuản lý bang hội của bạn'
   enchantment-glint: true
 
-sort-active-prefix: '&#55FFFF&l•&r&#55FFFF '
-sort-inactive-prefix: '&#FFFFFF&l•&r&#FFFFFF '
+sort-active-prefix: '&#55FFFF⬩ '
+sort-inactive-prefix: '&#FFFFFF⬩ '
 
 sort-labels:
   score: 'Danh Vọng'
