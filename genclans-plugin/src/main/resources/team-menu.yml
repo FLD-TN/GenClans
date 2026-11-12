@@ -95,8 +95,8 @@ tabs:
       - '&#FFD24C▸ &eClick to open logs'
   cosmetics:
     title: 'Team Cosmetics'
-    # Pika: head cầu vồng - thêm texture: '<base64>' và material: PLAYER_HEAD nếu muốn
-    material: CAKE
+    material: PLAYER_HEAD
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjc4NDRhNWI3NGYzNDEwMzk1NjBmMjgwZGIxZmNkZjgzNmUzYjZhNDhkYzJhMDkzNTE5Mzc2MjY5NzdlMWMyIn19fQ=='
     name: '&#D8184DTeam Cosmetics'
     lore:
       - ''
