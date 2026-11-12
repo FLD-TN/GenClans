@@ -334,9 +334,9 @@ prompt-create:
     enabled: true
     text:
       - '&#FFC700Nhập tên bang hội vào khung chat (có thể kèm mã màu):'
-      - '&#AAAAAA  ● &#FFFFFF%min%–%max% ký tự chữ (được dùng tiếng Việt có dấu, số, khoảng trắng)'
-      - '&#AAAAAA  ● &#FFFFFFCác mã màu được hỗ trợ: &c&&c&#FFFFFF, &#FF5555&&#FF5555&#FFFFFF, &#FF5555&&x&&F&&F&&5&&5&&5&&5&#FFFFFF, <#FF5555>\<#FF5555>'
-      - '&#AAAAAA  ● &#FFFFFFTham khảo mã màu tại: <click:open_url:''https://www.birdflop.com/resources/rgb/''><hover:show_text:''Bấm để mở trang web''>&#55FFFF&nhttps://www.birdflop.com/resources/rgb/</hover></click>'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFF%min%–%max% ký tự chữ (được dùng tiếng Việt có dấu, số, khoảng trắng)'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFCác mã màu được hỗ trợ: &c&&c&#FFFFFF, &#FF5555&&#FF5555&#FFFFFF, &#FF5555&&x&&F&&F&&5&&5&&5&&5&#FFFFFF, <#FF5555>\<#FF5555>'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFTham khảo mã màu tại: <click:open_url:''https://www.birdflop.com/resources/rgb/''><hover:show_text:''Bấm để mở trang web''>&#55FFFF&nhttps://www.birdflop.com/resources/rgb/</hover></click>'
       - '&#AAAAAA  Gõ &e"cancel" &#AAAAAAđể huỷ. Tự huỷ sau &e%timeout% &#AAAAAAgiây.'
   actionbar:
     enabled: true
@@ -347,10 +347,10 @@ prompt-rename:
     enabled: true
     text:
       - '&#FFC700Nhập tên mới cho bang hội (cùng quy tắc như lúc tạo):'
-      - '&#AAAAAA  ● &#FFFFFFChỉ đổi màu: không tính thời gian chờ'
-      - '&#AAAAAA  ● &#FFFFFFĐổi chữ: chờ &e%cooldown% &#FFFFFFgiữa hai lần đổi'
-      - '&#AAAAAA  ● &#FFFFFFTên hiện tại: %clan% &#AAAAAA(mã bang hội &b%key%&#AAAAAA)'
-      - '&#AAAAAA  ● &#FFFFFFTham khảo mã màu tại: <click:open_url:''https://www.birdflop.com/resources/rgb/''><hover:show_text:''Bấm để mở trang web''>&#55FFFF&nhttps://www.birdflop.com/resources/rgb/</hover></click>'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFChỉ đổi màu: không tính thời gian chờ'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFĐổi chữ: chờ &e%cooldown% &#FFFFFFgiữa hai lần đổi'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFTên hiện tại: %clan% &#AAAAAA(mã bang hội &b%key%&#AAAAAA)'
+      - '&#AAAAAA  &l•&r&#AAAAAA &#FFFFFFTham khảo mã màu tại: <click:open_url:''https://www.birdflop.com/resources/rgb/''><hover:show_text:''Bấm để mở trang web''>&#55FFFF&nhttps://www.birdflop.com/resources/rgb/</hover></click>'
       - '&#AAAAAA  Gõ &e"cancel" &#AAAAAAđể huỷ. Tự huỷ sau &e%timeout% &#AAAAAAgiây.'
   actionbar:
     enabled: true

@@ -53,8 +53,8 @@ items:
       - '%sort_size%'
       - '%sort_name%'
 
-sort-active-prefix: '&#55FFFF● '
-sort-inactive-prefix: '&#FFFFFF● '
+sort-active-prefix: '&#55FFFF&l•&r&#55FFFF '
+sort-inactive-prefix: '&#FFFFFF&l•&r&#FFFFFF '
 
 sort-labels:
   score: 'Danh Vọng'
