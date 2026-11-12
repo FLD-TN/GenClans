@@ -323,7 +323,7 @@ public final class ClanTabs {
                 });
             }
             pane.content(5, ClanTabs.this.icon("list", Material.SPYGLASS), click ->
-                    closed(viewer, () -> plugin.guis().openList(viewer)));
+                    pane.openTab("team-top"));
         }
     }
 
@@ -368,15 +368,6 @@ public final class ClanTabs {
             pane.content(11, ClanTabs.this.icon(rows >= maxRows() ? "vault-rows.max" : "vault-rows.buy", Material.BARREL,
                     "rows", rows, "max", maxRows(), "price", cfg.longValue("vault.row-price-xu", 250)), click -> {
                 if (click == ClickType.LEFT) askRow(viewer, c, pane);
-            });
-            pane.content(13, ClanTabs.this.icon("icon", Material.SHIELD), click ->
-                    closed(viewer, () -> plugin.guis().openIcons(viewer)));
-            pane.content(15, ClanTabs.this.icon("banner", Material.LOOM), click -> {
-                if (!plugin.manager().can(c, me, RolePermission.EDIT_FLAG)) {
-                    plugin.messages().send(viewer, "error-no-permission");
-                    return;
-                }
-                closed(viewer, () -> plugin.guis().openFlag(viewer));
             });
         }
     }
@@ -463,7 +454,7 @@ public final class ClanTabs {
                     plugin.genSettings().allyMax()), click -> closed(viewer, () ->
                     plugin.messages().send(viewer, "ally-how-to", "max", plugin.genSettings().allyMax())));
             pane.footer(2, ClanTabs.this.icon("settings.list", Material.SPYGLASS), click ->
-                    closed(viewer, () -> plugin.guis().openList(viewer)));
+                    pane.openTab("team-top"));
         }
     }
 

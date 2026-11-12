@@ -153,7 +153,7 @@ public final class ClanCommand implements TabExecutor {
             return;
         }
         if (args.length < 2) {
-            new com.dex.genclans.gui.AllyMenu(plugin, p).open();
+            if (!com.dex.genclans.gencore.MainMenu.open(p, "team-manage")) new com.dex.genclans.gui.AllyMenu(plugin, p).open();
             return;
         }
         String action = args[1].toLowerCase(Locale.ROOT);

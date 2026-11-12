@@ -80,12 +80,30 @@ public final class ConfirmMenu extends LayoutMenu {
             return this;
         }
 
+        private String text(String path) {
+            var menu = plugin.menus().menu("confirm");
+            return menu == null ? path : menu.getString(path, path);
+        }
+
         public Request onCancel(Runnable onCancel) {
             this.onCancel = onCancel;
             return this;
         }
 
         public void open(Runnable onConfirm) {
+            // GenPvP: GenCore's "Are you sure?" (what = action label, target = the player or the clan)
+            String what = text("action-labels." + action);
+            Object target = null;
+            for (int i = 0; i + 1 < placeholders.length; i += 2) {
+                if ("player".equals(placeholders[i])) target = placeholders[i + 1];
+            }
+            for (int i = 0; target == null && i + 1 < placeholders.length; i += 2) {
+                if ("clan".equals(placeholders[i])) target = placeholders[i + 1];
+            }
+            if (com.dex.genclans.gencore.MainMenu.confirm(plugin, viewer, what,
+                    com.dex.genclans.gencore.MainMenu.legacy(target), onConfirm, onCancel)) {
+                return;
+            }
             new ConfirmMenu(plugin, viewer, action, icon, head, extraLore, onConfirm, onCancel, placeholders).open();
         }
     }

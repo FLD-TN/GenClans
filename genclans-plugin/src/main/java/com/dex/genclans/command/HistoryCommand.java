@@ -28,7 +28,7 @@ public final class HistoryCommand implements ClanAdminCommand.SubCommand {
             return;
         }
         ClanData clan = ClanTarget.resolve(plugin, sender, ClanTarget.CLAN, args[1]);
-        if (clan != null) new ClanHistoryMenu(plugin, p, clan.uuid(), true).open();
+        if (clan != null && !com.dex.genclans.gencore.MainMenu.open(p, "team-logs")) new ClanHistoryMenu(plugin, p, clan.uuid(), true).open();
     }
 
     @Override

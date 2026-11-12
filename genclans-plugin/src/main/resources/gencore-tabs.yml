@@ -50,7 +50,6 @@ tabs:
       - '&#FF6EC7Features:'
       - '&#FFD24C⬩ &fMember slots'
       - '&#FFD24C⬩ &fVault rows'
-      - '&#FFD24C⬩ &fTeam icon & banner'
       - ''
       - '&eClick to open the team shop'
   manage:
@@ -281,22 +280,6 @@ vault-rows:
     name: '&#C8A27AVault Rows'
     lore:
       - '&#FFD24C⬩ &fRows: %rows%/%max% &7(max)'
-
-icon:
-  material: SHIELD
-  name: '&#B57BFFTeam Icon'
-  lore:
-    - '&fThe icon shown next to your team.'
-    - ''
-    - '&eClick to choose'
-
-banner:
-  material: LOOM
-  name: '&#B57BFFTeam Banner'
-  lore:
-    - '&fDesign the banner of your team.'
-    - ''
-    - '&eClick to view!'
 
 settings:
   on: '&cON'
