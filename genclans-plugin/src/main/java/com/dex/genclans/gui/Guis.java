@@ -40,7 +40,7 @@ public final class Guis {
 
     /** Preview of a clan; {@code back} reopens the menu it came from. */
     public void openPreview(Player p, ClanSnapshot clan, Runnable back) {
-        if (com.dex.genclans.gencore.MainMenu.open(p, "team-top")) return;
+        if (com.dex.genclans.gencore.MainMenu.preview(plugin, p, clan.uuid())) return;
         new PreviewMenu(plugin, p, clan.uuid(), back).open();
     }
 

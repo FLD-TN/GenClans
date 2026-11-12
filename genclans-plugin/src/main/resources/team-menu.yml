@@ -1,0 +1,621 @@
+# GenClans - team-menu.yml: nhóm Team trong menu tổng của GenCore (item ở slot 9), bố cục + màu theo Pika.
+# (Thay cho gencore-tabs.yml cũ - file cũ không còn dùng, có thể xoá.)
+# Chỉ dùng khi có GenCore. group = id nhóm trong menu.yml của GenCore. Chữ tạm tiếng Anh (sửa tự do).
+# Ô đánh số 0-53 như menu tổng. Head có texture: thêm  texture: '<base64 Value>'  (material: PLAYER_HEAD).
+group: team
+
+roles:
+  MinhChu: '&#FADD5DLeader'
+  PhoBang: '&#55D8FFCo-Leader'
+  ThanhVien: '&#8ED13AMember'
+
+none: 'None'
+
+# Kho clan: bắt đầu start-rows hàng, mua thêm từng hàng bằng Xu (Pika: 250 Gold / hàng), tối đa vault.rows của config.yml
+vault:
+  start-rows: 1
+  row-price-xu: 35
+  # tên món trong hộp xác nhận
+  confirm-item: '&#00D19EVault Row'
+  # %rows%
+  bought: '&#7CFC9A✔ Kho clan giờ có %rows% hàng'
+  # Ô 39 (Team Members). %rows% %max% %price%
+  material: CHEST
+  name: '&#00D19ETeam Vault'
+  lore:
+    - '&7/clan kho'
+    - ''
+    - '&fStore valuable items that can be'
+    - '&faccessed by your fellow team'
+    - '&fmembers.'
+    - ''
+    - ' &fYou can purchase more &#00D19EVault'
+    - ' &#00D19ERows &ffor &#FFA800%price% Xu &feach.'
+    - ''
+    - '&#00D19E⬩ &fVault Rows: &#00D19E%rows%/%max%'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to open'
+    - '&#FFD24C▸ &eRight Click to upgrade'
+
+no-clan:
+  material: BARRIER
+  name: '&cYou are not in a team'
+  lore:
+    - '&fCreate or join one in Team Members.'
+
+# Icon cột trái (ô 0, 9, 18, 27 của nhóm Team)
+tabs:
+  members:
+    title: 'Team Members'
+    material: WHITE_BANNER
+    name: '&#FF6C6CTeam Members'
+    lore:
+      - ''
+      - '&fManage members, roles, contributions'
+      - '&fand leadership status for your team.'
+      - ''
+      - '&#FF6C6CFeatures:'
+      - '&#FF6C6C⬩ &fView member list'
+      - '&#FF6C6C⬩ &fCheck points contributed'
+      - '&#FF6C6C⬩ &fOpen & upgrade team vault'
+      - ''
+      - '&#FFD24C▸ &eClick to view members'
+  manage:
+    # tiêu đề menu theo tab con đang mở
+    title-shop: 'Team Shop'
+    title-management: 'Team Management'
+    material: REPEATER
+    name: '&#53D4FFTeam Upgrades & Management'
+    lore:
+      - ''
+      - '&fUpgrade your team to become even stronger!'
+      - '&fAdjust internal permissions and'
+      - '&fconfigure team management options.'
+      - ''
+      - '&#53D4FFFeatures:'
+      - '&#53D4FF⬩ &fUpgrade your team'
+      - '&#53D4FF⬩ &fManage team permissions'
+      - '&#53D4FF⬩ &fToggle core settings'
+      - ''
+      - '&#FFD24C▸ &eClick to view'
+  logs:
+    title: 'Team Logs'
+    material: BOOK
+    name: '&#DB9BFFTeam Logs'
+    lore:
+      - ''
+      - '&fTrack the actions of your team.'
+      - '&fView recent events and changes.'
+      - ''
+      - '&#DB9BFFFeatures:'
+      - '&#DB9BFF⬩ &fActivity feed'
+      - '&#DB9BFF⬩ &fJoin/leave & role changes'
+      - '&#DB9BFF⬩ &fContributions & payouts'
+      - ''
+      - '&#FFD24C▸ &eClick to open logs'
+  cosmetics:
+    title: 'Team Cosmetics'
+    # Pika: head cầu vồng - thêm texture: '<base64>' và material: PLAYER_HEAD nếu muốn
+    material: CAKE
+    name: '&#D8184DTeam Cosmetics'
+    lore:
+      - ''
+      - '&fPersonalize your team''s look'
+      - '&fwith unique and stylish cosmetics!'
+      - ''
+      - '&#D8184DFeatures:'
+      - '&#D8184D⬩ &fTag Colors'
+      - '&#D8184D⬩ &fTag Bracket Colors'
+      - '&#D8184D⬩ &fBanners'
+      - ''
+      - '&#FFD24C▸ &eClick to view team cosmetics'
+
+# ------------------------------------------------------------------ Team Members
+# Ô 5: head chủ clan. %clan% %leader% %vices% %kills% %deaths% %position% %trophies% %points% %online% %offline%
+# %members% %slots%  (Position / Points = Weekly Top của GenEvents; Trophies = số lần vào top payout)
+overview:
+  name: '&#55D8FFTeam Overview &#B6B2B5&o(%clan%)'
+  lore:
+    - ''
+    - '&#FADD5DLeadership'
+    - '&#FADD5D⬩ &fLeader: %leader%'
+    - '&#FADD5D⬩ &fCo-Leaders: %vices%'
+    - ''
+    - '&#7BC812Performance'
+    - '&#7BC812⬩ &fKills: &#8ED13A%kills%'
+    - '&#7BC812⬩ &fDeaths: &#FF7575%deaths%'
+    - ''
+    - '&#B4F85ALeaderboard'
+    - '&#B4F85A⬩ &fPosition: &#E04848#%position%'
+    - '&#B4F85A⬩ &fTrophies: &#EFC060⚱ %trophies%'
+    - '&#B4F85A⬩ &fPoints: &#FF6EC7✦ %points%'
+    - ''
+    - '&#6BDEFFMembers'
+    - '&#6BDEFF⬩ &fOnline: &#8ED13A%online%&f/%members%'
+    - '&#6BDEFF⬩ &fOffline: &#FF7575%offline%'
+    - '&#6BDEFF⬩ &fCapacity: %members%/%slots%'
+
+# Ô 21-25: thành viên (chủ clan luôn ô đầu, ô trống = kính xám)
+member:
+  name: '&#5FE0E0%player%'
+  # %role% %kd% %kills% %deaths% %points% %streak% %highest%
+  lore:
+    - ''
+    - '&#53C7C6⬩ &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(%kd% KDR)'
+    - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
+    - '&#53C7C6⬩ &fKillstreak: &e%streak%'
+    - '&#53C7C6⬩ &fHighest Killstreak: &#8ED13A%highest%'
+  lore-manage:
+    - ''
+    - '&#FFD24C▸ &eShift Click to manage this player'
+
+# Shift click một thành viên: ô 5 head, 21 lên phó, 22 xuống thành viên, 23 chuyển chủ, 25 kick, 48 quay lại
+manage:
+  name: '&#5FE0E0%player%'
+  # %role% %kd% %points%
+  lore:
+    - ''
+    - '&#53C7C6⬩ &fRole: %role%'
+    - '&#53C7C6⬩ &fKDR: %kd%'
+    - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
+  promote:
+    material: LIME_DYE
+    name: '&#8ED13APromote to Co-Leader'
+    lore:
+      - ''
+      - '&#FFD24C▸ &eClick to promote'
+  demote:
+    material: ORANGE_DYE
+    name: '&#FFA800Demote to Member'
+    lore:
+      - ''
+      - '&#FFD24C▸ &eClick to demote'
+  transfer:
+    material: GOLDEN_HELMET
+    name: '&#FADD5DTransfer Leadership'
+    lore:
+      - ''
+      - '&fMake this player the team leader.'
+      - ''
+      - '&#FF7575▸ Shift + Left Click to transfer'
+  kick:
+    material: BARRIER
+    name: '&#FF7575Kick Player'
+    lore:
+      - ''
+      - '&#FF7575▸ Shift + Right Click to kick'
+  back:
+    material: ARROW
+    name: '&#FF7575Back'
+    lore:
+      - '&7Back to Team Members'
+
+# Đang xem team khác (/clan info <team>, bấm một team trong Team Top): ô 48
+back-to-top:
+  material: ARROW
+  name: '&#FF7575Back'
+  lore:
+    - '&7Back to Team Top'
+
+# Ô 43. %status% %remaining%
+shield:
+  material: SHIELD
+  name: '&#FFA800Raid Shield'
+  active: '&#8ED13AACTIVE'
+  inactive: '&#FF5555INACTIVE'
+  lore:
+    - '&7/shield'
+    - ''
+    - '&fActivate a Raid Shield, which will'
+    - '&fprotect all of your claimed cubes'
+    - '&ffor a short amount of time.'
+    - ''
+    - '&7▪ &fShield Status: %status%'
+    - '&7▪ &fShield Remaining: &#FFA800%remaining%'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to open'
+
+# Ô 42: mở tab shop có beacon hồi sinh của clan
+beacon:
+  tab: 'shop:utility+turrets'
+  material: BEACON
+  name: '&#43D843Team Respawn Beacon'
+  lore:
+    - '&7/genshop'
+    - ''
+    - '&fSet a team respawn location'
+    - '&fby placing a Team Respawn Beacon.'
+    - ''
+    - '&fTeam members respawn at the beacon'
+    - '&fwhile it stands.'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to open shop'
+
+# Ô 41: mở tab shop có lõi cube
+cores:
+  tab: 'shop:utility+turrets'
+  material: SEA_LANTERN
+  name: '&#E02A2ATeam Cube Cores'
+  lore:
+    - '&7/genshop'
+    - ''
+    - '&fClaim a chunk cube (16x16x16)'
+    - '&ffor your team, allowing you to'
+    - '&fplace generators and build'
+    - '&fyour base!'
+    - ''
+    - '&fYou should protect your core'
+    - '&fas enemies can raid your base,'
+    - '&fopen your chests and steal your'
+    - '&fgens once they have broken it.'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to open shop'
+
+# Chưa có clan: ô 5 tạo clan, ô 21-25 lời mời
+create:
+  material: WHITE_BANNER
+  name: '&#8ED13ACreate a Team'
+  lore:
+    - ''
+    - '&fA new team starts with 3 member slots.'
+    - ''
+    - '&#FFD24C▸ &eClick to type a name'
+# %clan% %inviter%
+invite-from:
+  material: PAPER
+  name: '&#FADD5DInvite from %clan%'
+  lore:
+    - ''
+    - '&#FADD5D⬩ &fInvited by: %inviter%'
+    - ''
+    - '&#FFD24C▸ &eLeft Click to join'
+    - '&#FF7575▸ Right Click to deny'
+
+# ------------------------------------------------------------------ Team Upgrades & Management
+# Tab con ở hàng đầu (ô 2, 3), hàng 2 (ô 11-17) kính xám, kính xanh lá dưới tab con đang mở
+sub-tabs:
+  shop:
+    material: CRAFTER
+    name: '&#FFC94ATeam Shop'
+    lore:
+      - ''
+      - '&fUpgrade your team to unlock new'
+      - '&ffeatures, making you even stronger.'
+      - ''
+      - '&#FFC94AFeatures:'
+      - '&#FFC94A⬩ &fTeam Member Slots'
+      - ''
+      - '&#FFD24C▸ &eClick to view shop'
+  management:
+    material: REPEATER
+    name: '&#53D4FFTeam Managment'
+    lore:
+      - ''
+      - '&fAdjust internal permissions and'
+      - '&fconfigure team management options.'
+      - ''
+      - '&#53D4FFFeatures:'
+      - '&#53D4FF⬩ &fManage team permissions'
+      - '&#53D4FF⬩ &fToggle core settings'
+      - ''
+      - '&#FFD24C▸ &eClick to configure settings'
+
+# Ô 50 (cả 2 tab con)
+information:
+  material: BOOK
+  name: '&#FFA800Information'
+  lore:
+    - ''
+    - '&fHere you can buy useful upgrades'
+    - '&fand perks for your team!'
+    - ''
+    - '&7▪ &#FCFB6A/clan info <team> &f- View info about a team.'
+    - '&7▪ &#FCFB6A/clan ally <team> &f- Ally another team.'
+    - '&7▪ &#FCFB6A/clan leave &f- Leave your current team.'
+    - '&7▪ &#FCFB6A/clan settings &f- Edit team settings.'
+    - '&7▪ &#FCFB6A/clan invite <player> &f- Invite a player to the team.'
+    - '&7▪ &#FCFB6A/clan kick <player> &f- Kick a player from the team.'
+    - '&7▪ &#FCFB6A/clan list &f- View all teams.'
+    - '&7▪ &#FCFB6A/clan kho &f- Open the team vault.'
+    - '&7▪ &#FCFB6A/clan lichsu &f- View the team logs.'
+    - '&7▪ &#FCFB6A/clan pvp &f- Toggle team friendly fire.'
+    - '&7▪ &#FCFB6A/cc <message> &f- Team chat.'
+    - '&7▪ &#FCFB6A/ac <message> &f- Ally chat.'
+    - '&7▪ &#FCFB6A/shield &f- Open the raid shield.'
+
+# Ô 32 (Team Shop): +1 thành viên. %extra% %price% %balance%
+slots:
+  material: BLAST_FURNACE
+  name: '&f+1 &#FFCC4DTeam Member Slot'
+  confirm-item: '&#FFCC4D+1 Team Member Slot'
+  poor-message: '&#FF6B6B✘ Bạn không đủ tiền để mua thêm slot'
+  lore:
+    - ''
+    - '&fIncrease your team'
+    - '&fmember limit by +1'
+    - ''
+    - '&#FFCC4DInformation:'
+    - '&#FFCC4D⬩ &fMax extra slots: &e%extra%'
+    - ''
+    - '&#FFCC4DCosts:'
+    - '&#FFCC4D⬩ &fCosts: &a%price%'
+    - '&#FFCC4D⬩ &fBalance: &a%balance%'
+    - ''
+  lore-buy:
+    - '&#FFD24C▸ &eClick to purchase'
+  lore-poor:
+    - '&#FF5555✘ Cannot Afford!'
+  lore-max:
+    - '&#8ED13A✔ Max slots reached!'
+
+# Tab con Team Management: hàng 3 (ô 20-26) cài đặt, hàng 4 (29-35) đồng minh, hàng 5 (38-44) lời mời liên minh
+settings:
+  on: '&#FF5555ON'
+  off: '&#8ED13AOFF'
+  no-description: '&7No description'
+  # %clan% %key% %description% %pvp% %allies% %max%
+  info:
+    material: WHITE_BANNER
+    name: '%clan%'
+    lore:
+      - ''
+      - '&#53D4FF⬩ &fTag: %key%'
+      - '&#53D4FF⬩ &fDescription: %description%'
+      - '&#53D4FF⬩ &fFriendly Fire: %pvp%'
+      - '&#53D4FF⬩ &fAllies: %allies%/%max%'
+  rename:
+    material: NAME_TAG
+    name: '&#53D4FFRename Team'
+    lore:
+      - ''
+      - '&#FFD24C▸ &eClick to type a new name'
+  description:
+    material: WRITABLE_BOOK
+    name: '&#53D4FFChange Description'
+    lore:
+      - ''
+      - '&#FFD24C▸ &eClick to type a description'
+  # %pvp%
+  pvp:
+    material: IRON_SWORD
+    name: '&#53D4FFFriendly Fire'
+    lore:
+      - ''
+      - '&#53D4FF⬩ &fCurrently: %pvp%'
+      - ''
+      - '&#FFD24C▸ &eClick to toggle'
+  chat:
+    material: PAPER
+    name: '&#53D4FFChat'
+    lore:
+      - ''
+      - '&#53D4FF⬩ &fTeam chat: &#FCFB6A/cc <message> &for &#FCFB6A!'
+      - '&#53D4FF⬩ &fAlly chat: &#FCFB6A/ac <message> &for &#FCFB6A@'
+  leave:
+    material: OAK_DOOR
+    name: '&#FF7575Leave Team'
+    lore:
+      - ''
+      - '&#FF7575▸ Shift + Left Click to leave'
+  disband:
+    material: TNT
+    name: '&#FF7575Disband Team'
+    lore:
+      - ''
+      - '&fEvery member will leave the team.'
+      - ''
+      - '&#FF7575▸ Shift + Left Click to disband'
+
+allies:
+  # %leader% %members% %slots%
+  lore:
+    - '&7Ally'
+    - ''
+    - '&#53D4FF⬩ &fLeader: %leader%'
+    - '&#53D4FF⬩ &fMembers: %members%/%slots%'
+  lore-manage:
+    - ''
+    - '&#FF7575▸ Shift + Right Click to end the alliance'
+  # %leader% %members%
+  request-lore:
+    - '&7Alliance request'
+    - ''
+    - '&#53D4FF⬩ &fLeader: %leader%'
+    - '&#53D4FF⬩ &fMembers: %members%'
+  request-manage:
+    - ''
+    - '&#FFD24C▸ &eLeft Click to accept'
+    - '&#FF7575▸ Right Click to deny'
+  # %max%
+  invite:
+    material: TOTEM_OF_UNDYING
+    name: '&#53D4FFAlliances'
+    lore:
+      - ''
+      - '&fAllies cannot hurt each other and'
+      - '&fshare an ally chat. Max: %max%'
+      - ''
+      - '&#FFD24C▸ &eClick to see how to ally'
+
+# ------------------------------------------------------------------ Team Logs
+logs:
+  loading:
+    material: CLOCK
+    name: '&7Loading...'
+    lore: []
+  empty:
+    material: BARRIER
+    name: '&#FF7575No logs yet'
+    lore: []
+  filter:
+    name: '&#DB9BFFLogs Filter'
+    lore-top:
+      - ''
+      - '&fFilter and refine which logs are shown.'
+      - ''
+    line: '&7- %name%'
+    line-selected: '&#DB9BFF> %name%'
+    all: 'All Logs'
+    lore-bottom:
+      - ''
+      - '&#FFD24C▸ &eClick to cycle filters'
+  # Bộ lọc: name + types (tên loại lịch sử của GenClans)
+  filters:
+    joins: { name: 'Team Joins', types: [JOIN] }
+    leaves: { name: 'Team Leaves', types: [LEAVE] }
+    kicks: { name: 'Member Kicks', types: [KICK, KICK_OVER_LIMIT] }
+    roles: { name: 'Promotions & Demotions', types: [ROLE, LEADER] }
+    vault: { name: 'Vault Changes', types: [VAULT_WITHDRAW, VAULT_USE, VAULT_GIVE, VAULT_REMOVE] }
+    allies: { name: 'Alliances', types: [ALLY_ADD, ALLY_REMOVE] }
+    team: { name: 'Team Changes', types: [CREATE, RENAME, ICON, PVP, SLOT_UPGRADE] }
+
+# ------------------------------------------------------------------ Team Cosmetics
+# Ô 5 thông tin, 21 màu tag, 22 màu ngoặc, 24 kiểu ngoặc, 25 banner. Bấm một mục: các lựa chọn ở ô 20-26, 29-35,
+# 38-44, ô 48 quay lại. Chủ clan + phó chọn, miễn phí. Kết quả: %genclans_tag% (TAB, chat, scoreboard).
+cosmetics:
+  # %tag%
+  info:
+    material: BOOK
+    name: '&#D8184DTeam Cosmetics'
+    lore:
+      - ''
+      - '&fYour team tag: %tag%'
+      - ''
+      - '&fThe leader and co-leaders can'
+      - '&fchange the look of the tag.'
+  back:
+    material: ARROW
+    name: '&#FF7575Back'
+    lore:
+      - '&7Back to Team Cosmetics'
+  # mỗi lựa chọn: %name% %preview%
+  option:
+    name: '%name%'
+    lore:
+      - ''
+      - '&fPreview: %preview%'
+      - ''
+    selected:
+      - '&#8ED13A✔ Selected'
+    click:
+      - '&#FFD24C▸ &eClick to select'
+    no-permission:
+      - '&#FF7575✘ Only the leader and co-leaders'
+      - '&#FF7575can change this'
+  # %count%
+  tag-color:
+    material: NAME_TAG
+    name: '&#F4B234Team Tag Color'
+    lore:
+      - '&7Category'
+      - ''
+      - '&fBrowse %count% tag colors'
+      - '&ffor your team!'
+      - ''
+      - '&#FFD24C▸ &eClick to view!'
+    default: white
+    options:
+      white: { name: '&fWhite', color: '&f', material: WHITE_DYE }
+      light-gray: { name: '&7Light Gray', color: '&7', material: LIGHT_GRAY_DYE }
+      gray: { name: '&8Gray', color: '&8', material: GRAY_DYE }
+      red: { name: '&cRed', color: '&c', material: RED_DYE }
+      dark-red: { name: '&4Dark Red', color: '&4', material: RED_DYE }
+      gold: { name: '&6Gold', color: '&6', material: ORANGE_DYE }
+      yellow: { name: '&eYellow', color: '&e', material: YELLOW_DYE }
+      green: { name: '&aGreen', color: '&a', material: LIME_DYE }
+      dark-green: { name: '&2Dark Green', color: '&2', material: GREEN_DYE }
+      aqua: { name: '&bAqua', color: '&b', material: LIGHT_BLUE_DYE }
+      dark-aqua: { name: '&3Dark Aqua', color: '&3', material: CYAN_DYE }
+      blue: { name: '&9Blue', color: '&9', material: BLUE_DYE }
+      dark-blue: { name: '&1Dark Blue', color: '&1', material: BLUE_DYE }
+      pink: { name: '&dPink', color: '&d', material: PINK_DYE }
+      purple: { name: '&5Purple', color: '&5', material: PURPLE_DYE }
+      rose: { name: '&#FF6EC7Rose', color: '&#FF6EC7', material: PINK_DYE }
+      orange: { name: '&#FFA800Orange', color: '&#FFA800', material: ORANGE_DYE }
+      lime: { name: '&#B4F85ALime', color: '&#B4F85A', material: LIME_DYE }
+      sky: { name: '&#6BDEFFSky', color: '&#6BDEFF', material: LIGHT_BLUE_DYE }
+      lavender: { name: '&#DB9BFFLavender', color: '&#DB9BFF', material: MAGENTA_DYE }
+      mint: { name: '&#3EF0B0Mint', color: '&#3EF0B0', material: CYAN_DYE }
+  bracket-color:
+    material: REDSTONE
+    name: '&#F4B234Team Tag Bracket Color'
+    lore:
+      - '&7Category'
+      - ''
+      - '&fBrowse %count% tag bracket'
+      - '&fcolors for your team!'
+      - ''
+      - '&#FFD24C▸ &eClick to view!'
+    default: gray
+    options:
+      gray: { name: '&8Gray', color: '&8', material: GRAY_DYE }
+      white: { name: '&fWhite', color: '&f', material: WHITE_DYE }
+      light-gray: { name: '&7Light Gray', color: '&7', material: LIGHT_GRAY_DYE }
+      red: { name: '&cRed', color: '&c', material: RED_DYE }
+      dark-red: { name: '&4Dark Red', color: '&4', material: RED_DYE }
+      gold: { name: '&6Gold', color: '&6', material: ORANGE_DYE }
+      yellow: { name: '&eYellow', color: '&e', material: YELLOW_DYE }
+      green: { name: '&aGreen', color: '&a', material: LIME_DYE }
+      dark-green: { name: '&2Dark Green', color: '&2', material: GREEN_DYE }
+      aqua: { name: '&bAqua', color: '&b', material: LIGHT_BLUE_DYE }
+      dark-aqua: { name: '&3Dark Aqua', color: '&3', material: CYAN_DYE }
+      blue: { name: '&9Blue', color: '&9', material: BLUE_DYE }
+      dark-blue: { name: '&1Dark Blue', color: '&1', material: BLUE_DYE }
+      pink: { name: '&dPink', color: '&d', material: PINK_DYE }
+      purple: { name: '&5Purple', color: '&5', material: PURPLE_DYE }
+      rose: { name: '&#FF6EC7Rose', color: '&#FF6EC7', material: PINK_DYE }
+      orange: { name: '&#FFA800Orange', color: '&#FFA800', material: ORANGE_DYE }
+      lime: { name: '&#B4F85ALime', color: '&#B4F85A', material: LIME_DYE }
+      sky: { name: '&#6BDEFFSky', color: '&#6BDEFF', material: LIGHT_BLUE_DYE }
+      lavender: { name: '&#DB9BFFLavender', color: '&#DB9BFF', material: MAGENTA_DYE }
+  bracket-symbol:
+    material: GLOWSTONE_DUST
+    name: '&#F4B234Team Tag Bracket Symbol'
+    lore:
+      - '&7Category'
+      - ''
+      - '&fBrowse %count% tag bracket'
+      - '&fsymbols for your team!'
+      - ''
+      - '&#FFD24C▸ &eClick to view!'
+    default: square
+    options:
+      square: { name: '&fSquare  [ ]', open: '[', close: ']', material: PAPER }
+      round: { name: '&fRound  ( )', open: '(', close: ')', material: PAPER }
+      curly: { name: '&fCurly  { }', open: '{', close: '}', material: PAPER }
+      angle: { name: '&fAngle  < >', open: '<', close: '>', material: PAPER }
+      guillemet: { name: '&fDouble Angle  « »', open: '«', close: '»', material: PAPER }
+      single-guillemet: { name: '&fSingle Angle  ‹ ›', open: '‹', close: '›', material: PAPER }
+      pipe: { name: '&fPipe  | |', open: '|', close: '|', material: PAPER }
+      dash: { name: '&fDash  - -', open: '-', close: '-', material: PAPER }
+      equals: { name: '&fEquals  = =', open: '=', close: '=', material: PAPER }
+      tilde: { name: '&fTilde  ~ ~', open: '~', close: '~', material: PAPER }
+      star: { name: '&fStar  * *', open: '*', close: '*', material: PAPER }
+      hash: { name: '&fHash  # #', open: '#', close: '#', material: PAPER }
+      plus: { name: '&fPlus  + +', open: '+', close: '+', material: PAPER }
+      colon: { name: '&fColon  : :', open: ':', close: ':', material: PAPER }
+      slash: { name: '&fSlash  / /', open: '/', close: '/', material: PAPER }
+      backslash: { name: '&fBackslash  \ \', open: '\', close: '\', material: PAPER }
+      reverse-angle: { name: '&fReverse Angle  > <', open: '>', close: '<', material: PAPER }
+      reverse-guillemet: { name: '&fReverse Double  » «', open: '»', close: '«', material: PAPER }
+      reverse-single: { name: '&fReverse Single  › ‹', open: '›', close: '‹', material: PAPER }
+      reverse-round: { name: '&fReverse Round  ) (', open: ')', close: '(', material: PAPER }
+      reverse-square: { name: '&fReverse Square  ] [', open: ']', close: '[', material: PAPER }
+  banner:
+    material: CYAN_BANNER
+    name: '&#F4B234Team Banner'
+    soon: '&#FFD24CBanner của team sẽ có trong bản sau.'
+    lore:
+      - '&7Category'
+      - ''
+      - '&fBrowse banners'
+      - '&ffor your team!'
+      - ''
+      - '&#AD0000&m                              '
+      - '&f You are not able to see'
+      - '&f the banner you are using, it is'
+      - '&f only visible to the outside player.'
+      - '&#AD0000&m                              '
+      - ''
+      - '&7Coming soon'
+    options: {}

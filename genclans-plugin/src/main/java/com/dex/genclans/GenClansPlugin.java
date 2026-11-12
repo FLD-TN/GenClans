@@ -80,6 +80,11 @@ public final class GenClansPlugin extends JavaPlugin {
     private com.dex.genclans.hook.VaultEconomy economy;
     private com.dex.genclans.vault.ClanVault clanVault;
     private Object clanTabs;
+
+    /** GenCore's Team tabs ({@code com.dex.genclans.gencore.ClanTabs}), {@code null} without GenCore. */
+    public Object clanTabs() {
+        return clanTabs;
+    }
     private final com.dex.genclans.item.ItemCodec itemCodec = com.dex.genclans.item.ItemCodec.PAPER;
     private final IconGlyphs iconGlyphs = new IconGlyphs(System::currentTimeMillis);
     private ItemsAdderHook itemsAdder;

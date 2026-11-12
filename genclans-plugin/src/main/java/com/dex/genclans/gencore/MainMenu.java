@@ -46,6 +46,16 @@ public final class MainMenu {
         }
     }
 
+    /** Team Members showing another team (read only); false without GenCore. */
+    public static boolean preview(GenClansPlugin plugin, Player p, java.util.UUID clan) {
+        if (!available() || plugin.clanTabs() == null) return false;
+        try {
+            return ((ClanTabs) plugin.clanTabs()).view(p, clan);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** MiniMessage / placeholder value -> legacy & text for GenCore. */
     public static String legacy(Object value) {
         if (value instanceof com.dex.genclans.text.Text.Mini m) {

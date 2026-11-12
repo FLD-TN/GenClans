@@ -100,6 +100,10 @@ public final class PlaceholderValues {
         ClanSnapshot clan = player == null ? null : plugin.index().of(player);
         if (p.equals("has_clan")) return String.valueOf(clan != null);
         if (p.equals("name_prefix")) return clan == null ? "" : closed(clan) + " ";
+        // Team Cosmetics tag; nothing (no space) without a clan
+        if (p.equals("tag")) return clan == null ? "" : tagText(clan);
+        if (p.equals("tag_prefix")) return clan == null ? "" : tagText(clan) + " ";
+        if (p.equals("tag_suffix")) return clan == null ? "" : " " + tagText(clan);
         // shield icon: never the none-value, so a clan without icon leaves no space (BOXCLANS_ICON_SPEC.md §5)
         if (p.equals("icon")) return clan == null ? "" : plugin.iconGlyphs().animated(clan.icon());
         if (p.equals("icon_static")) return clan == null ? "" : plugin.iconGlyphs().still(clan.icon());
@@ -222,5 +226,10 @@ public final class PlaceholderValues {
             case "color" -> relationColor(same);
             default -> null;
         };
+    }
+
+    private static String tagText(ClanSnapshot clan) {
+        return com.dex.genclans.text.Text.LEGACY_SECTION.serialize(com.dex.genclans.text.Text.LEGACY_AMPERSAND
+                .deserialize(com.dex.genclans.gencore.TeamTag.of(clan.uuid(), clan.plainName()))) + "§r";
     }
 }
