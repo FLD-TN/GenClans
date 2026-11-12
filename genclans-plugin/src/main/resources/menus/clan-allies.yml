@@ -32,8 +32,8 @@ ally-item:
     - '&#BFC7D5Bang đồng minh'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7• Minh Chủ: &f%leader%'
-    - '&7• Thành viên: &f%members%&7/&f%max_members%'
+    - '&7● Minh Chủ: &f%leader%'
+    - '&7● Thành viên: &f%members%&7/&f%max_members%'
   # Thêm vào khi người xem là Minh Chủ / Phó Bang
   lore-manage:
     - ''
@@ -46,9 +46,9 @@ request-item:
     - '&#BFC7D5Muốn liên minh với bang của bạn'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7• Minh Chủ: &f%leader%'
-    - '&7• Thành viên: &f%members%&7/&f%max_members%'
-    - '&7• Hết hạn sau: &e%expiry%'
+    - '&7● Minh Chủ: &f%leader%'
+    - '&7● Thành viên: &f%members%&7/&f%max_members%'
+    - '&7● Hết hạn sau: &e%expiry%'
   lore-manage:
     - ''
     - '&8[&#7CFC9AChuột trái để đồng ý&8]'
@@ -64,8 +64,8 @@ items:
       - '&#BFC7D5chat chung bằng &f/ac'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Đồng minh: &f%count%&7/&f%max%'
-      - '&7• Lời mời đang chờ: &f%requests%'
+      - '&7● Đồng minh: &f%count%&7/&f%max%'
+      - '&7● Lời mời đang chờ: &f%requests%'
   F:
     material: COMPASS
     name: '&#FFD166Đổi chế độ xem'

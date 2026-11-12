@@ -104,7 +104,7 @@ items:
       - '&#BFC7D5và không phá đồ của nhau'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Đồng minh: &f%count%&7/&f%max%'
+      - '&7● Đồng minh: &f%count%&7/&f%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   K:
@@ -121,11 +121,11 @@ items:
       - '&#BFC7D5Thêm 1 chỗ cho thành viên'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Slot hiện tại: &f%slots%&7/&f%max_slots%'
-      - '&7• Giá nâng: &a%price%'
+      - '&7● Slot hiện tại: &f%slots%&7/&f%max_slots%'
+      - '&7● Giá nâng: &a%price%'
       - ''
       - '&#FFD166Lưu ý:'
-      - '&7• Chỉ Minh Chủ được nâng'
+      - '&7● Chỉ Minh Chủ được nâng'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng&8]'
   G:
@@ -153,10 +153,10 @@ view-title-labels:
   members: 'Thành viên'
   pending: 'Lời mời đang chờ'
 
-sort-active-prefix: '&#55FFFF• '
-sort-inactive-prefix: '&#FFFFFF• '
-view-active-prefix: '&#FFD600• '
-view-inactive-prefix: '&#FFFFFF• '
+sort-active-prefix: '&#55FFFF● '
+sort-inactive-prefix: '&#FFFFFF● '
+view-active-prefix: '&#FFD600● '
+view-inactive-prefix: '&#FFFFFF● '
 
 sort-labels:
   role: 'Vai trò'
