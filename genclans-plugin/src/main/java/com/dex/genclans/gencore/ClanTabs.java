@@ -56,8 +56,6 @@ public final class ClanTabs {
     /** viewer -> loaded log page. */
     private final Map<UUID, Database.HistoryPage> logs = new HashMap<>();
     private final Map<UUID, String> logKey = new HashMap<>();
-    /** viewer -> second click to buy (vault row / slot) within 5 s. */
-    private final Map<UUID, Long> confirmRow = new HashMap<>();
 
     private ClanTabs(GenClansPlugin plugin) {
         this.plugin = plugin;
@@ -149,6 +147,17 @@ public final class ClanTabs {
         return (int) Math.min(maxRows(), cfg.integer("vault.start-rows", 1) + bought);
     }
 
+    /** "Are you sure?" (GenCore confirm prompt) then buy a vault row. */
+    private void askRow(Player p, ClanData c, MenuTab.Pane pane) {
+        if (!Managers.manages(c, p.getUniqueId())) {
+            plugin.messages().send(p, "error-no-permission");
+            return;
+        }
+        if (vaultRows(c.uuid()) >= maxRows()) return;
+        pane.confirm("buy", cfg.str("vault.confirm-item", "&#C8A27AVault Row"),
+                "&e" + cfg.longValue("vault.row-price-xu", 250) + " Xu", () -> buyRow(p, c, pane::redraw));
+    }
+
     private void buyRow(Player p, ClanData c, Runnable redraw) {
         if (!Managers.manages(c, p.getUniqueId())) {
             plugin.messages().send(p, "error-no-permission");
@@ -157,14 +166,6 @@ public final class ClanTabs {
         int rows = vaultRows(c.uuid());
         if (rows >= maxRows()) return;
         long price = cfg.longValue("vault.row-price-xu", 250);
-        long now = System.currentTimeMillis();
-        if (confirmRow.getOrDefault(p.getUniqueId(), 0L) < now) {
-            confirmRow.put(p.getUniqueId(), now + 5000);
-            p.sendMessage(Text.color(Text.fill(cfg.str("vault.confirm",
-                    "&#FFD166(!) Bấm lần nữa trong 5 giây để mua 1 hàng kho với &e%price% Xu"), "price", price)));
-            return;
-        }
-        confirmRow.remove(p.getUniqueId());
         if (!GenMenuApi.takeXu(p, price)) return;
         long bought = rows + 1 - cfg.integer("vault.start-rows", 1);
         GenMenuApi.profile(c.uuid(), VAULT_ROWS, bought);
@@ -252,7 +253,7 @@ public final class ClanTabs {
             int rows = vaultRows(c.uuid());
             pane.content(33, ClanTabs.this.icon("vault", Material.BARREL, "rows", rows, "max", maxRows(),
                     "price", cfg.longValue("vault.row-price-xu", 250)), click -> {
-                if (click == ClickType.RIGHT) buyRow(viewer, c, pane::redraw);
+                if (click == ClickType.RIGHT) askRow(viewer, c, pane);
                 else if (click == ClickType.LEFT) closed(viewer, () -> plugin.clanVault().open(viewer));
             });
             if (plugin.manager().can(c, me, RolePermission.INVITE_MEMBERS)) {
@@ -358,12 +359,15 @@ public final class ClanTabs {
             pane.content(9, ClanTabs.this.icon(price < 0 ? "slots.max" : "slots.buy", Material.EXPERIENCE_BOTTLE,
                     "slots", slots, "next", slots + 1, "max", plugin.genSettings().maxSlots(slots),
                     "price", price < 0 ? "-" : Numbers.money(price)), click -> {
-                if (click == ClickType.LEFT && price >= 0) closed(viewer, () -> plugin.genActions().upgradeSlots(viewer));
+                if (click == ClickType.LEFT && price >= 0) {
+                    pane.confirm("buy", cfg.str("slots.confirm-item", "&#55FF55Member Slot"), Numbers.money(price),
+                            () -> closed(viewer, () -> plugin.genActions().upgradeSlots(viewer)));
+                }
             });
             int rows = vaultRows(c.uuid());
             pane.content(11, ClanTabs.this.icon(rows >= maxRows() ? "vault-rows.max" : "vault-rows.buy", Material.BARREL,
                     "rows", rows, "max", maxRows(), "price", cfg.longValue("vault.row-price-xu", 250)), click -> {
-                if (click == ClickType.LEFT) buyRow(viewer, c, pane::redraw);
+                if (click == ClickType.LEFT) askRow(viewer, c, pane);
             });
             pane.content(13, ClanTabs.this.icon("icon", Material.SHIELD), click ->
                     closed(viewer, () -> plugin.guis().openIcons(viewer)));

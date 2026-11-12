@@ -13,8 +13,8 @@ none: 'None'
 vault:
   start-rows: 1
   row-price-xu: 250
-  # %price%
-  confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua 1 hàng kho clan với &e%price% Xu'
+  # tên món trong hộp xác nhận
+  confirm-item: '&#C8A27AVault Row'
   # %rows%
   bought: '&#7CFC9A✔ Kho clan giờ có %rows% hàng'
 
@@ -246,6 +246,7 @@ commands:
     - '&#FFD24C/shield &7- raid shield'
 
 slots:
+  confirm-item: '&#55FF55Member Slot'
   # %slots% %next% %max% %price%
   buy:
     material: EXPERIENCE_BOTTLE
@@ -274,7 +275,7 @@ vault-rows:
       - '&#FFD24C• &fRows: %rows%/%max%'
       - '&#FFD24C• &fPrice: &e%price% Xu'
       - ''
-      - '&eClick twice to purchase'
+      - '&eClick to purchase'
   max:
     material: BARREL
     name: '&#C8A27AVault Rows'
