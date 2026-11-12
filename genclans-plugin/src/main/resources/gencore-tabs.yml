@@ -12,7 +12,7 @@ none: 'None'
 # Kho clan: bắt đầu start-rows hàng, mua thêm từng hàng bằng Xu (Pika: 250 Gold / hàng), tối đa vault.rows của config.yml
 vault:
   start-rows: 1
-  row-price-xu: 250
+  row-price-xu: 35
   # tên món trong hộp xác nhận
   confirm-item: '&#C8A27AVault Row'
   # %rows%
