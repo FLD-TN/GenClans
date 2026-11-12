@@ -58,8 +58,24 @@ public final class ClanVault implements Listener {
         });
     }
 
-    private int rows() {
-        return Math.max(1, Math.min(6, plugin.genSettings().vaultRows()));
+    /** Rows of a clan's vault; GenCore's team shop sells more ({@link #rowsResolver}). */
+    private volatile java.util.function.ToIntFunction<UUID> rowsResolver;
+
+    public void rowsResolver(java.util.function.ToIntFunction<UUID> resolver) {
+        this.rowsResolver = resolver;
+    }
+
+    public int rows(UUID clan) {
+        int r = rowsResolver == null ? plugin.genSettings().vaultRows() : rowsResolver.applyAsInt(clan);
+        return Math.max(1, Math.min(6, r));
+    }
+
+    /** After buying rows: saves, closes it for the viewers and rebuilds it with the new size next time. */
+    public void resize(UUID clan) {
+        Holder h = open.remove(clan);
+        if (h == null) return;
+        save(h);
+        for (var viewer : java.util.List.copyOf(h.inventory.getViewers())) viewer.closeInventory();
     }
 
     /** Opens the clan's vault for a member. */
@@ -72,7 +88,7 @@ public final class ClanVault implements Listener {
         Holder h = open.get(clan.uuid());
         if (h == null) {
             h = new Holder(clan.uuid());
-            h.inventory = Bukkit.createInventory(h, rows() * 9,
+            h.inventory = Bukkit.createInventory(h, rows(clan.uuid()) * 9,
                     Text.parse(Text.legacyToMini(plugin.genSettings().vaultTitle()).replace("%clan%", clan.name().mini())));
             ItemStack[] items = load(clan.uuid());
             if (items != null) {

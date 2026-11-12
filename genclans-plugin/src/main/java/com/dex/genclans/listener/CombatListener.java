@@ -151,6 +151,8 @@ public final class CombatListener implements Listener {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim)) return;
+        // duels (GenEvents) give no points
+        if (victim.hasMetadata("genpvp-duel")) return;
         plugin.kills().handle(new KillProcessor.Kill(
                 killer.getUniqueId(), ip(killer), killer.hasPermission("genclans.antialt.bypass"),
                 victim.getUniqueId(), ip(victim), victim.hasPermission("genclans.antialt.bypass")));

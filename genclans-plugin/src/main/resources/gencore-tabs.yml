@@ -1,237 +1,413 @@
-# GenClans - gencore-tabs.yml: nhóm Clan trong menu tổng của GenCore (item ở slot 9).
-# Chỉ dùng khi có GenCore. group = id nhóm trong menu.yml của GenCore.
-group: clan
+# GenClans - gencore-tabs.yml: nhóm Team trong menu tổng của GenCore (item ở slot 9), bố cục Pika.
+# Chỉ dùng khi có GenCore. group = id nhóm trong menu.yml của GenCore. Chữ tạm tiếng Anh (sửa tự do).
+group: team
 
 roles:
-  MinhChu: '&#FFD166Minh Chủ'
-  PhoBang: '&#7FDBFFPhó Bang'
-  ThanhVien: '&#7CFC9AThành Viên'
+  MinhChu: '&#FFD166Leader'
+  PhoBang: '&#55FFFFCo-Leader'
+  ThanhVien: '&#7CFC9AMember'
+
+none: 'None'
+
+# Kho clan: bắt đầu start-rows hàng, mua thêm từng hàng bằng Xu (Pika: 250 Gold / hàng), tối đa vault.rows của config.yml
+vault:
+  start-rows: 1
+  row-price-xu: 250
+  # %price%
+  confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua 1 hàng kho clan với &e%price% Xu'
+  # %rows%
+  bought: '&#7CFC9A✔ Kho clan giờ có %rows% hàng'
 
 no-clan:
   material: BARRIER
-  name: '&#FF8A8AChưa có clan'
+  name: '&cYou are not in a team'
   lore:
-    - '&#BFC7D5Tạo hoặc vào clan ở tab Clan'
+    - '&fCreate or join one in Team Members.'
 
 tabs:
-  info:
-    title: 'Clan'
-    material: WHITE_BANNER
-    name: '&#7FDBFFClan'
-    # %clan%
-    lore:
-      - '&7• Clan: %clan%'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
   members:
-    title: 'Thành viên'
+    title: 'Team Members'
     material: PLAYER_HEAD
-    name: '&#7CFC9AThành viên'
-    # %members% %slots%
+    name: '&#55FFFFTeam Members'
     lore:
-      - '&7• Thành viên: &f%members%&7/&f%slots%'
+      - '&fManage members, roles, contributions'
+      - '&fand leadership status for your team.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  allies:
-    title: 'Liên minh'
-    material: TOTEM_OF_UNDYING
-    name: '&#7FDBFFLiên minh'
-    # %allies% %max% %requests%
-    lore:
-      - '&7• Đồng minh: &f%allies%&7/&f%max%'
-      - '&7• Lời mời chờ: &f%requests%'
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fView member list'
+      - '&#FFD24C• &fCheck points contributed'
+      - '&#FFD24C• &fOpen & upgrade team vault'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  slots:
-    title: 'Nâng slot'
-    material: EXPERIENCE_BOTTLE
-    name: '&#FFB86BNâng slot thành viên'
+      - '&eClick to view members'
+  shop:
+    title: 'Team Shop'
+    material: EMERALD
+    name: '&#55FF55Team Shop'
     lore:
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  vault:
-    title: 'Kho clan'
-    material: BARREL
-    name: '&#C8A27AKho clan'
-    lore:
-      - '&#BFC7D5Rương chung của cả clan'
+      - '&fBuy useful upgrades and perks for'
+      - '&fyour team.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  top:
-    title: 'Danh sách clan'
-    material: SPYGLASS
-    name: '&#FFD166Danh sách clan'
-    lore:
-      - '&#BFC7D5Xem các clan khác'
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fMember slots'
+      - '&#FFD24C• &fVault rows'
+      - '&#FFD24C• &fTeam icon & banner'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-
-info:
-  on: '&#FF8A8ABật'
-  off: '&#7CFC9ATắt'
-  no-description: '&7Chưa có mô tả'
-  # %clan% %key% %leader% %members% %slots% %allies% %points% %pvp% %description%
-  clan:
-    material: WHITE_BANNER
-    name: '%clan%'
-    lore:
-      - '&#FFD166Thông tin:'
-      - '&7• Mã clan: &f%key%'
-      - '&7• Minh Chủ: &f%leader%'
-      - '&7• Thành viên: &f%members%&7/&f%slots%'
-      - '&7• Đồng minh: &f%allies%'
-      - '&7• Danh Vọng: &e%points%'
-      - '&7• PvP trong clan: %pvp%'
-      - '&7• Mô tả: &f%description%'
-  rename:
-    material: NAME_TAG
-    name: '&#FFD166Đổi tên clan'
-    lore:
-      - '&8[&#7CFC9AChuột trái để nhập tên mới&8]'
-  description:
+      - '&eClick to open the team shop'
+  manage:
+    title: 'Team Upgrades & Management'
     material: WRITABLE_BOOK
-    name: '&#FFD166Đổi mô tả'
+    name: '&#55FFFFTeam Upgrades & Management'
+    # %requests%
     lore:
-      - '&8[&#7CFC9AChuột trái để nhập mô tả&8]'
-  # %pvp%
-  pvp:
-    material: IRON_SWORD
-    name: '&#FF8A8APvP trong clan'
-    lore:
-      - '&7• Hiện tại: %pvp%'
+      - '&fUpgrade your team to become even'
+      - '&fstronger! Adjust settings and'
+      - '&fmanage alliances.'
       - ''
-      - '&8[&#7CFC9AChuột trái để đổi&8]'
-  icon:
-    material: SHIELD
-    name: '&#C3A6FFIcon clan'
-    lore:
-      - '&8[&#7CFC9AChuột trái để chọn&8]'
-  flag:
-    material: LOOM
-    name: '&#C3A6FFCờ clan'
-    lore:
-      - '&8[&#7CFC9AChuột trái để thiết kế&8]'
-  history:
-    material: BOOK
-    name: '&#BFC7D5Lịch sử clan'
-    lore:
-      - '&#BFC7D5Hoạt động 30 ngày gần nhất'
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fTeam settings'
+      - '&#FFD24C• &fAlliances &7(%requests% requests)'
+      - '&#FFD24C• &fToggle friendly fire'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem&8]'
-  chat:
-    material: PAPER
-    name: '&#BFC7D5Chat'
+      - '&eClick to view'
+  logs:
+    title: 'Team Logs'
+    material: REDSTONE
+    name: '&#FF5555Team Logs'
     lore:
-      - '&7• Chat clan: &f/cc <tin nhắn> &7hoặc &f!'
-      - '&7• Chat liên minh: &f/ac <tin nhắn> &7hoặc &f@'
-  leave:
-    material: OAK_DOOR
-    name: '&#FF8A8ARời clan'
-    lore:
-      - '&8[&#FF8A8AShift + chuột trái để rời&8]'
-  disband:
-    material: TNT
-    name: '&#FF8A8AGiải tán clan'
-    lore:
-      - '&#BFC7D5Toàn bộ thành viên sẽ rời clan'
+      - '&fTrack the actions of your team.'
+      - '&fView recent events and changes.'
       - ''
-      - '&8[&#FF8A8AShift + chuột trái để giải tán&8]'
-  create:
-    material: WHITE_BANNER
-    name: '&#7CFC9ATạo clan'
-    lore:
-      - '&#BFC7D5Clan mới có 3 slot thành viên'
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fActivity feed'
+      - '&#FFD24C• &fJoin/leave & role changes'
+      - '&#FFD24C• &fVault & alliance changes'
       - ''
-      - '&8[&#7CFC9AChuột trái để nhập tên clan&8]'
-  list:
-    material: SPYGLASS
-    name: '&#FFD166Danh sách clan'
-    lore:
-      - '&8[&#7CFC9AChuột trái để xem&8]'
-  # %clan% %inviter%
-  invite:
-    material: PAPER
-    name: '&#FFD166Lời mời từ %clan%'
-    lore:
-      - '&7• Người mời: &f%inviter%'
-      - ''
-      - '&8[&#7CFC9AChuột trái để vào clan&8]'
-      - '&8[&#FF8A8AChuột phải để từ chối&8]'
+      - '&eClick to open logs'
 
-members:
-  name: '&f%player%'
-  online: '&#7CFC9AĐang online'
+# %clan% %leader% %vices% %kills% %deaths% %position% %points% %online% %offline% %members% %slots%
+overview:
+  material: WHITE_BANNER
+  name: '&#55FFFFTeam Overview &7(%clan%&7)'
+  lore:
+    - '&#FFD24CLeadership'
+    - '&#FFD24C• &fLeader: %leader%'
+    - '&#FFD24C• &fCo-Leaders: %vices%'
+    - ''
+    - '&#FFD24CPerformance'
+    - '&#FFD24C• &fKills: %kills%'
+    - '&#FFD24C• &fDeaths: %deaths%'
+    - ''
+    - '&#FFD24CLeaderboard'
+    - '&#FFD24C• &fPosition: &e%position%'
+    - '&#FFD24C• &fPoints: &#FF6EC7%points%'
+    - ''
+    - '&#FFD24CMembers'
+    - '&#FFD24C• &fOnline: %online%'
+    - '&#FFD24C• &fOffline: %offline%'
+    - '&#FFD24C• &fCapacity: %members%/%slots%'
+
+member:
+  name: '&e%player%'
+  online: '&aOnline'
   offline: '&7Offline'
-  # %role% %points% %status%
+  # %role% %kd% %kills% %deaths% %points% %streak% %highest% %status%
   lore:
-    - '&7• Vai trò: %role%'
-    - '&7• Danh Vọng góp: &e%points%'
-    - '&7• %status%'
-  lore-leader:
+    - '&7%role% &8- %status%'
     - ''
-    - '&8[&#7CFC9AChuột trái để lên Phó Bang&8]'
-    - '&8[&#7FDBFFChuột phải để về Thành Viên&8]'
-    - '&8[&#FFD166Shift + chuột trái để chuyển Minh Chủ&8]'
-    - '&8[&#FF8A8AShift + chuột phải để kick&8]'
-  lore-kick:
-    - ''
-    - '&8[&#FF8A8AShift + chuột phải để kick&8]'
-  # %pending%
-  invite:
-    material: LIME_DYE
-    name: '&#7CFC9AMời người chơi'
-    lore:
-      - '&8[&#7CFC9AChuột trái để nhập tên&8]'
-  pending:
-    material: PAPER
-    name: '&#FFD166Lời mời đang chờ: &f%pending%'
-    lore:
-      - '&8[&#7CFC9AChuột trái để xem&8]'
-
-allies:
-  # %leader% %members% %slots%
-  lore:
-    - '&#BFC7D5Đồng minh'
-    - ''
-    - '&7• Minh Chủ: &f%leader%'
-    - '&7• Thành viên: &f%members%&7/&f%slots%'
+    - '&#FFD24C• &fK/D: %kills%/%deaths% &7(%kd% KDR)'
+    - '&#FFD24C• &fPoints Contributed: &#FF6EC7%points%'
+    - '&#FFD24C• &fKillstreak: %streak%'
+    - '&#FFD24C• &fHighest Killstreak: %highest%'
   lore-manage:
     - ''
-    - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
-  # %leader% %members%
-  request-lore:
-    - '&#BFC7D5Muốn liên minh với clan bạn'
-    - ''
-    - '&7• Minh Chủ: &f%leader%'
-    - '&7• Thành viên: &f%members%'
-  request-manage:
-    - ''
-    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
-    - '&8[&#FF8A8AChuột phải để từ chối&8]'
-  # %max%
-  invite:
-    material: WRITABLE_BOOK
-    name: '&#7CFC9AMời liên minh'
+    - '&eShift Click to manage this player'
+
+manage:
+  name: '&eManage %player%'
+  # %role% %kd% %points%
+  lore:
+    - '&7Role: %role%'
+    - '&7KDR: &f%kd%'
+    - '&7Points Contributed: &#FF6EC7%points%'
+  promote:
+    material: LIME_DYE
+    name: '&aPromote to Co-Leader'
     lore:
-      - '&#BFC7D5Tối đa %max% đồng minh'
+      - '&eClick to promote'
+  demote:
+    material: ORANGE_DYE
+    name: '&6Demote to Member'
+    lore:
+      - '&eClick to demote'
+  transfer:
+    material: GOLDEN_HELMET
+    name: '&#FFD24CTransfer Leadership'
+    lore:
+      - '&fMake this player the team leader.'
       - ''
-      - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'
+      - '&cShift + Left Click to transfer'
+  kick:
+    material: BARRIER
+    name: '&cKick Player'
+    lore:
+      - '&cShift + Right Click to kick'
+  back:
+    material: ARROW
+    name: '&7Back'
+    lore:
+      - '&eClick to go back'
+
+shield:
+  material: SHIELD
+  name: '&#55FFFFRaid Shield &7/shield'
+  lore:
+    - '&fActivate a Raid Shield, which will'
+    - '&fprotect all of your claimed cubes'
+    - '&ffor a short amount of time.'
+    - ''
+    - '&eLeft Click to open'
+
+cores:
+  # Tab mở khi bấm (shop có lõi cube)
+  tab: 'shop:utility+turrets'
+  material: SEA_LANTERN
+  name: '&#FF5555Team Cube Cores'
+  lore:
+    - '&fClaim a chunk cube (16x16x16) for'
+    - '&fyour team, allowing you to place'
+    - '&fgenerators and build your base!'
+    - ''
+    - '&fProtect your core: enemies can raid'
+    - '&fyour base and steal your gens once'
+    - '&fthey have broken it.'
+    - ''
+    - '&eLeft Click to open shop'
+
+# %rows% %max% %price%
+vault:
+  material: BARREL
+  name: '&#C8A27ATeam Vault &7/clan kho'
+  lore:
+    - '&fStore valuable items that can be'
+    - '&faccessed by your fellow members.'
+    - ''
+    - '&fYou can purchase more Vault Rows'
+    - '&ffor &e%price% Xu &feach.'
+    - ''
+    - '&#FFD24C• &fVault Rows: %rows%/%max%'
+    - ''
+    - '&eLeft Click to open'
+    - '&eRight Click to upgrade'
+
+# %pending%
+invite:
+  material: LIME_DYE
+  name: '&aInvite a Player'
+  lore:
+    - '&7Pending invites: &f%pending%'
+    - ''
+    - '&eClick to type a name'
+
+create:
+  material: WHITE_BANNER
+  name: '&aCreate a Team'
+  lore:
+    - '&fA new team starts with 3 member slots.'
+    - ''
+    - '&eClick to type a name'
+# %clan% %inviter%
+invite-from:
+  material: PAPER
+  name: '&#FFD24CInvite from %clan%'
+  lore:
+    - '&7Invited by: &f%inviter%'
+    - ''
+    - '&eLeft Click to join'
+    - '&cRight Click to deny'
+list:
+  material: SPYGLASS
+  name: '&#FFD24CAll Teams'
+  lore:
+    - '&eClick to view'
+
+commands:
+  material: BOOK
+  name: '&#FFD24CInformation'
+  lore:
+    - '&fUseful team commands:'
+    - ''
+    - '&#FFD24C/clan &7- open the team menu'
+    - '&#FFD24C/clan kho &7- team vault'
+    - '&#FFD24C/clan invite <player> &7- invite'
+    - '&#FFD24C/clan kick <player> &7- kick'
+    - '&#FFD24C/clan leave &7- leave the team'
+    - '&#FFD24C/cc <message> &7- team chat'
+    - '&#FFD24C/ac <message> &7- ally chat'
+    - '&#FFD24C/shield &7- raid shield'
 
 slots:
   # %slots% %next% %max% %price%
   buy:
     material: EXPERIENCE_BOTTLE
-    name: '&#FFB86BNâng lên %next% slot'
+    name: '&#55FF55Member Slots'
     lore:
-      - '&#FFD166Thông tin:'
-      - '&7• Slot hiện tại: &f%slots%&7/&f%max%'
-      - '&7• Giá: &a%price%'
+      - '&fRaise your member limit.'
       - ''
-      - '&#FFD166Lưu ý:'
-      - '&7• Chỉ Minh Chủ được nâng'
+      - '&#FFD24C• &fSlots: %slots% > %next%'
+      - '&#FFD24C• &fPrice: &a%price%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng&8]'
+      - '&eClick to purchase'
   max:
-    material: LIME_DYE
-    name: '&#7CFC9AĐã tối đa slot'
+    material: EXPERIENCE_BOTTLE
+    name: '&#55FF55Member Slots'
     lore:
-      - '&7• Slot: &f%slots%'
+      - '&#FFD24C• &fSlots: %slots% &7(max)'
+
+vault-rows:
+  # %rows% %max% %price%
+  buy:
+    material: BARREL
+    name: '&#C8A27AVault Rows'
+    lore:
+      - '&fMore rows for the team vault.'
+      - ''
+      - '&#FFD24C• &fRows: %rows%/%max%'
+      - '&#FFD24C• &fPrice: &e%price% Xu'
+      - ''
+      - '&eClick twice to purchase'
+  max:
+    material: BARREL
+    name: '&#C8A27AVault Rows'
+    lore:
+      - '&#FFD24C• &fRows: %rows%/%max% &7(max)'
+
+icon:
+  material: SHIELD
+  name: '&#B57BFFTeam Icon'
+  lore:
+    - '&fThe icon shown next to your team.'
+    - ''
+    - '&eClick to choose'
+
+banner:
+  material: LOOM
+  name: '&#B57BFFTeam Banner'
+  lore:
+    - '&fDesign the banner of your team.'
+    - ''
+    - '&eClick to view!'
+
+settings:
+  on: '&cON'
+  off: '&aOFF'
+  no-description: '&7No description'
+  # %clan% %key% %description% %pvp% %allies% %max%
+  info:
+    material: WHITE_BANNER
+    name: '%clan%'
+    lore:
+      - '&7Tag: &f%key%'
+      - '&7Description: &f%description%'
+      - '&7Friendly Fire: %pvp%'
+      - '&7Allies: &f%allies%/%max%'
+  rename:
+    material: NAME_TAG
+    name: '&#FFD24CRename Team'
+    lore:
+      - '&eClick to type a new name'
+  description:
+    material: WRITABLE_BOOK
+    name: '&#FFD24CChange Description'
+    lore:
+      - '&eClick to type a description'
+  # %pvp%
+  pvp:
+    material: IRON_SWORD
+    name: '&#FF5555Friendly Fire'
+    lore:
+      - '&7Currently: %pvp%'
+      - ''
+      - '&eClick to toggle'
+  chat:
+    material: PAPER
+    name: '&#FFD24CChat'
+    lore:
+      - '&7Team chat: &f/cc <message> &7or &f!'
+      - '&7Ally chat: &f/ac <message> &7or &f@'
+  leave:
+    material: OAK_DOOR
+    name: '&cLeave Team'
+    lore:
+      - '&cShift + Left Click to leave'
+  disband:
+    material: TNT
+    name: '&cDisband Team'
+    lore:
+      - '&fEvery member will leave the team.'
+      - ''
+      - '&cShift + Left Click to disband'
+  list:
+    material: SPYGLASS
+    name: '&#FFD24CAll Teams'
+    lore:
+      - '&eClick to view'
+
+allies:
+  # %leader% %members% %slots%
+  lore:
+    - '&7Ally'
+    - ''
+    - '&7Leader: &f%leader%'
+    - '&7Members: &f%members%/%slots%'
+  lore-manage:
+    - ''
+    - '&cShift + Right Click to end the alliance'
+  # %leader% %members%
+  request-lore:
+    - '&7Alliance request'
+    - ''
+    - '&7Leader: &f%leader%'
+    - '&7Members: &f%members%'
+  request-manage:
+    - ''
+    - '&eLeft Click to accept'
+    - '&cRight Click to deny'
+  # %max%
+  invite:
+    material: TOTEM_OF_UNDYING
+    name: '&#55FFFFAlliances'
+    lore:
+      - '&fAllies cannot hurt each other and'
+      - '&fshare an ally chat. Max: %max%'
+      - ''
+      - '&eClick to see how to ally'
+
+logs:
+  loading:
+    material: CLOCK
+    name: '&7Loading...'
+    lore: []
+  empty:
+    material: BARRIER
+    name: '&cNo logs yet'
+    lore: []
+  filter:
+    name: '&#FF5555Logs Filter'
+    lore-top:
+      - '&fFilter and refine which logs are shown.'
+      - ''
+    line: '&7- %name%'
+    line-selected: '&a> %name%'
+    all: 'All Logs'
+    lore-bottom:
+      - ''
+      - '&eClick to cycle filters'
+  # Bộ lọc: name + types (tên loại lịch sử của GenClans)
+  filters:
+    joins: { name: 'Team Joins', types: [JOIN] }
+    leaves: { name: 'Team Leaves', types: [LEAVE] }
+    kicks: { name: 'Member Kicks', types: [KICK, KICK_OVER_LIMIT] }
+    roles: { name: 'Promotions & Demotions', types: [ROLE, LEADER] }
+    vault: { name: 'Vault Changes', types: [VAULT_WITHDRAW, VAULT_USE, VAULT_GIVE, VAULT_REMOVE] }
+    allies: { name: 'Alliances', types: [ALLY_ADD, ALLY_REMOVE] }
+    team: { name: 'Team Changes', types: [CREATE, RENAME, ICON, PVP, SLOT_UPGRADE] }

@@ -12,32 +12,52 @@ import com.dex.genclans.clan.ClanData;
 import com.dex.genclans.clan.InviteManager;
 import com.dex.genclans.clan.Managers;
 import com.dex.genclans.clan.RolePermission;
+import com.dex.genclans.history.HistoryFormat;
+import com.dex.genclans.history.HistoryType;
+import com.dex.genclans.storage.Database;
 import com.dex.genclans.util.Names;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.logging.Level;
 
 /**
- * The Clan group of GenCore's main menu (slot 9 item): GenClans draws its own tabs inside the menu frame - info and
- * settings, members, alliances, member slots, vault, ranking. Only loaded when GenCore is installed.
+ * The Team group of GenCore's main menu (Pika "Team Menu"): Team Members (overview, member heads with stats, raid
+ * shield, cube cores, vault), Team Shop (member slots, vault rows, icon, banner), Team Upgrades &amp; Management
+ * (settings, alliances), Team Logs (history with a filter). GenEvents adds Team Top and Team Payouts. Only loaded
+ * when GenCore is installed.
  */
 public final class ClanTabs {
 
-    public static final String GROUP = "clan";
-    private static final List<String> IDS = List.of("clan-info", "clan-members", "clan-allies", "clan-slots",
-            "clan-vault", "clan-top");
+    public static final String GROUP = "team";
+    private static final List<String> IDS = List.of("team-members", "team-shop", "team-manage", "team-logs");
+    private static final String VAULT_ROWS = "vault-rows-bought";
 
     private final GenClansPlugin plugin;
     private Cfg cfg;
+    /** viewer -> member being managed (Team Members tab). */
+    private final Map<UUID, UUID> managing = new HashMap<>();
+    /** viewer -> log filter index (-1 = all). */
+    private final Map<UUID, Integer> logFilter = new HashMap<>();
+    /** viewer -> loaded log page. */
+    private final Map<UUID, Database.HistoryPage> logs = new HashMap<>();
+    private final Map<UUID, String> logKey = new HashMap<>();
+    /** viewer -> second click to buy (vault row / slot) within 5 s. */
+    private final Map<UUID, Long> confirmRow = new HashMap<>();
 
     private ClanTabs(GenClansPlugin plugin) {
         this.plugin = plugin;
@@ -52,18 +72,20 @@ public final class ClanTabs {
     public static ClanTabs register(GenClansPlugin plugin) {
         ClanTabs t = new ClanTabs(plugin);
         String group = t.cfg.str("group", GROUP);
-        GenMenuApi.registerTab(group, t.new Info());
         GenMenuApi.registerTab(group, t.new Members());
-        GenMenuApi.registerTab(group, t.new Allies());
-        GenMenuApi.registerTab(group, t.new Slots());
-        GenMenuApi.registerTab(group, t.new Vault());
-        GenMenuApi.registerTab(group, t.new Top());
+        GenMenuApi.registerTab(group, t.new Shop());
+        GenMenuApi.registerTab(group, t.new Manage());
+        GenMenuApi.registerTab(group, t.new Logs());
+        plugin.clanVault().rowsResolver(t::vaultRows);
         return t;
     }
 
     public void unregister() {
         for (String id : IDS) GenMenuApi.unregisterTab(id);
+        plugin.clanVault().rowsResolver(null);
     }
+
+    // ------------------------------------------------------------------ helpers
 
     private ClanData clan(Player p) {
         return plugin.manager().of(p.getUniqueId());
@@ -81,29 +103,93 @@ public final class ClanTabs {
         return Icons.of(cfg, path, fallback, ph);
     }
 
-    /** Closes the menu first (chat prompts, confirm screens of GenClans). */
     private static void closed(Player p, Runnable r) {
         p.closeInventory();
         r.run();
     }
 
-    // ------------------------------------------------------------------ info / settings
+    private static ItemStack head(UUID player, String name, List<String> lore) {
+        ItemStack head = Icons.of(Material.PLAYER_HEAD, name, lore);
+        if (head.getItemMeta() instanceof SkullMeta sm) {
+            OfflinePlayer op = Bukkit.getOfflinePlayer(player);
+            sm.setOwningPlayer(op);
+            head.setItemMeta(sm);
+        }
+        return head;
+    }
 
-    final class Info implements MenuTab {
+    private static long stat(UUID p, String k) {
+        return (long) GenMenuApi.stat(p, k);
+    }
+
+    private static String kd(UUID p) {
+        double k = GenMenuApi.stat(p, "kills");
+        double d = GenMenuApi.stat(p, "deaths");
+        return Numbers.format(d <= 0 ? k : Math.round(k / d * 100) / 100.0);
+    }
+
+    private ItemStack noClan() {
+        return icon("no-clan", Material.BARRIER);
+    }
+
+    // ------------------------------------------------------------------ vault rows
+
+    private int maxRows() {
+        return Math.max(1, Math.min(6, plugin.genSettings().vaultRows()));
+    }
+
+    public int vaultRows(UUID clan) {
+        long bought = 0;
+        String v = GenMenuApi.profile(clan, VAULT_ROWS);
+        try {
+            bought = v == null ? 0 : Long.parseLong(v);
+        } catch (NumberFormatException ignored) {
+            // 0
+        }
+        return (int) Math.min(maxRows(), cfg.integer("vault.start-rows", 1) + bought);
+    }
+
+    private void buyRow(Player p, ClanData c, Runnable redraw) {
+        if (!Managers.manages(c, p.getUniqueId())) {
+            plugin.messages().send(p, "error-no-permission");
+            return;
+        }
+        int rows = vaultRows(c.uuid());
+        if (rows >= maxRows()) return;
+        long price = cfg.longValue("vault.row-price-xu", 250);
+        long now = System.currentTimeMillis();
+        if (confirmRow.getOrDefault(p.getUniqueId(), 0L) < now) {
+            confirmRow.put(p.getUniqueId(), now + 5000);
+            p.sendMessage(Text.color(Text.fill(cfg.str("vault.confirm",
+                    "&#FFD166(!) Bấm lần nữa trong 5 giây để mua 1 hàng kho với &e%price% Xu"), "price", price)));
+            return;
+        }
+        confirmRow.remove(p.getUniqueId());
+        if (!GenMenuApi.takeXu(p, price)) return;
+        long bought = rows + 1 - cfg.integer("vault.start-rows", 1);
+        GenMenuApi.profile(c.uuid(), VAULT_ROWS, bought);
+        plugin.clanVault().resize(c.uuid());
+        p.sendMessage(Text.color(Text.fill(cfg.str("vault.bought", "&#7CFC9A✔ Kho clan giờ có %rows% hàng"),
+                "rows", rows + 1)));
+        redraw.run();
+    }
+
+    // ------------------------------------------------------------------ Team Members (overview)
+
+    final class Members implements MenuTab {
         @Override
         public String id() {
-            return "clan-info";
+            return "team-members";
         }
 
         @Override
         public ItemStack icon(Player viewer) {
-            ClanData c = clan(viewer);
-            return ClanTabs.this.icon("tabs.info", Material.WHITE_BANNER, "clan", c == null ? "-" : name(c));
+            return ClanTabs.this.icon("tabs.members", Material.PLAYER_HEAD);
         }
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.info.title", "Clan");
+            return cfg.str("tabs.members.title", "Team Members");
         }
 
         @Override
@@ -114,46 +200,112 @@ public final class ClanTabs {
                 return;
             }
             UUID me = viewer.getUniqueId();
-            pane.content(3, ClanTabs.this.icon("info.clan", Material.WHITE_BANNER, "clan", name(c),
-                    "key", c.key(), "leader", Names.of(c.leader()), "members", c.size(), "slots", c.maxMembers(),
-                    "allies", c.allies().size(), "points", Numbers.grouped(c.points()),
-                    "pvp", cfg.str(c.friendlyFire() ? "info.on" : "info.off", c.friendlyFire() ? "Bật" : "Tắt"),
-                    "description", c.description().isEmpty() ? cfg.str("info.no-description", "-") : c.description()),
-                    null);
-            pane.content(15, ClanTabs.this.icon("info.rename", Material.NAME_TAG), click ->
-                    closed(viewer, () -> plugin.actions().startRename(viewer)));
-            pane.content(16, ClanTabs.this.icon("info.description", Material.WRITABLE_BOOK), click ->
-                    closed(viewer, () -> plugin.actions().startDescription(viewer)));
-            pane.content(17, ClanTabs.this.icon("info.pvp", Material.IRON_SWORD, "pvp",
-                    cfg.str(c.friendlyFire() ? "info.on" : "info.off", "")), click -> {
-                plugin.actions().toggleFriendlyFire(viewer);
-                pane.redraw();
+            UUID target = managing.get(me);
+            if (target != null && c.isMember(target) && !target.equals(me)) {
+                renderManage(viewer, c, target, pane);
+                return;
+            }
+            managing.remove(me);
+            int online = 0;
+            long kills = 0;
+            long deaths = 0;
+            for (ClanData.Member m : c.members()) {
+                if (Bukkit.getPlayer(m.player()) != null) online++;
+                kills += stat(m.player(), "kills");
+                deaths += stat(m.player(), "deaths");
+            }
+            List<String> vices = new ArrayList<>();
+            for (UUID v : c.withRole(ClanRole.VICE)) vices.add(Names.of(v));
+            pane.content(3, ClanTabs.this.icon("overview", Material.WHITE_BANNER, "clan", name(c),
+                    "leader", Names.of(c.leader()), "vices", vices.isEmpty() ? cfg.str("none", "None") : String.join(", ", vices),
+                    "kills", Numbers.grouped(kills), "deaths", Numbers.grouped(deaths),
+                    "position", plugin.manager().clans() == null ? "-" : "#" + rank(c),
+                    "points", Numbers.grouped(c.points()), "online", online, "offline", c.size() - online,
+                    "members", c.size(), "slots", c.maxMembers()), null);
+            List<ClanData.Member> members = new ArrayList<>(c.members());
+            members.sort(Comparator.<ClanData.Member>comparingInt(m -> m.role().ordinal())
+                    .thenComparing(m -> Names.of(m.player()).toLowerCase()));
+            boolean manager = Managers.manages(c, me);
+            int i = 7;
+            for (ClanData.Member m : members) {
+                if (i >= 28) break;
+                UUID u = m.player();
+                boolean on = Bukkit.getPlayer(u) != null;
+                List<String> lore = new ArrayList<>(Text.fill(cfg.list("member.lore"), "role", role(m.role()),
+                        "kd", kd(u), "kills", stat(u, "kills"), "deaths", stat(u, "deaths"),
+                        "points", Numbers.grouped(m.contribution()),
+                        "streak", GenMenuApi.profile(u, "ks.current") == null ? "0" : GenMenuApi.profile(u, "ks.current"),
+                        "highest", stat(u, "highest-killstreak"),
+                        "status", cfg.str(on ? "member.online" : "member.offline", "")));
+                if (manager && !u.equals(me)) lore.addAll(cfg.list("member.lore-manage"));
+                pane.content(i++, head(u, Text.fill(cfg.str("member.name", "&e%player%"), "player", Names.of(u)), lore),
+                        click -> {
+                            if (!manager || u.equals(me) || !click.isShiftClick()) return;
+                            managing.put(me, u);
+                            pane.redraw();
+                        });
+            }
+            pane.content(29, ClanTabs.this.icon("shield", Material.SHIELD), click ->
+                    closed(viewer, () -> GenMenuApi.openShield(viewer)));
+            pane.content(31, ClanTabs.this.icon("cores", Material.SEA_LANTERN), click ->
+                    pane.openTab(cfg.str("cores.tab", "shop:utility+turrets")));
+            int rows = vaultRows(c.uuid());
+            pane.content(33, ClanTabs.this.icon("vault", Material.BARREL, "rows", rows, "max", maxRows(),
+                    "price", cfg.longValue("vault.row-price-xu", 250)), click -> {
+                if (click == ClickType.RIGHT) buyRow(viewer, c, pane::redraw);
+                else if (click == ClickType.LEFT) closed(viewer, () -> plugin.clanVault().open(viewer));
             });
-            pane.content(18, ClanTabs.this.icon("info.icon", Material.SHIELD), click ->
-                    closed(viewer, () -> plugin.guis().openIcons(viewer)));
-            pane.content(19, ClanTabs.this.icon("info.flag", Material.LOOM), click -> {
-                if (!plugin.manager().can(c, me, RolePermission.EDIT_FLAG)) {
-                    plugin.messages().send(viewer, "error-no-permission");
-                    return;
-                }
-                closed(viewer, () -> plugin.guis().openFlag(viewer));
-            });
-            pane.content(22, ClanTabs.this.icon("info.history", Material.BOOK), click ->
-                    closed(viewer, () -> plugin.guis().openHistory(viewer)));
-            pane.content(23, ClanTabs.this.icon("info.chat", Material.PAPER), null);
-            if (c.leader().equals(me)) {
-                pane.content(33, ClanTabs.this.icon("info.disband", Material.TNT), click -> {
-                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().disband(viewer));
-                });
-            } else {
-                pane.content(33, ClanTabs.this.icon("info.leave", Material.OAK_DOOR), click -> {
-                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().leave(viewer));
-                });
+            if (plugin.manager().can(c, me, RolePermission.INVITE_MEMBERS)) {
+                int pending = plugin.manager().invites().ofClan(c.uuid()).size();
+                pane.footer(1, ClanTabs.this.icon("invite", Material.LIME_DYE, "pending", pending), click ->
+                        closed(viewer, () -> plugin.actions().startInvite(viewer)));
             }
         }
 
+        private int rank(ClanData c) {
+            List<ClanData> all = new ArrayList<>(plugin.manager().clans());
+            all.sort((a, b) -> Long.compare(b.points(), a.points()));
+            return all.indexOf(c) + 1;
+        }
+
+        private void renderManage(Player viewer, ClanData c, UUID target, Pane pane) {
+            UUID me = viewer.getUniqueId();
+            boolean leader = c.leader().equals(me);
+            boolean canKick = plugin.manager().can(c, me, RolePermission.KICK_MEMBERS);
+            ClanData.Member m = c.member(target);
+            pane.content(3, head(target, Text.fill(cfg.str("manage.name", "&eManage %player%"), "player", Names.of(target)),
+                    Text.fill(cfg.list("manage.lore"), "role", role(m.role()), "kd", kd(target),
+                            "points", Numbers.grouped(m.contribution()))), null);
+            if (leader) {
+                pane.content(15, ClanTabs.this.icon("manage.promote", Material.LIME_DYE), click -> {
+                    plugin.actions().setRole(viewer, target, ClanRole.VICE);
+                    pane.redraw();
+                });
+                pane.content(16, ClanTabs.this.icon("manage.demote", Material.ORANGE_DYE), click -> {
+                    plugin.actions().setRole(viewer, target, ClanRole.MEMBER);
+                    pane.redraw();
+                });
+                pane.content(17, ClanTabs.this.icon("manage.transfer", Material.GOLDEN_HELMET), click -> {
+                    if (click != ClickType.SHIFT_LEFT) return;
+                    managing.remove(me);
+                    closed(viewer, () -> plugin.actions().setRole(viewer, target, ClanRole.LEADER));
+                });
+            }
+            if (leader || (canKick && m.role() == ClanRole.MEMBER)) {
+                pane.content(19, ClanTabs.this.icon("manage.kick", Material.BARRIER), click -> {
+                    if (click != ClickType.SHIFT_RIGHT) return;
+                    managing.remove(me);
+                    closed(viewer, () -> plugin.actions().kick(viewer, target, true));
+                });
+            }
+            pane.footer(1, ClanTabs.this.icon("manage.back", Material.ARROW), click -> {
+                managing.remove(me);
+                pane.redraw();
+            });
+        }
+
         private void renderNoClan(Player viewer, Pane pane) {
-            pane.content(3, ClanTabs.this.icon("info.create", Material.WHITE_BANNER), click ->
+            pane.content(3, ClanTabs.this.icon("create", Material.WHITE_BANNER), click ->
                     closed(viewer, () -> plugin.actions().startCreate(viewer, null)));
             List<InviteManager.Invite> invites = plugin.manager().invites().forPlayer(viewer.getUniqueId());
             int i = 14;
@@ -161,7 +313,7 @@ public final class ClanTabs {
                 if (i >= 35) break;
                 ClanData from = plugin.manager().clan(inv.clan());
                 if (from == null) continue;
-                pane.content(i++, ClanTabs.this.icon("info.invite", Material.PAPER, "clan", name(from),
+                pane.content(i++, ClanTabs.this.icon("invite-from", Material.PAPER, "clan", name(from),
                         "inviter", Names.of(inv.inviter())), click -> {
                     if (click == ClickType.LEFT) plugin.actions().accept(viewer, from);
                     else if (click == ClickType.RIGHT) plugin.actions().deny(viewer, from);
@@ -169,134 +321,123 @@ public final class ClanTabs {
                     pane.redraw();
                 });
             }
-            pane.content(10, ClanTabs.this.icon("info.list", Material.SPYGLASS), click ->
+            pane.content(5, ClanTabs.this.icon("list", Material.SPYGLASS), click ->
                     closed(viewer, () -> plugin.guis().openList(viewer)));
         }
     }
 
-    // ------------------------------------------------------------------ members
+    // ------------------------------------------------------------------ Team Shop
 
-    final class Members implements MenuTab {
+    final class Shop implements MenuTab {
         @Override
         public String id() {
-            return "clan-members";
+            return "team-shop";
         }
 
         @Override
         public ItemStack icon(Player viewer) {
-            ClanData c = clan(viewer);
-            return ClanTabs.this.icon("tabs.members", Material.PLAYER_HEAD, "members", c == null ? 0 : c.size(),
-                    "slots", c == null ? 0 : c.maxMembers());
+            return ClanTabs.this.icon("tabs.shop", Material.EMERALD);
         }
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.members.title", "Thành viên");
+            return cfg.str("tabs.shop.title", "Team Shop");
         }
 
         @Override
         public void render(Player viewer, int page, Pane pane) {
+            pane.footer(0, ClanTabs.this.icon("commands", Material.BOOK), null);
             ClanData c = clan(viewer);
             if (c == null) {
-                pane.content(17, ClanTabs.this.icon("no-clan", Material.BARRIER), null);
+                pane.content(17, noClan(), null);
                 return;
             }
             UUID me = viewer.getUniqueId();
-            boolean leader = c.leader().equals(me);
-            boolean canKick = plugin.manager().can(c, me, RolePermission.KICK_MEMBERS);
-            List<ClanData.Member> members = new ArrayList<>(c.members());
-            members.sort(Comparator.<ClanData.Member>comparingInt(m -> m.role().ordinal())
-                    .thenComparing(m -> Names.of(m.player()).toLowerCase()));
-            int i = 0;
-            for (ClanData.Member m : members) {
-                if (i >= 28) break;
-                UUID target = m.player();
-                boolean online = Bukkit.getPlayer(target) != null;
-                List<String> lore = new ArrayList<>(Text.fill(cfg.list("members.lore"), "role", role(m.role()),
-                        "points", Numbers.grouped(m.contribution()),
-                        "status", cfg.str(online ? "members.online" : "members.offline", "")));
-                if (!target.equals(me)) {
-                    if (leader) lore.addAll(cfg.list("members.lore-leader"));
-                    else if (canKick && m.role() == ClanRole.MEMBER) lore.addAll(cfg.list("members.lore-kick"));
+            int slots = c.maxMembers();
+            double price = plugin.genSettings().nextSlotPrice(slots);
+            pane.content(9, ClanTabs.this.icon(price < 0 ? "slots.max" : "slots.buy", Material.EXPERIENCE_BOTTLE,
+                    "slots", slots, "next", slots + 1, "max", plugin.genSettings().maxSlots(slots),
+                    "price", price < 0 ? "-" : Numbers.money(price)), click -> {
+                if (click == ClickType.LEFT && price >= 0) closed(viewer, () -> plugin.genActions().upgradeSlots(viewer));
+            });
+            int rows = vaultRows(c.uuid());
+            pane.content(11, ClanTabs.this.icon(rows >= maxRows() ? "vault-rows.max" : "vault-rows.buy", Material.BARREL,
+                    "rows", rows, "max", maxRows(), "price", cfg.longValue("vault.row-price-xu", 250)), click -> {
+                if (click == ClickType.LEFT) buyRow(viewer, c, pane::redraw);
+            });
+            pane.content(13, ClanTabs.this.icon("icon", Material.SHIELD), click ->
+                    closed(viewer, () -> plugin.guis().openIcons(viewer)));
+            pane.content(15, ClanTabs.this.icon("banner", Material.LOOM), click -> {
+                if (!plugin.manager().can(c, me, RolePermission.EDIT_FLAG)) {
+                    plugin.messages().send(viewer, "error-no-permission");
+                    return;
                 }
-                ItemStack head = Icons.of(Material.PLAYER_HEAD, Text.fill(cfg.str("members.name", "&f%player%"),
-                        "player", Names.of(target)), lore);
-                if (head.getItemMeta() instanceof SkullMeta sm) {
-                    OfflinePlayer op = Bukkit.getOfflinePlayer(target);
-                    sm.setOwningPlayer(op);
-                    head.setItemMeta(sm);
-                }
-                pane.content(i++, head, click -> {
-                    if (target.equals(me)) return;
-                    switch (click) {
-                        case SHIFT_RIGHT -> closed(viewer, () -> plugin.actions().kick(viewer, target, true));
-                        case SHIFT_LEFT -> {
-                            if (leader) closed(viewer, () -> plugin.actions().setRole(viewer, target, ClanRole.LEADER));
-                        }
-                        case LEFT -> {
-                            if (leader) plugin.actions().setRole(viewer, target, ClanRole.VICE);
-                            pane.redraw();
-                        }
-                        case RIGHT -> {
-                            if (leader) plugin.actions().setRole(viewer, target, ClanRole.MEMBER);
-                            pane.redraw();
-                        }
-                        default -> {
-                        }
-                    }
-                });
-            }
-            if (plugin.manager().can(c, me, RolePermission.INVITE_MEMBERS)) {
-                pane.footer(1, ClanTabs.this.icon("members.invite", Material.LIME_DYE,
-                        "pending", plugin.manager().invites().ofClan(c.uuid()).size()), click ->
-                        closed(viewer, () -> plugin.actions().startInvite(viewer)));
-                pane.footer(2, ClanTabs.this.icon("members.pending", Material.PAPER,
-                        "pending", plugin.manager().invites().ofClan(c.uuid()).size()), click ->
-                        closed(viewer, () -> plugin.guis().openMain(viewer)));
-            }
+                closed(viewer, () -> plugin.guis().openFlag(viewer));
+            });
         }
     }
 
-    // ------------------------------------------------------------------ alliances
+    // ------------------------------------------------------------------ Team Upgrades & Management
 
-    final class Allies implements MenuTab {
+    final class Manage implements MenuTab {
         @Override
         public String id() {
-            return "clan-allies";
+            return "team-manage";
         }
 
         @Override
         public ItemStack icon(Player viewer) {
             ClanData c = clan(viewer);
-            return ClanTabs.this.icon("tabs.allies", Material.TOTEM_OF_UNDYING, "allies",
-                    c == null ? 0 : c.allies().size(), "max", plugin.genSettings().allyMax(),
-                    "requests", c == null ? 0 : plugin.allies().incoming(c.uuid()).size());
+            return ClanTabs.this.icon("tabs.manage", Material.WRITABLE_BOOK, "requests",
+                    c == null ? 0 : plugin.allies().incoming(c.uuid()).size());
         }
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.allies.title", "Liên minh");
+            return cfg.str("tabs.manage.title", "Team Upgrades & Management");
         }
 
         @Override
         public void render(Player viewer, int page, Pane pane) {
             ClanData c = clan(viewer);
             if (c == null) {
-                pane.content(17, ClanTabs.this.icon("no-clan", Material.BARRIER), null);
+                pane.content(17, noClan(), null);
                 return;
             }
-            boolean manages = Managers.manages(c, viewer.getUniqueId());
-            int i = 0;
+            UUID me = viewer.getUniqueId();
+            boolean manages = Managers.manages(c, me);
+            String pvp = cfg.str(c.friendlyFire() ? "settings.on" : "settings.off", c.friendlyFire() ? "ON" : "OFF");
+            pane.content(0, ClanTabs.this.icon("settings.info", Material.WHITE_BANNER, "clan", name(c), "key", c.key(),
+                    "description", c.description().isEmpty() ? cfg.str("settings.no-description", "-") : c.description(),
+                    "pvp", pvp, "allies", c.allies().size(), "max", plugin.genSettings().allyMax()), null);
+            pane.content(1, ClanTabs.this.icon("settings.rename", Material.NAME_TAG), click ->
+                    closed(viewer, () -> plugin.actions().startRename(viewer)));
+            pane.content(2, ClanTabs.this.icon("settings.description", Material.WRITABLE_BOOK), click ->
+                    closed(viewer, () -> plugin.actions().startDescription(viewer)));
+            pane.content(3, ClanTabs.this.icon("settings.pvp", Material.IRON_SWORD, "pvp", pvp), click -> {
+                plugin.actions().toggleFriendlyFire(viewer);
+                pane.redraw();
+            });
+            pane.content(4, ClanTabs.this.icon("settings.chat", Material.PAPER), null);
+            if (c.leader().equals(me)) {
+                pane.content(6, ClanTabs.this.icon("settings.disband", Material.TNT), click -> {
+                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().disband(viewer));
+                });
+            } else {
+                pane.content(6, ClanTabs.this.icon("settings.leave", Material.OAK_DOOR), click -> {
+                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().leave(viewer));
+                });
+            }
+            // alliances: row 2 = allies, row 3-4 = requests
+            int i = 14;
             for (UUID id : List.copyOf(c.allies())) {
                 ClanData a = plugin.manager().clan(id);
-                if (a == null || i >= 14) continue;
+                if (a == null || i >= 21) continue;
                 List<String> lore = new ArrayList<>(Text.fill(cfg.list("allies.lore"), "leader", Names.of(a.leader()),
                         "members", a.size(), "slots", a.maxMembers()));
                 if (manages) lore.addAll(cfg.list("allies.lore-manage"));
                 pane.content(i++, Icons.of(Material.WHITE_BANNER, name(a), lore), click -> {
-                    if (click == ClickType.SHIFT_RIGHT && manages) {
-                        closed(viewer, () -> plugin.genActions().remove(viewer, a.key()));
-                    }
+                    if (click == ClickType.SHIFT_RIGHT && manages) closed(viewer, () -> plugin.genActions().remove(viewer, a.key()));
                 });
             }
             i = 21;
@@ -314,96 +455,119 @@ public final class ClanTabs {
                     pane.redraw();
                 });
             }
-            pane.footer(1, ClanTabs.this.icon("allies.invite", Material.WRITABLE_BOOK, "max",
+            pane.footer(1, ClanTabs.this.icon("allies.invite", Material.TOTEM_OF_UNDYING, "max",
                     plugin.genSettings().allyMax()), click -> closed(viewer, () ->
                     plugin.messages().send(viewer, "ally-how-to", "max", plugin.genSettings().allyMax())));
+            pane.footer(2, ClanTabs.this.icon("settings.list", Material.SPYGLASS), click ->
+                    closed(viewer, () -> plugin.guis().openList(viewer)));
         }
     }
 
-    // ------------------------------------------------------------------ slots, vault, ranking
+    // ------------------------------------------------------------------ Team Logs
 
-    final class Slots implements MenuTab {
+    final class Logs implements MenuTab {
+        private static final int PER_PAGE = 28;
+
         @Override
         public String id() {
-            return "clan-slots";
+            return "team-logs";
         }
 
         @Override
         public ItemStack icon(Player viewer) {
-            return ClanTabs.this.icon("tabs.slots", Material.EXPERIENCE_BOTTLE);
+            return ClanTabs.this.icon("tabs.logs", Material.REDSTONE);
         }
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.slots.title", "Nâng slot");
+            return cfg.str("tabs.logs.title", "Team Logs");
+        }
+
+        private List<String> filters() {
+            return cfg.keys("logs.filters");
+        }
+
+        @Override
+        public int pages(Player viewer) {
+            Database.HistoryPage p = logs.get(viewer.getUniqueId());
+            return p == null ? 1 : Math.max(1, (p.total() + PER_PAGE - 1) / PER_PAGE);
         }
 
         @Override
         public void render(Player viewer, int page, Pane pane) {
             ClanData c = clan(viewer);
             if (c == null) {
-                pane.content(17, ClanTabs.this.icon("no-clan", Material.BARRIER), null);
+                pane.content(17, noClan(), null);
                 return;
             }
-            int slots = c.maxMembers();
-            double price = plugin.genSettings().nextSlotPrice(slots);
-            pane.content(17, ClanTabs.this.icon(price < 0 ? "slots.max" : "slots.buy", Material.EXPERIENCE_BOTTLE,
-                    "slots", slots, "next", slots + 1, "max", plugin.genSettings().maxSlots(slots),
-                    "price", price < 0 ? "-" : Numbers.money(price)), click -> {
-                if (click == ClickType.LEFT && price >= 0) closed(viewer, () -> plugin.genActions().upgradeSlots(viewer));
+            UUID me = viewer.getUniqueId();
+            int f = logFilter.getOrDefault(me, -1);
+            List<String> filters = filters();
+            String key = c.uuid() + ":" + f + ":" + page;
+            Database.HistoryPage loaded = logs.get(me);
+            if (loaded == null || !key.equals(logKey.get(me))) {
+                pane.content(17, ClanTabs.this.icon("logs.loading", Material.CLOCK), null);
+                load(viewer, c.uuid(), f, page, key, pane);
+            } else {
+                HistoryFormat format = new HistoryFormat(plugin.menus().menu("clan-history"), plugin.messages(),
+                        plugin.roles(), plugin.icons(), plugin.pointsConfig().zone());
+                int i = 0;
+                for (Database.HistoryRow row : loaded.rows()) {
+                    if (i >= PER_PAGE) break;
+                    HistoryFormat.Sheet s = format.render(row);
+                    pane.content(i++, sheet(s), null);
+                }
+                if (loaded.rows().isEmpty()) pane.content(17, ClanTabs.this.icon("logs.empty", Material.BARRIER), null);
+            }
+            List<String> lore = new ArrayList<>(cfg.list("logs.filter.lore-top"));
+            lore.add(Text.fill(cfg.str(f < 0 ? "logs.filter.line-selected" : "logs.filter.line", "%name%"),
+                    "name", cfg.str("logs.filter.all", "All Logs")));
+            for (int k = 0; k < filters.size(); k++) {
+                lore.add(Text.fill(cfg.str(f == k ? "logs.filter.line-selected" : "logs.filter.line", "%name%"),
+                        "name", cfg.str("logs.filters." + filters.get(k) + ".name", filters.get(k))));
+            }
+            lore.addAll(cfg.list("logs.filter.lore-bottom"));
+            pane.footer(1, Icons.of(Material.HOPPER, cfg.str("logs.filter.name", "&#FF5555Logs Filter"), lore), click -> {
+                int next = f + 1 >= filters.size() ? -1 : f + 1;
+                logFilter.put(me, next);
+                logs.remove(me);
+                pane.redraw();
             });
         }
-    }
 
-    final class Vault implements MenuTab {
-        @Override
-        public String id() {
-            return "clan-vault";
+        private ItemStack sheet(HistoryFormat.Sheet s) {
+            ItemStack item = new ItemStack(Material.PAPER);
+            ItemMeta meta = item.getItemMeta();
+            meta.displayName(com.dex.genclans.text.Text.parse(s.name()).decorationIfAbsent(TextDecoration.ITALIC,
+                    TextDecoration.State.FALSE));
+            List<Component> lore = new ArrayList<>();
+            for (String l : s.lore()) {
+                lore.add(com.dex.genclans.text.Text.parse(l).decorationIfAbsent(TextDecoration.ITALIC,
+                        TextDecoration.State.FALSE));
+            }
+            meta.lore(lore);
+            item.setItemMeta(meta);
+            return item;
         }
 
-        @Override
-        public ItemStack icon(Player viewer) {
-            return ClanTabs.this.icon("tabs.vault", Material.BARREL);
-        }
-
-        @Override
-        public String title(Player viewer) {
-            return cfg.str("tabs.vault.title", "Kho clan");
-        }
-
-        @Override
-        public void render(Player viewer, int page, Pane pane) {
-        }
-
-        @Override
-        public Runnable direct(Player viewer) {
-            return () -> plugin.clanVault().open(viewer);
-        }
-    }
-
-    final class Top implements MenuTab {
-        @Override
-        public String id() {
-            return "clan-top";
-        }
-
-        @Override
-        public ItemStack icon(Player viewer) {
-            return ClanTabs.this.icon("tabs.top", Material.SPYGLASS);
-        }
-
-        @Override
-        public String title(Player viewer) {
-            return cfg.str("tabs.top.title", "Danh sách clan");
-        }
-
-        @Override
-        public void render(Player viewer, int page, Pane pane) {
-        }
-
-        @Override
-        public Runnable direct(Player viewer) {
-            return () -> plugin.guis().openList(viewer);
+        private void load(Player viewer, UUID clan, int f, int page, String key, Pane pane) {
+            List<String> types = new ArrayList<>();
+            List<String> filters = filters();
+            if (f >= 0 && f < filters.size()) {
+                for (String t : cfg.list("logs.filters." + filters.get(f) + ".types")) {
+                    HistoryType ht = HistoryType.of(t);
+                    if (ht != null) types.add(ht.key());
+                }
+            }
+            UUID me = viewer.getUniqueId();
+            logKey.put(me, key);
+            plugin.database().historyPage(clan, types, page * PER_PAGE, PER_PAGE).whenComplete((r, error) ->
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (error != null) plugin.getLogger().log(Level.WARNING, "Could not read the clan history", error);
+                        if (!key.equals(logKey.get(me))) return;
+                        logs.put(me, r == null ? new Database.HistoryPage(List.of(), 0) : r);
+                        pane.redraw();
+                    }));
         }
     }
 }
