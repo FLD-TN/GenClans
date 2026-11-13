@@ -82,6 +82,8 @@ public final class RoleRegistry {
                             () -> logger.warning("[" + FILE + "] Unknown permission '" + name + "' for " + role.key()));
                 }
             }
+            // the vault was open to every member before; roles.yml files written earlier do not list it (B69)
+            if (role != ClanRole.LEADER) perms.add(RolePermission.USE_VAULT);
             int max = switch (role) {
                 case LEADER -> 1;
                 case VICE -> s == null ? 1 : (int) YamlFiles.integer(s, "max", 1);

@@ -14,7 +14,11 @@ public enum RolePermission {
     SET_DESCRIPTION,
     EDIT_FLAG,
     MODIFY_FRIENDLY_FIRE,
-    USE_CLAN_CHAT;
+    USE_CLAN_CHAT,
+    /** Team Permissions menu: change what lower roles may do (B69). */
+    MANAGE_PERMISSIONS,
+    /** Open the clan vault; every role had it before 1.5 (B69). */
+    USE_VAULT;
 
     public static Optional<RolePermission> parse(String name) {
         if (name == null) return Optional.empty();

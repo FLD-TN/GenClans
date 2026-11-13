@@ -46,6 +46,16 @@ public final class MainMenu {
         }
     }
 
+    /** Team Upgrades &amp; Management on Team Permissions; false without GenCore. */
+    public static boolean permissions(GenClansPlugin plugin, Player p) {
+        if (!available() || plugin.clanTabs() == null) return false;
+        try {
+            return ((ClanTabs) plugin.clanTabs()).openPermissions(p);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** Team Members showing another team (read only); false without GenCore. */
     public static boolean preview(GenClansPlugin plugin, Player p, java.util.UUID clan) {
         if (!available() || plugin.clanTabs() == null) return false;

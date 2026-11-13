@@ -25,7 +25,7 @@ public final class ClanCommand implements TabExecutor {
 
     static final List<String> SUBCOMMANDS = List.of("create", "disband", "invite", "uninvite", "accept", "deny",
             "invites", "leave", "kick", "setrole", "promote", "demote", "transfer", "rename", "description", "flag",
-            "pvp", "chat", "settings", "icons", "ally", "nangcap", "kho", "lichsu", "info", "list", "top", "help");
+            "pvp", "chat", "permissions", "settings", "icons", "ally", "nangcap", "kho", "lichsu", "info", "list", "top", "help");
 
     private final GenClansPlugin plugin;
 
@@ -121,6 +121,10 @@ public final class ClanCommand implements TabExecutor {
                 if (args.length < 2) actions().toggleChatMode(p);
                 else plugin.clanChat().send(p, String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
             }
+            case "permissions", "perms", "quyen" -> {
+                if (plugin.manager().of(p.getUniqueId()) == null) actions().fail(p, Outcome.NOT_IN_CLAN);
+                else plugin.guis().openSettings(p);
+            }
             case "settings" -> {
                 if (plugin.manager().of(p.getUniqueId()) == null) actions().fail(p, Outcome.NOT_IN_CLAN);
                 else plugin.guis().openSettings(p);
@@ -153,7 +157,8 @@ public final class ClanCommand implements TabExecutor {
             return;
         }
         if (args.length < 2) {
-            if (!com.dex.genclans.gencore.MainMenu.open(p, "team-manage")) new com.dex.genclans.gui.AllyMenu(plugin, p).open();
+            // Team Management is Pika's permission list now (B69): allies keep the GenClans ally menu
+            new com.dex.genclans.gui.AllyMenu(plugin, p).open();
             return;
         }
         String action = args[1].toLowerCase(Locale.ROOT);

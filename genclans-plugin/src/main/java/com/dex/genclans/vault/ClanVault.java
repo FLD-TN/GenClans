@@ -85,6 +85,10 @@ public final class ClanVault implements Listener {
             plugin.messages().send(p, "error-not-in-clan");
             return;
         }
+        if (!plugin.manager().can(clan, p.getUniqueId(), com.dex.genclans.clan.RolePermission.USE_VAULT)) {
+            plugin.messages().send(p, "error-no-permission");
+            return;
+        }
         Holder h = open.get(clan.uuid());
         if (h == null) {
             h = new Holder(clan.uuid());

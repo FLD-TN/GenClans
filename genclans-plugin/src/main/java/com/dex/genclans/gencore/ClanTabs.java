@@ -42,7 +42,7 @@ import java.util.logging.Level;
  *   raid shield 43; also shows another team read only ({@code /clan info <team>}, a click in Team Top)</li>
  *   <li>Team Upgrades &amp; Management: sub tabs on row 0 (2 Team Shop, 3 Team Management) lit on row 1;
  *   shop = +1 member slot (32), information (50)</li>
- *   <li>Team Logs, Team Cosmetics (tag colour, bracket colour, bracket symbol, banner)</li>
+ *   <li>Team Logs (Team Cosmetics removed, B69)</li>
  * </ul>
  * GenEvents adds Team Top and Team Payouts. Only loaded when GenCore is installed.
  */
@@ -64,8 +64,8 @@ public final class ClanTabs {
     private final Map<UUID, UUID> viewing = new HashMap<>();
     /** viewer -> sub tab of Team Upgrades &amp; Management (0 shop, 1 management). */
     private final Map<UUID, Integer> subTab = new HashMap<>();
-    /** viewer -> open cosmetic category. */
-    private final Map<UUID, String> cosmetic = new HashMap<>();
+    /** "clan:PERMISSION:RoleKey" -> allowed, from the GenCore profile of the clan (read from any thread). */
+    private final Map<String, Boolean> perms = new java.util.concurrent.ConcurrentHashMap<>();
     /** viewer -> log filter index (-1 = all). */
     private final Map<UUID, Integer> logFilter = new HashMap<>();
     /** viewer -> loaded log page. */
@@ -79,7 +79,6 @@ public final class ClanTabs {
 
     public void reload() {
         cfg = Cfg.load(plugin, "team-menu.yml");
-        TeamTag.configure(this::tagOf);
     }
 
     /** Registers the tabs; returns the instance (to reload / unregister), {@code null} on failure. */
@@ -89,15 +88,56 @@ public final class ClanTabs {
         GenMenuApi.registerTab(group, t.new Members());
         GenMenuApi.registerTab(group, t.new Manage());
         GenMenuApi.registerTab(group, t.new Logs());
-        GenMenuApi.registerTab(group, t.new Cosmetics());
         plugin.clanVault().rowsResolver(t::vaultRows);
+        t.loadPermissions();
+        plugin.manager().permissionOverride(t::override);
         return t;
     }
 
     public void unregister() {
         for (String id : IDS) GenMenuApi.unregisterTab(id);
         plugin.clanVault().rowsResolver(null);
-        TeamTag.configure(null);
+        plugin.manager().permissionOverride(null);
+    }
+
+    /** Team Upgrades &amp; Management opened on Team Permissions ({@code /clan permissions}). */
+    public boolean openPermissions(Player p) {
+        subTab.put(p.getUniqueId(), 1);
+        return GenMenuApi.openTab(p, "team-manage");
+    }
+
+    // ------------------------------------------------------------------ per-clan permissions (B69)
+
+    private static String permKey(RolePermission perm, ClanRole role) {
+        return "perm." + perm.name() + "." + role.key();
+    }
+
+    private void loadPermissions() {
+        perms.clear();
+        for (RolePermission perm : RolePermission.values()) {
+            for (ClanRole role : ClanRole.values()) {
+                if (role == ClanRole.LEADER) continue;
+                String key = permKey(perm, role);
+                GenMenuApi.profilesWith(key).forEach((clan, v) -> perms.put(clan + ":" + key, "1".equals(v)));
+            }
+        }
+    }
+
+    private Boolean override(UUID clan, ClanRole role, RolePermission perm) {
+        return perms.get(clan + ":" + permKey(perm, role));
+    }
+
+    private void setPermission(UUID clan, ClanRole role, RolePermission perm, boolean on) {
+        String key = permKey(perm, role);
+        perms.put(clan + ":" + key, on);
+        GenMenuApi.profile(clan, key, on ? "1" : "0");
+    }
+
+    /** Whether the viewer may switch a permission of a role: Team Permissions + a role below their own. */
+    private boolean canToggle(ClanData c, UUID viewer, ClanRole role) {
+        ClanRole own = c.roleOf(viewer);
+        return own != null && role != ClanRole.LEADER && role.ordinal() > own.ordinal()
+                && plugin.manager().can(c, viewer, RolePermission.MANAGE_PERMISSIONS);
     }
 
     /** Team Members showing another team (read only). */
@@ -407,8 +447,23 @@ public final class ClanTabs {
         @Override
         public String title(Player viewer) {
             int sub = subTab.getOrDefault(viewer.getUniqueId(), 0);
-            return cfg.str(sub == 0 ? "tabs.manage.title-shop" : "tabs.manage.title-management",
-                    sub == 0 ? "Team Shop" : "Team Management");
+            return cfg.str(sub == 0 ? "tabs.manage.title-shop" : "tabs.manage.title-permissions",
+                    sub == 0 ? "Team Shop" : "Team Permissions");
+        }
+
+        @Override
+        public int pages(Player viewer) {
+            if (subTab.getOrDefault(viewer.getUniqueId(), 0) == 0) return 1;
+            int max = 1;
+            for (String key : cfg.keys("permissions.list")) {
+                max = Math.max(max, (int) cfg.integer("permissions.list." + key + ".page", 1));
+            }
+            return max;
+        }
+
+        @Override
+        public boolean framePaging(Player viewer) {
+            return false;
         }
 
         @Override
@@ -429,14 +484,14 @@ public final class ClanTabs {
                 pane.slot(slot, glass(slot - 11 == sub ? Material.LIME_STAINED_GLASS_PANE
                         : Material.GRAY_STAINED_GLASS_PANE), null);
             }
-            pane.slot(50, ClanTabs.this.icon("information", Material.BOOK), null);
+            pane.slot(50, ClanTabs.this.icon(sub == 0 ? "information" : "permissions.information", Material.BOOK), null);
             ClanData c = clan(viewer);
             if (c == null) {
                 pane.slot(32, noClan(), null);
                 return;
             }
             if (sub == 0) renderShop(viewer, c, pane);
-            else renderManagement(viewer, c, pane);
+            else renderPermissions(viewer, c, page, pane);
         }
 
         private void renderShop(Player viewer, ClanData c, Pane pane) {
@@ -464,62 +519,114 @@ public final class ClanTabs {
             });
         }
 
-        private void renderManagement(Player viewer, ClanData c, Pane pane) {
-            UUID me = viewer.getUniqueId();
-            boolean manages = Managers.manages(c, me);
-            String pvp = cfg.str(c.friendlyFire() ? "settings.on" : "settings.off", c.friendlyFire() ? "ON" : "OFF");
-            pane.slot(20, ClanTabs.this.icon("settings.info", Material.WHITE_BANNER, "clan", c.name().ampersand(),
-                    "key", c.key(),
-                    "description", c.description().isEmpty() ? cfg.str("settings.no-description", "-") : c.description(),
-                    "pvp", pvp, "allies", c.allies().size(), "max", plugin.genSettings().allyMax()), null);
-            pane.slot(21, ClanTabs.this.icon("settings.rename", Material.NAME_TAG), click ->
-                    closed(viewer, () -> plugin.actions().startRename(viewer)));
-            pane.slot(22, ClanTabs.this.icon("settings.description", Material.WRITABLE_BOOK), click ->
-                    closed(viewer, () -> plugin.actions().startDescription(viewer)));
-            pane.slot(23, ClanTabs.this.icon("settings.pvp", Material.IRON_SWORD, "pvp", pvp), click -> {
-                plugin.actions().toggleFriendlyFire(viewer);
-                pane.redraw();
-            });
-            pane.slot(24, ClanTabs.this.icon("settings.chat", Material.PAPER), null);
-            pane.slot(25, ClanTabs.this.icon("allies.invite", Material.TOTEM_OF_UNDYING, "max",
-                    plugin.genSettings().allyMax()), click -> closed(viewer, () ->
-                    plugin.messages().send(viewer, "ally-how-to", "max", plugin.genSettings().allyMax())));
-            if (c.leader().equals(me)) {
-                pane.slot(26, ClanTabs.this.icon("settings.disband", Material.TNT), click -> {
-                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().disband(viewer));
-                });
-            } else {
-                pane.slot(26, ClanTabs.this.icon("settings.leave", Material.OAK_DOOR), click -> {
-                    if (click == ClickType.SHIFT_LEFT) closed(viewer, () -> plugin.actions().leave(viewer));
+        /** Pika Team Permissions: one item per permission (permissions.list), a click opens its role menu. */
+        private void renderPermissions(Player viewer, ClanData c, int page, Pane pane) {
+            for (String key : cfg.keys("permissions.list")) {
+                RolePermission perm = RolePermission.parse(key).orElse(null);
+                String path = "permissions.list." + key;
+                if (perm == null || cfg.integer(path + ".page", 1) - 1 != page) continue;
+                List<String> lore = new ArrayList<>(cfg.list("permissions.item.lore-top"));
+                lore.addAll(cfg.list(path + ".description"));
+                lore.addAll(cfg.list("permissions.item.lore-bottom"));
+                ItemStack item = Icons.of(Icons.material(cfg.str(path + ".material", "PAPER"), Material.PAPER),
+                        Text.fill(cfg.str("permissions.item.name", "&e&l%name%"), "name", cfg.str(path + ".name", key)),
+                        lore);
+                String texture = cfg.str(path + ".texture", "");
+                if (!texture.isEmpty()) item = Icons.texture(item, texture);
+                pane.slot((int) cfg.integer(path + ".slot", 21), item, click -> {
+                    if (click == ClickType.LEFT || click == ClickType.RIGHT) {
+                        new PermissionMenu(viewer, c.uuid(), perm, path).open();
+                    }
                 });
             }
-            // row 3 = allies, row 4 = alliance requests
-            int i = 29;
-            for (UUID id : List.copyOf(c.allies())) {
-                ClanData a = plugin.manager().clan(id);
-                if (a == null || i > 35) continue;
-                List<String> lore = new ArrayList<>(Text.fill(cfg.list("allies.lore"), "leader", Names.of(a.leader()),
-                        "members", a.size(), "slots", a.maxMembers()));
-                if (manages) lore.addAll(cfg.list("allies.lore-manage"));
-                pane.slot(i++, head(a.leader(), a.name().ampersand(), lore), click -> {
-                    if (click == ClickType.SHIFT_RIGHT && manages) closed(viewer, () -> plugin.genActions().remove(viewer, a.key()));
-                });
+            int pages = pages(viewer);
+            if (page > 0) {
+                pane.slot((int) cfg.integer("permissions.previous.slot", 46),
+                        ClanTabs.this.icon("permissions.previous", Material.ARROW), click -> pane.page(page - 1));
             }
-            i = 38;
-            for (UUID id : plugin.allies().incoming(c.uuid())) {
-                ClanData from = plugin.manager().clan(id);
-                if (from == null || i > 44) continue;
-                List<String> lore = new ArrayList<>(Text.fill(cfg.list("allies.request-lore"),
-                        "leader", Names.of(from.leader()), "members", from.size()));
-                if (manages) lore.addAll(cfg.list("allies.request-manage"));
-                pane.slot(i++, Icons.of(Material.PAPER, from.name().ampersand(), lore), click -> {
-                    if (!manages) return;
-                    if (click == ClickType.LEFT) plugin.genActions().accept(viewer, from.key());
-                    else if (click == ClickType.RIGHT) plugin.genActions().deny(viewer, from.key());
-                    else return;
-                    pane.redraw();
-                });
+            if (page < pages - 1) {
+                pane.slot((int) cfg.integer("permissions.next.slot", 52),
+                        ClanTabs.this.icon("permissions.next", Material.ARROW), click -> pane.page(page + 1));
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ one permission (Pika: 4 rows)
+
+    /** Roles of one permission: head + Has / No Permission dye per role, Go Back. The Leader is always on. */
+    final class PermissionMenu extends com.dex.genclans.gui.Menu {
+        private final UUID clan;
+        private final RolePermission perm;
+        private final String path;
+
+        PermissionMenu(Player viewer, UUID clan, RolePermission perm, String path) {
+            super(ClanTabs.this.plugin, viewer);
+            this.clan = clan;
+            this.perm = perm;
+            this.path = path;
+        }
+
+        @Override
+        protected Component title() {
+            return Text.color(cfg.str(path + ".name", perm.name()));
+        }
+
+        @Override
+        protected int rows() {
+            return (int) cfg.integer("permission-menu.rows", 4);
+        }
+
+        private String plainRole(ClanRole r) {
+            return cfg.str("permission-menu.role-names." + r.key(), plugin.roles().display(r));
+        }
+
+        @Override
+        protected void draw() {
+            ClanData c = plugin.manager().clan(clan);
+            if (c == null || !c.isMember(viewer.getUniqueId())) {
+                Bukkit.getScheduler().runTask(plugin, () -> viewer.closeInventory());
+                return;
+            }
+            String base = "permission-menu.";
+            for (ClanRole r : List.of(ClanRole.MEMBER, ClanRole.VICE, ClanRole.LEADER)) {
+                String rp = base + "roles." + r.key();
+                boolean on = plugin.manager().roleCan(c, r, perm);
+                boolean toggle = canToggle(c, viewer.getUniqueId(), r);
+                String role = plainRole(r);
+                String state = cfg.str(on ? base + "state-on" : base + "state-off", on ? "Has Permission" : "No Permission");
+                List<String> lore = new ArrayList<>(cfg.list(path + ".description"));
+                lore.addAll(Text.fill(cfg.list(base + "head-lore"), "state", state));
+                lore.addAll(cfg.list(r == ClanRole.LEADER ? base + "head-locked" : toggle ? base + "head-click"
+                        : base + "head-no-access"));
+                ItemStack head = Icons.of(Icons.material(cfg.str(rp + ".material", "PLAYER_HEAD"), Material.PLAYER_HEAD),
+                        Text.fill(cfg.str(base + "head-name", "&e&l%role%"), "role", role), lore);
+                String texture = cfg.str(rp + ".texture", "");
+                if (!texture.isEmpty()) head = Icons.texture(head, texture);
+                String tp = base + (on ? "toggle-on" : "toggle-off");
+                ItemStack dye = Icons.of(Icons.material(cfg.str(tp + ".material", on ? "LIME_DYE" : "GRAY_DYE"),
+                                on ? Material.LIME_DYE : Material.GRAY_DYE), cfg.str(tp + ".name", state),
+                        Text.fill(cfg.list(tp + ".lore"), "role", role));
+                java.util.function.Consumer<ClickType> click = type -> flip(r);
+                set((int) cfg.integer(rp + ".head", 13), head, click);
+                set((int) cfg.integer(rp + ".toggle", 22), dye, click);
+            }
+            set((int) cfg.integer(base + "back.slot", 31), Icons.of(cfg, base + "back", Material.RED_BED), type -> back());
+        }
+
+        private void flip(ClanRole r) {
+            ClanData c = plugin.manager().clan(clan);
+            if (c == null || r == ClanRole.LEADER) return;
+            if (!canToggle(c, viewer.getUniqueId(), r)) {
+                plugin.messages().send(viewer, "error-no-permission");
+                return;
+            }
+            setPermission(clan, r, perm, !plugin.manager().roleCan(c, r, perm));
+            refresh();
+        }
+
+        private void back() {
+            subTab.put(viewer.getUniqueId(), 1);
+            if (!GenMenuApi.openTab(viewer, "team-manage")) viewer.closeInventory();
         }
     }
 
@@ -628,134 +735,6 @@ public final class ClanTabs {
                         logs.put(me, r == null ? new Database.HistoryPage(List.of(), 0) : r);
                         pane.redraw();
                     }));
-        }
-    }
-
-    // ------------------------------------------------------------------ Team Cosmetics
-
-    /** Profile keys (on the clan's uuid) of the chosen cosmetics. */
-    private static String cosKey(String category) {
-        return "cos." + category;
-    }
-
-    private String chosen(UUID clan, String category) {
-        String v = GenMenuApi.profile(clan, cosKey(category));
-        List<String> ids = cfg.keys("cosmetics." + category + ".options");
-        if (v != null && ids.contains(v)) return v;
-        String def = cfg.str("cosmetics." + category + ".default", "");
-        return ids.contains(def) ? def : ids.isEmpty() ? "" : ids.get(0);
-    }
-
-    private String tag(String plainName, String tagColor, String bracketColor, String symbol) {
-        String base = "cosmetics.";
-        String tc = cfg.str(base + "tag-color.options." + tagColor + ".color", "&f");
-        String bc = cfg.str(base + "bracket-color.options." + bracketColor + ".color", "&8");
-        String open = cfg.str(base + "bracket-symbol.options." + symbol + ".open", "[");
-        String close = cfg.str(base + "bracket-symbol.options." + symbol + ".close", "]");
-        return bc + open + tc + plainName + bc + close;
-    }
-
-    /** The team tag of a clan with its cosmetics ({@code %genclans_tag%}). */
-    private String tagOf(UUID clan, String plainName) {
-        return tag(plainName, chosen(clan, "tag-color"), chosen(clan, "bracket-color"), chosen(clan, "bracket-symbol"));
-    }
-
-    final class Cosmetics implements MenuTab {
-        private static final List<String> CATEGORIES = List.of("tag-color", "bracket-color", "bracket-symbol",
-                "banner");
-        private static final int[] CATEGORY_SLOTS = {21, 22, 24, 25};
-
-        @Override
-        public String id() {
-            return "team-cosmetics";
-        }
-
-        @Override
-        public ItemStack icon(Player viewer) {
-            return ClanTabs.this.icon("tabs.cosmetics", Material.CAKE);
-        }
-
-        @Override
-        public String title(Player viewer) {
-            return cfg.str("tabs.cosmetics.title", "Team Cosmetics");
-        }
-
-        @Override
-        public void left(Player viewer) {
-            cosmetic.remove(viewer.getUniqueId());
-        }
-
-        @Override
-        public void render(Player viewer, int page, Pane pane) {
-            UUID me = viewer.getUniqueId();
-            ClanData c = clan(viewer);
-            String open = cosmetic.get(me);
-            pane.slot(5, ClanTabs.this.icon("cosmetics.info", Material.BOOK, "tag",
-                    c == null ? cfg.str("none", "None") : tagOf(c.uuid(), c.name().plain())), null);
-            if (c == null) {
-                pane.slot(23, noClan(), null);
-                return;
-            }
-            if (open == null || !CATEGORIES.contains(open) || open.equals("banner")) {
-                for (int i = 0; i < CATEGORIES.size(); i++) {
-                    String cat = CATEGORIES.get(i);
-                    pane.slot(CATEGORY_SLOTS[i], ClanTabs.this.icon("cosmetics." + cat, Material.PAPER,
-                            "count", cfg.keys("cosmetics." + cat + ".options").size()), click -> {
-                        if (click != ClickType.LEFT) return;
-                        if (cat.equals("banner")) {
-                            viewer.sendMessage(Text.color(cfg.str("cosmetics.banner.soon",
-                                    "&#FFD24CBanner của team sẽ có trong bản sau.")));
-                            return;
-                        }
-                        cosmetic.put(me, cat);
-                        pane.redraw();
-                    });
-                }
-                return;
-            }
-            renderOptions(viewer, c, open, pane);
-        }
-
-        private void renderOptions(Player viewer, ClanData c, String category, Pane pane) {
-            UUID me = viewer.getUniqueId();
-            boolean manages = Managers.manages(c, me);
-            String current = chosen(c.uuid(), category);
-            String tc = chosen(c.uuid(), "tag-color");
-            String bc = chosen(c.uuid(), "bracket-color");
-            String sym = chosen(c.uuid(), "bracket-symbol");
-            String name = c.name().plain();
-            List<String> ids = cfg.keys("cosmetics." + category + ".options");
-            for (int i = 0; i < ids.size() && i < OPTION_SLOTS.length; i++) {
-                String id = ids.get(i);
-                String path = "cosmetics." + category + ".options." + id;
-                String preview = switch (category) {
-                    case "tag-color" -> tag(name, id, bc, sym);
-                    case "bracket-color" -> tag(name, tc, id, sym);
-                    default -> tag(name, tc, bc, id);
-                };
-                boolean selected = id.equals(current);
-                List<String> lore = new ArrayList<>(Text.fill(cfg.list("cosmetics.option.lore"), "preview", preview));
-                lore.addAll(cfg.list(selected ? "cosmetics.option.selected"
-                        : manages ? "cosmetics.option.click" : "cosmetics.option.no-permission"));
-                ItemStack item = Icons.of(Icons.material(cfg.str(path + ".material", "PAPER"), Material.PAPER),
-                        Text.fill(cfg.str("cosmetics.option.name", "%name%"), "name",
-                                cfg.str(path + ".name", id), "preview", preview), lore);
-                if (selected) {
-                    ItemMeta meta = item.getItemMeta();
-                    meta.setEnchantmentGlintOverride(true);
-                    item.setItemMeta(meta);
-                }
-                pane.slot(OPTION_SLOTS[i], item, click -> {
-                    if (click != ClickType.LEFT || selected || !manages) return;
-                    GenMenuApi.profile(c.uuid(), cosKey(category), id);
-                    plugin.sounds().play(viewer, "ui-click");
-                    pane.redraw();
-                });
-            }
-            pane.slot(48, ClanTabs.this.icon("cosmetics.back", Material.ARROW), click -> {
-                cosmetic.remove(me);
-                pane.redraw();
-            });
         }
     }
 }

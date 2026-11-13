@@ -159,10 +159,36 @@ public final class ClanManager {
         return other != null && !other.uuid().equals(except);
     }
 
+    /**
+     * Per-clan permission set in the Team Permissions menu (GenCore installed): {@code null} = the default of
+     * roles.yml. Must be safe to call from any thread.
+     */
+    @FunctionalInterface
+    public interface PermissionOverride {
+        Boolean get(UUID clan, ClanRole role, RolePermission permission);
+    }
+
+    private volatile PermissionOverride override;
+
+    public void permissionOverride(PermissionOverride o) {
+        override = o;
+    }
+
     /** Whether a member's role holds a permission. */
     public boolean can(ClanData clan, UUID player, RolePermission permission) {
         ClanRole role = clan.roleOf(player);
-        return role != null && roles.has(role, permission);
+        return role != null && roleCan(clan, role, permission);
+    }
+
+    /** Whether a role of this clan holds a permission (the Minh Chủ always does). */
+    public boolean roleCan(ClanData clan, ClanRole role, RolePermission permission) {
+        if (role == ClanRole.LEADER) return true;
+        PermissionOverride o = override;
+        if (o != null) {
+            Boolean b = o.get(clan.uuid(), role, permission);
+            if (b != null) return b;
+        }
+        return roles.has(role, permission);
     }
 
     /** The published snapshot of a clan (publishes it if missing). */

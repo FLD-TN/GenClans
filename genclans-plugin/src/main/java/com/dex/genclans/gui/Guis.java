@@ -49,7 +49,7 @@ public final class Guis {
     }
 
     public void openSettings(Player p) {
-        if (com.dex.genclans.gencore.MainMenu.open(p, "team-manage")) return;
+        if (com.dex.genclans.gencore.MainMenu.permissions(plugin, p)) return;
         new SettingsMenu(plugin, p).open();
     }
 

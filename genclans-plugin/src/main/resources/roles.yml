@@ -1,7 +1,9 @@
 # GenClans — roles.yml (§4A)
 # Khoá role (MinhChu, PhoBang, ThanhVien) cố định, dùng trong lệnh và cho plugin khác.
 # Quyền có thể cấp cho PhoBang / ThanhVien:
-#   INVITE_MEMBERS, KICK_MEMBERS, RENAME_CLAN, SET_DESCRIPTION, EDIT_FLAG, MODIFY_FRIENDLY_FIRE, USE_CLAN_CHAT
+#   INVITE_MEMBERS, KICK_MEMBERS, RENAME_CLAN, SET_DESCRIPTION, EDIT_FLAG, MODIFY_FRIENDLY_FIRE, USE_CLAN_CHAT,
+#   MANAGE_PERMISSIONS (menu Team Permissions), USE_VAULT (luôn có sẵn)
+# Đây là mặc định; mỗi clan tự bật/tắt trong menu Team Permissions (cần GenCore).
 # Minh Chủ luôn có toàn quyền. Đổi role, chuyển Minh Chủ và giải tán luôn chỉ Minh Chủ làm được.
 # PhoBang có KICK_MEMBERS chỉ kick được Thành Viên.
 # color = màu vai trò trong chat bang hội và placeholder; gui-color = màu vai trò trong các menu và thông báo
