@@ -433,7 +433,6 @@ permissions:
 
 # Menu của một quyền (Pika: 4 hàng, tiêu đề = tên quyền). Mỗi role: head (ô head) + thuốc nhuộm (ô toggle).
 # Pika có 5 role ở ô 11-15 / 20-24; server 3 role nên đặt giữa: 12-14 / 21-23. Ô 31 Go Back.
-# Head role: dán texture (Value) + material: PLAYER_HEAD để giống Pika; tạm dùng khối bê tông màu.
 permission-menu:
   rows: 4
   role-names:
@@ -441,9 +440,9 @@ permission-menu:
     PhoBang: 'Co-Leader'
     MinhChu: 'Leader'
   roles:
-    ThanhVien: { head: 12, toggle: 21, material: WHITE_CONCRETE, texture: '' }
-    PhoBang: { head: 13, toggle: 22, material: CYAN_CONCRETE, texture: '' }
-    MinhChu: { head: 14, toggle: 23, material: PURPLE_CONCRETE, texture: '' }
+    ThanhVien: { head: 12, toggle: 21, material: PLAYER_HEAD, texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmEyZjdjYzNhOGJhNTcyNzFhYjQ2MzYxMWIyNmJjMmI3NGVlZjQ4OTBjNWQwMWQ0ZmFiYzU3MTUxYTgzZDU2YyJ9fX0=' }
+    PhoBang: { head: 13, toggle: 22, material: PLAYER_HEAD, texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmIwMjkyNDQwNDJlZTY5NDFkMDEwNzU1ZTMwYWI1ZjRkMDk1YTMwZmE4MGZmNThiYmE2N2U4NWNhNWI4OTU3ZCJ9fX0=' }
+    MinhChu: { head: 14, toggle: 23, material: PLAYER_HEAD, texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2ZlZTFjNTYwZDQzY2FjMTRlMjkwYjYzNDY1MjM4NmQ1MDcxZTg1MTY5MjJkMGJmZGRmMWE5ZDNiZjQ2MmY3NCJ9fX0=' }
   # %role%
   head-name: '&e%role%'
   # %state%
