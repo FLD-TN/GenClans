@@ -47,12 +47,17 @@ public final class ClanVault implements Listener {
 
     private final GenClansPlugin plugin;
     private final Map<UUID, Holder> open = new HashMap<>();
+    /** Clans whose vault is being read from the database right now. */
+    private final java.util.Set<UUID> loading = new java.util.HashSet<>();
 
     public ClanVault(GenClansPlugin plugin) {
         this.plugin = plugin;
         plugin.database().write("clan vault table", c -> {
             try (var st = c.createStatement()) {
                 st.execute("CREATE TABLE IF NOT EXISTS clan_vault (clan TEXT PRIMARY KEY, data BLOB NOT NULL)");
+                // vaults of disbanded clans nobody could receive (kept for staff, never deleted)
+                st.execute("CREATE TABLE IF NOT EXISTS clan_vault_disbanded (clan TEXT NOT NULL, leader TEXT, "
+                        + "at INTEGER NOT NULL, data BLOB NOT NULL)");
             }
             return null;
         });
@@ -89,18 +94,64 @@ public final class ClanVault implements Listener {
             plugin.messages().send(p, "error-no-permission");
             return;
         }
-        Holder h = open.get(clan.uuid());
-        if (h == null) {
-            h = new Holder(clan.uuid());
-            h.inventory = Bukkit.createInventory(h, rows(clan.uuid()) * 9,
-                    Text.parse(Text.legacyToMini(plugin.genSettings().vaultTitle()).replace("%clan%", clan.name().mini())));
-            ItemStack[] items = load(clan.uuid());
-            if (items != null) {
-                for (int i = 0; i < items.length && i < h.inventory.getSize(); i++) h.inventory.setItem(i, items[i]);
-            }
-            open.put(clan.uuid(), h);
+        if (inCombat(p)) return;
+        UUID id = clan.uuid();
+        Holder h = open.get(id);
+        if (h != null) {
+            p.openInventory(h.inventory);
+            return;
         }
-        p.openInventory(h.inventory);
+        if (!loading.add(id)) return;
+        // read on the database thread (after the writes queued before): the main thread never waits
+        plugin.database().submit(c -> query(c, id)).whenComplete((data, error) -> Bukkit.getScheduler().runTask(plugin, () -> {
+            loading.remove(id);
+            if (error != null) {
+                plugin.getLogger().severe("Could not read the vault of " + id + ": " + error.getMessage());
+                return;
+            }
+            ClanData now = plugin.manager().of(p.getUniqueId());
+            if (!p.isOnline() || now == null || !now.uuid().equals(id)) return;
+            Holder again = open.get(id);
+            if (again == null) {
+                again = new Holder(id);
+                again.inventory = Bukkit.createInventory(again, rows(id) * 9,
+                        Text.parse(Text.legacyToMini(plugin.genSettings().vaultTitle()).replace("%clan%", now.name().mini())));
+                ItemStack[] items = decode(id, data);
+                if (items != null) {
+                    for (int i = 0; i < items.length && i < again.inventory.getSize(); i++) again.inventory.setItem(i, items[i]);
+                }
+                open.put(id, again);
+            }
+            p.openInventory(again.inventory);
+        }));
+    }
+
+    /** GenCore's combat tag (no vault while fighting), when GenCore is installed. */
+    private boolean inCombat(Player p) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("GenCore")) return false;
+        try {
+            return com.dex.gencore.api.GenMenuApi.denyInCombat(p);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static byte[] query(java.sql.Connection c, UUID clan) throws java.sql.SQLException {
+        try (PreparedStatement ps = c.prepareStatement("SELECT data FROM clan_vault WHERE clan = ?")) {
+            ps.setString(1, clan.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getBytes(1) : null;
+            }
+        }
+    }
+
+    private ItemStack[] decode(UUID clan, byte[] data) {
+        try {
+            return data == null ? null : ItemStack.deserializeItemsFromBytes(data);
+        } catch (Exception ex) {
+            plugin.getLogger().severe("Could not read the vault of " + clan + ": " + ex.getMessage());
+            return null;
+        }
     }
 
     private ItemStack[] load(UUID clan) {
@@ -146,25 +197,75 @@ public final class ClanVault implements Listener {
     public void onClose(InventoryCloseEvent event) {
         if (!(event.getInventory().getHolder(false) instanceof Holder h)) return;
         save(h);
+        // the player's own file at once too: after a crash the items are never both in the vault and the inventory
+        if (event.getPlayer() instanceof Player p && p.isOnline()) p.saveData();
         if (h.inventory.getViewers().size() <= 1) open.remove(h.clan());
+    }
+
+    /** Left or kicked (or lost the vault permission later): the vault closes for them at once. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLeave(com.dex.genclans.api.event.ClanMemberLeaveEvent event) {
+        Holder h = open.get(event.clan().uuid());
+        if (h == null) return;
+        for (var viewer : java.util.List.copyOf(h.inventory.getViewers())) {
+            if (viewer.getUniqueId().equals(event.player())) viewer.closeInventory();
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDisband(ClanDisbandEvent event) {
         UUID clan = event.clan().uuid();
+        UUID leader = event.clan().leader();
+        Player actor = event.actor() == null ? null : Bukkit.getPlayer(event.actor());
         Holder h = open.remove(clan);
+        ItemStack[] items = null;
         if (h != null) {
             for (var viewer : java.util.List.copyOf(h.inventory.getViewers())) viewer.closeInventory();
-            // the items go to whoever disbanded (or are lost for staff disbands)
-            Player actor = event.actor() == null ? null : Bukkit.getPlayer(event.actor());
-            if (actor != null) {
-                for (ItemStack it : h.inventory.getContents()) {
-                    if (it == null) continue;
-                    actor.getInventory().addItem(it).values()
-                            .forEach(left -> actor.getWorld().dropItemNaturally(actor.getLocation(), left));
-                }
+            items = h.inventory.getContents();
+        } else if (actor != null) {
+            // the vault was closed: its items are in the database (read now, the disband is rare)
+            try {
+                items = decode(clan, plugin.database().call(c -> query(c, clan)));
+            } catch (java.sql.SQLException ex) {
+                plugin.getLogger().severe("Could not read the vault of disbanded clan " + clan + ": " + ex.getMessage());
             }
         }
+        if (actor != null && items != null) {
+            // the items go to whoever disbanded
+            for (ItemStack it : items) {
+                if (it == null) continue;
+                actor.getInventory().addItem(it).values()
+                        .forEach(left -> actor.getWorld().dropItemNaturally(actor.getLocation(), left));
+            }
+            actor.saveData();
+            delete(clan);
+            return;
+        }
+        // nobody online to receive them (staff disband, inactive clan): kept in clan_vault_disbanded, never lost
+        byte[] data = h == null ? null : ItemStack.serializeItemsAsBytes(h.inventory.getContents());
+        plugin.database().write("keep vault of disbanded clan " + clan, c -> {
+            try (PreparedStatement ps = c.prepareStatement(data != null
+                    ? "INSERT INTO clan_vault_disbanded VALUES (?, ?, ?, ?)"
+                    : "INSERT INTO clan_vault_disbanded SELECT clan, ?, ?, data FROM clan_vault WHERE clan = ?")) {
+                if (data != null) {
+                    ps.setString(1, clan.toString());
+                    ps.setString(2, leader == null ? null : leader.toString());
+                    ps.setLong(3, System.currentTimeMillis());
+                    ps.setBytes(4, data);
+                } else {
+                    ps.setString(1, leader == null ? null : leader.toString());
+                    ps.setLong(2, System.currentTimeMillis());
+                    ps.setString(3, clan.toString());
+                }
+                ps.executeUpdate();
+            }
+            return null;
+        });
+        plugin.getLogger().warning("Vault of disbanded clan " + clan + " kept in clan_vault_disbanded (nobody online to receive it)");
+        delete(clan);
+    }
+
+    private void delete(UUID clan) {
         plugin.database().write("delete clan vault " + clan, c -> {
             try (PreparedStatement ps = c.prepareStatement("DELETE FROM clan_vault WHERE clan = ?")) {
                 ps.setString(1, clan.toString());
