@@ -1,4 +1,4 @@
-# GenClans - team-menu.yml: nhóm Team trong menu tổng của GenCore (item ở slot 9), bố cục + màu theo Pika.
+# GenClans - menus/team-menu.yml: nhóm Team trong menu tổng của GenCore (item ở slot 9), bố cục + màu theo Pika.
 # (Thay cho gencore-tabs.yml cũ - file cũ không còn dùng, có thể xoá.)
 # Chỉ dùng khi có GenCore. group = id nhóm trong menu.yml của GenCore. Chữ tạm tiếng Anh (sửa tự do).
 # Ô đánh số 0-53 như menu tổng. Head có texture: thêm  texture: '<base64 Value>'  (material: PLAYER_HEAD).

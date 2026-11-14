@@ -83,7 +83,18 @@ public final class ClanTabs {
     }
 
     public void reload() {
-        cfg = Cfg.load(plugin, "team-menu.yml");
+        // menus/team-menu.yml (older: team-menu.yml in the folder root, moved once)
+        java.io.File old = new java.io.File(plugin.getDataFolder(), "team-menu.yml");
+        java.io.File now = new java.io.File(plugin.getDataFolder(), "menus/team-menu.yml");
+        if (old.isFile() && !now.exists()) {
+            try {
+                java.nio.file.Files.createDirectories(now.getParentFile().toPath());
+                java.nio.file.Files.move(old.toPath(), now.toPath());
+            } catch (java.io.IOException ex) {
+                plugin.getLogger().warning("Cannot move team-menu.yml to menus/: " + ex.getMessage());
+            }
+        }
+        cfg = Cfg.load(plugin, "menus/team-menu.yml");
     }
 
     /** Registers the tabs; returns the instance (to reload / unregister), {@code null} on failure. */

@@ -66,6 +66,27 @@ import java.util.logging.Level;
 
 public final class GenClansPlugin extends JavaPlugin {
 
+    /** data/{@code name}: written by the plugin, not edited by hand; a file of the old flat layout is moved there. */
+    public java.io.File dataFile(String name) {
+        java.io.File data = new java.io.File(getDataFolder(), "data");
+        java.io.File now = new java.io.File(data, name);
+        if (!now.exists()) {
+            for (String s : new String[]{"", "-wal", "-shm", "-journal"}) {
+                java.io.File old = new java.io.File(getDataFolder(), name + s);
+                if (!old.isFile()) continue;
+                try {
+                    java.nio.file.Files.createDirectories(data.toPath());
+                    java.nio.file.Files.move(old.toPath(), new java.io.File(data, name + s).toPath());
+                } catch (java.io.IOException ex) {
+                    getLogger().warning("Cannot move " + name + s + " to data/: " + ex.getMessage());
+                }
+            }
+            if (!data.exists() && !data.mkdirs()) getLogger().warning("Cannot create the data folder");
+        }
+        return now;
+    }
+
+
     private volatile Settings settings;
     private volatile Messages messages;
     private volatile Sounds sounds;
@@ -118,7 +139,7 @@ public final class GenClansPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        database = Database.open(new File(getDataFolder(), Database.FILE), getLogger());
+        database = Database.open(dataFile(Database.FILE), getLogger());
         if (database == null) {
             getLogger().severe("The database is unavailable, GenClans is disabled");
             getServer().getPluginManager().disablePlugin(this);
@@ -173,7 +194,7 @@ public final class GenClansPlugin extends JavaPlugin {
             var handle = getServer().getScheduler().runTaskLater(this, task, Math.max(1, delay / 50));
             return handle::cancel;
         });
-        killFeedback = new KillFeedback(this, new File(getDataFolder(), "antialt.log"));
+        killFeedback = new KillFeedback(this, dataFile("antialt.log"));
         kills = new KillProcessor(manager, points, new KillRules(settings.antiFarm()), killEvents, killFeedback,
                 System::currentTimeMillis);
         kills.staffWindow(Math.max(600, settings.antiFarm().networkWindow()));
