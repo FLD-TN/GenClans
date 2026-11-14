@@ -52,9 +52,14 @@ public final class ClanTabs {
     private static final List<String> IDS = List.of("team-members", "team-shop", "team-manage", "team-logs",
             "team-cosmetics");
     private static final String VAULT_ROWS = "vault-rows-bought";
-    private static final int[] MEMBER_SLOTS = {21, 22, 23, 24, 25};
-    private static final int[] OPTION_SLOTS = {20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 38, 39, 40,
-            41, 42, 43, 44};
+    /** layouts.<name> of team-menu.yml (content 5 x 7) as slots of the default frame. */
+    private com.dex.gencore.gui.Layout lay(String name) {
+        return com.dex.gencore.gui.Layout.tab(cfg, "layouts." + name);
+    }
+
+    private int at(String name, char c) {
+        return com.dex.gencore.gui.Layout.virtual(lay(name).slot(c));
+    }
 
     private final GenClansPlugin plugin;
     private Cfg cfg;
@@ -303,7 +308,8 @@ public final class ClanTabs {
                 return;
             }
             managing.remove(me);
-            pane.slot(5, overview(c), null);
+            pane.slot(at("members", 'O'), overview(c), null);
+            int[] MEMBER_SLOTS = lay("members").virtualAll('M');
             List<ClanData.Member> members = new ArrayList<>(c.members());
             members.sort(Comparator.<ClanData.Member>comparingInt(m -> m.role().ordinal())
                     .thenComparing(m -> Names.of(m.player()).toLowerCase()));
@@ -337,19 +343,19 @@ public final class ClanTabs {
                 return;
             }
             int rows = vaultRows(c.uuid());
-            pane.slot(39, ClanTabs.this.icon("vault", Material.CHEST, "rows", rows, "max", maxRows(),
+            pane.slot(at("members", 'V'), ClanTabs.this.icon("vault", Material.CHEST, "rows", rows, "max", maxRows(),
                     "price", Numbers.grouped(cfg.longValue("vault.row-price-xu", 250))), click -> {
                 if (click == ClickType.RIGHT) askRow(viewer, c, pane);
                 else if (click == ClickType.LEFT) closed(viewer, () -> plugin.clanVault().open(viewer));
             });
-            pane.slot(41, ClanTabs.this.icon("cores", Material.SEA_LANTERN), click -> {
+            pane.slot(at("members", 'C'), ClanTabs.this.icon("cores", Material.SEA_LANTERN), click -> {
                 if (click == ClickType.LEFT) pane.openTab(cfg.str("cores.tab", "shop:utility+turrets"));
             });
-            pane.slot(42, ClanTabs.this.icon("beacon", Material.BEACON), click -> {
+            pane.slot(at("members", 'B'), ClanTabs.this.icon("beacon", Material.BEACON), click -> {
                 if (click == ClickType.LEFT) pane.openTab(cfg.str("beacon.tab", "shop:utility+turrets"));
             });
             long shield = GenMenuApi.shieldLeft(c.uuid());
-            pane.slot(43, ClanTabs.this.icon("shield", Material.SHIELD,
+            pane.slot(at("members", 'S'), ClanTabs.this.icon("shield", Material.SHIELD,
                     "status", cfg.str(shield > 0 ? "shield.active" : "shield.inactive", shield > 0 ? "ACTIVE" : "INACTIVE"),
                     "remaining", shield > 0 ? GenMenuApi.duration(shield) : cfg.str("none", "None")), click -> {
                 if (click == ClickType.LEFT) closed(viewer, () -> GenMenuApi.openShield(viewer));
@@ -380,26 +386,26 @@ public final class ClanTabs {
             boolean leader = c.leader().equals(me);
             boolean canKick = plugin.manager().can(c, me, RolePermission.KICK_MEMBERS);
             ClanData.Member m = c.member(target);
-            pane.slot(5, head(target, Text.fill(cfg.str("manage.name", "&#5FE0E0%player%"), "player", Names.of(target)),
+            pane.slot(at("manage", 'H'), head(target, Text.fill(cfg.str("manage.name", "&#5FE0E0%player%"), "player", Names.of(target)),
                     Text.fill(cfg.list("manage.lore"), "role", role(m.role()), "kd", kd(target),
                             "points", Numbers.grouped(m.contribution()))), null);
             if (leader) {
-                pane.slot(21, ClanTabs.this.icon("manage.promote", Material.LIME_DYE), click -> {
+                pane.slot(at("manage", 'P'), ClanTabs.this.icon("manage.promote", Material.LIME_DYE), click -> {
                     plugin.actions().setRole(viewer, target, ClanRole.VICE);
                     pane.redraw();
                 });
-                pane.slot(22, ClanTabs.this.icon("manage.demote", Material.ORANGE_DYE), click -> {
+                pane.slot(at("manage", 'D'), ClanTabs.this.icon("manage.demote", Material.ORANGE_DYE), click -> {
                     plugin.actions().setRole(viewer, target, ClanRole.MEMBER);
                     pane.redraw();
                 });
-                pane.slot(23, ClanTabs.this.icon("manage.transfer", Material.GOLDEN_HELMET), click -> {
+                pane.slot(at("manage", 'T'), ClanTabs.this.icon("manage.transfer", Material.GOLDEN_HELMET), click -> {
                     if (click != ClickType.SHIFT_LEFT) return;
                     managing.remove(me);
                     closed(viewer, () -> plugin.actions().setRole(viewer, target, ClanRole.LEADER));
                 });
             }
             if (leader || (canKick && m.role() == ClanRole.MEMBER)) {
-                pane.slot(25, ClanTabs.this.icon("manage.kick", Material.BARRIER), click -> {
+                pane.slot(at("manage", 'K'), ClanTabs.this.icon("manage.kick", Material.BARRIER), click -> {
                     if (click != ClickType.SHIFT_RIGHT) return;
                     managing.remove(me);
                     closed(viewer, () -> plugin.actions().kick(viewer, target, true));
@@ -412,9 +418,10 @@ public final class ClanTabs {
         }
 
         private void renderNoClan(Player viewer, Pane pane) {
-            pane.slot(5, ClanTabs.this.icon("create", Material.WHITE_BANNER), click ->
+            pane.slot(at("no-clan", 'C'), ClanTabs.this.icon("create", Material.WHITE_BANNER), click ->
                     closed(viewer, () -> plugin.actions().startCreate(viewer, null)));
             List<InviteManager.Invite> invites = plugin.manager().invites().forPlayer(viewer.getUniqueId());
+            int[] MEMBER_SLOTS = lay("no-clan").virtualAll('I');
             int i = 0;
             for (InviteManager.Invite inv : invites) {
                 if (i >= MEMBER_SLOTS.length) break;
@@ -472,22 +479,25 @@ public final class ClanTabs {
             int sub = subTab.getOrDefault(me, 0);
             String[] keys = {"shop", "management"};
             Material[] mats = {Material.CRAFTER, Material.REPEATER};
+            var up = lay("upgrades");
             for (int i = 0; i < keys.length; i++) {
                 int index = i;
-                pane.slot(2 + i, ClanTabs.this.icon("sub-tabs." + keys[i], mats[i]), click -> {
+                pane.slot(com.dex.gencore.gui.Layout.virtual(up.slot('S', i)), ClanTabs.this.icon("sub-tabs." + keys[i], mats[i]), click -> {
                     if (sub == index) return;
                     subTab.put(me, index);
                     pane.redraw();
                 });
             }
-            for (int slot = 11; slot <= 17; slot++) {
-                pane.slot(slot, glass(slot - 11 == sub ? Material.LIME_STAINED_GLASS_PANE
-                        : Material.GRAY_STAINED_GLASS_PANE), null);
+            int[] bar = up.all('M');
+            for (int m = 0; m < bar.length; m++) {
+                // lit under the open sub tab
+                boolean lit = up.slot('S', sub) >= 0 && bar[m] == up.slot('S', sub) + 7;
+                pane.slot(com.dex.gencore.gui.Layout.virtual(bar[m]), glass(lit ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE), null);
             }
             pane.slot(50, ClanTabs.this.icon(sub == 0 ? "information" : "permissions.information", Material.BOOK), null);
             ClanData c = clan(viewer);
             if (c == null) {
-                pane.slot(32, noClan(), null);
+                pane.slot(com.dex.gencore.gui.Layout.virtual(up.slot('N')), noClan(), null);
                 return;
             }
             if (sub == 0) renderShop(viewer, c, pane);
@@ -504,7 +514,7 @@ public final class ClanTabs {
             List<String> lore = new ArrayList<>(Text.fill(cfg.list("slots.lore"), "extra", extra,
                     "price", max ? "-" : Numbers.money(price), "balance", Numbers.money(balance)));
             lore.addAll(cfg.list(max ? "slots.lore-max" : afford ? "slots.lore-buy" : "slots.lore-poor"));
-            pane.slot(32, Icons.of(Icons.material(cfg.str("slots.material", "BLAST_FURNACE"), Material.BLAST_FURNACE),
+            pane.slot(at("upgrades", 'N'), Icons.of(Icons.material(cfg.str("slots.material", "BLAST_FURNACE"), Material.BLAST_FURNACE),
                     cfg.str("slots.name", "&f+1 &#FFCC4DTeam Member Slot"), lore), click -> {
                 if (click != ClickType.LEFT || max) return;
                 if (!afford) {
@@ -664,7 +674,7 @@ public final class ClanTabs {
         public void render(Player viewer, int page, Pane pane) {
             ClanData c = clan(viewer);
             if (c == null) {
-                pane.content(17, noClan(), null);
+                pane.content(lay("logs").middle('O'), noClan(), null);
                 return;
             }
             UUID me = viewer.getUniqueId();
@@ -673,18 +683,19 @@ public final class ClanTabs {
             String key = c.uuid() + ":" + f + ":" + page;
             Database.HistoryPage loaded = logs.get(me);
             if (loaded == null || !key.equals(logKey.get(me))) {
-                pane.content(17, ClanTabs.this.icon("logs.loading", Material.CLOCK), null);
+                pane.content(lay("logs").middle('O'), ClanTabs.this.icon("logs.loading", Material.CLOCK), null);
                 load(viewer, c.uuid(), f, page, key, pane);
             } else {
                 HistoryFormat format = new HistoryFormat(plugin.menus().menu("clan-history"), plugin.messages(),
                         plugin.roles(), plugin.icons(), plugin.pointsConfig().zone());
+                int[] cells = lay("logs").all('O');
                 int i = 0;
                 for (Database.HistoryRow row : loaded.rows()) {
-                    if (i >= PER_PAGE) break;
+                    if (i >= PER_PAGE || i >= cells.length) break;
                     HistoryFormat.Sheet s = format.render(row);
-                    pane.content(i++, sheet(s), null);
+                    pane.content(cells[i++], sheet(s), null);
                 }
-                if (loaded.rows().isEmpty()) pane.content(17, ClanTabs.this.icon("logs.empty", Material.BARRIER), null);
+                if (loaded.rows().isEmpty()) pane.content(lay("logs").middle('O'), ClanTabs.this.icon("logs.empty", Material.BARRIER), null);
             }
             List<String> lore = new ArrayList<>(cfg.list("logs.filter.lore-top"));
             lore.add(Text.fill(cfg.str(f < 0 ? "logs.filter.line-selected" : "logs.filter.line", "%name%"),

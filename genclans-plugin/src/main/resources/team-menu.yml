@@ -4,6 +4,49 @@
 # Ô đánh số 0-53 như menu tổng. Head có texture: thêm  texture: '<base64 Value>'  (material: PLAYER_HEAD).
 group: team
 
+# Vị trí trong các tab Team (7 chữ / hàng, 5 hàng = vùng nội dung menu tổng)
+layouts:
+  # O tổng quan, M thành viên, V kho clan, C lõi, B beacon, S shield
+  members:
+    layout:
+      - '...O...'
+      - '.......'
+      - '.MMMMM.'
+      - '.......'
+      - '.V.CBS.'
+  # Quản lý 1 thành viên: H đầu, P lên chức, D xuống chức, T nhường chủ, K đuổi
+  manage:
+    layout:
+      - '...H...'
+      - '.......'
+      - '.PDT.K.'
+      - '.......'
+      - '.......'
+  # Chưa có clan: C tạo clan, I lời mời
+  no-clan:
+    layout:
+      - '...C...'
+      - '.......'
+      - '.IIIII.'
+      - '.......'
+      - '.......'
+  # Upgrades & Management: S nút mục con (theo thứ tự), M vạch (sáng dưới mục đang mở), N ô giữa (chưa có clan / +1 chỗ)
+  upgrades:
+    layout:
+      - 'SS.....'
+      - 'MMMMMMM'
+      - '.......'
+      - '...N...'
+      - '.......'
+  # Logs: O = mỗi dòng log
+  logs:
+    layout:
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+      - 'OOOOOOO'
+
 roles:
   MinhChu: '&#FADD5DLeader'
   PhoBang: '&#55D8FFCo-Leader'
