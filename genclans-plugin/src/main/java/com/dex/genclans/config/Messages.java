@@ -45,7 +45,8 @@ public final class Messages {
         // the Bang Hội tag of an older jar, untouched: the GenPvP prefix
         this.prefix = p.equals(Text.legacyToMini("&8(&#FFC700&lBang Hội&8) "))
                 || p.equals(Text.legacyToMini("&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) "))
-                ? Text.legacyToMini("&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ") : p;
+                || p.equals(Text.legacyToMini("&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) "))
+                ? Text.legacyToMini("&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 ") : p;
     }
 
     /** Builds the snapshot from a file loaded by {@link YamlFiles} (bundled copy attached as defaults). */
