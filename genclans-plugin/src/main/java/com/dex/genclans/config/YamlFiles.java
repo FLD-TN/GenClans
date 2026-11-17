@@ -27,7 +27,27 @@ public final class YamlFiles {
     public static YamlConfiguration load(JavaPlugin plugin, String path) {
         File file = new File(plugin.getDataFolder(), path);
         if (!file.exists() && plugin.getResource(path) != null) plugin.saveResource(path, false);
-        return load(file, plugin.getResource(path), plugin.getLogger());
+        YamlConfiguration yaml = load(file, plugin.getResource(path), plugin.getLogger());
+        dropOldText(yaml, plugin.getResource("old-text/" + path), plugin.getLogger());
+        return yaml;
+    }
+
+    /**
+     * The jar's {@code old-text/<path>}: texts a release replaced (English / "clan" wording). A server line still
+     * holding one of them is cleared in memory so the jar's new text applies; lines changed by hand stay.
+     */
+    static void dropOldText(YamlConfiguration yaml, InputStream old, Logger logger) {
+        if (old == null) return;
+        YamlConfiguration o = readBundled(old, "old-text", logger);
+        for (String k : o.getKeys(true)) {
+            if (o.isConfigurationSection(k) || !yaml.isSet(k)) continue;
+            Object now = yaml.get(k);
+            Object was = o.get(k);
+            boolean same = now instanceof java.util.List<?> l && was instanceof java.util.List<?> w
+                    ? l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList())
+                    : String.valueOf(now).equals(String.valueOf(was));
+            if (same) yaml.set(k, null);
+        }
     }
 
     /** Key of display-only files (messages, menus, icons) whose wording a release may replace as a whole. */

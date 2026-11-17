@@ -1,0 +1,384 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+roles:
+  MinhChu: '&#FADD5DLeader'
+  PhoBang: '&#55D8FFCo-Leader'
+  ThanhVien: '&#8ED13AMember'
+none: None
+vault:
+  confirm-item: '&#00D19EVault Row'
+  name: '&#00D19ETeam Vault'
+  lore:
+  - '&7/clan kho'
+  - ''
+  - '&fStore valuable items that can be'
+  - '&faccessed by your fellow team'
+  - '&fmembers.'
+  - ''
+  - ' &fYou can purchase more &#00D19EVault'
+  - ' &#00D19ERows &ffor &#FFA800%price% Xu &feach.'
+  - ''
+  - '&#00D19E⬩ &fVault Rows: &#00D19E%rows%/%max%'
+  - ''
+  - '&#FFD24C▸ &eLeft Click to open'
+  - '&#FFD24C▸ &eRight Click to upgrade'
+no-clan:
+  name: '&cYou are not in a team'
+  lore:
+  - '&fCreate or join one in Team Members.'
+tabs:
+  members:
+    title: Team Members
+    name: '&#FF6C6CTeam Members'
+    lore:
+    - ''
+    - '&fManage members, roles, contributions'
+    - '&fand leadership status for your team.'
+    - ''
+    - '&#FF6C6CFeatures:'
+    - '&#FF6C6C⬩ &fView member list'
+    - '&#FF6C6C⬩ &fCheck points contributed'
+    - '&#FF6C6C⬩ &fOpen & upgrade team vault'
+    - ''
+    - '&#FFD24C▸ &eClick to view members'
+  manage:
+    title-shop: Team Shop
+    title-permissions: Team Permissions
+    name: '&#53D4FFTeam Upgrades & Management'
+    lore:
+    - ''
+    - '&fUpgrade your team to become even stronger!'
+    - '&fAdjust internal permissions and'
+    - '&fconfigure team management options.'
+    - ''
+    - '&#53D4FFFeatures:'
+    - '&#53D4FF⬩ &fUpgrade your team'
+    - '&#53D4FF⬩ &fManage team permissions'
+    - '&#53D4FF⬩ &fToggle core settings'
+    - ''
+    - '&#FFD24C▸ &eClick to view'
+  logs:
+    title: Team Logs
+    name: '&#DB9BFFTeam Logs'
+    lore:
+    - ''
+    - '&fTrack the actions of your team.'
+    - '&fView recent events and changes.'
+    - ''
+    - '&#DB9BFFFeatures:'
+    - '&#DB9BFF⬩ &fActivity feed'
+    - '&#DB9BFF⬩ &fJoin/leave & role changes'
+    - '&#DB9BFF⬩ &fContributions & payouts'
+    - ''
+    - '&#FFD24C▸ &eClick to open logs'
+overview:
+  name: '&#55D8FFTeam Overview &#B6B2B5&o(%clan%)'
+  lore:
+  - ''
+  - '&#FADD5DLeadership'
+  - '&#FADD5D⬩ &fLeader: %leader%'
+  - '&#FADD5D⬩ &fCo-Leaders: %vices%'
+  - ''
+  - '&#7BC812Performance'
+  - '&#7BC812⬩ &fKills: &#8ED13A%kills%'
+  - '&#7BC812⬩ &fDeaths: &#FF7575%deaths%'
+  - ''
+  - '&#B4F85ALeaderboard'
+  - '&#B4F85A⬩ &fPosition: &#E04848#%position%'
+  - '&#B4F85A⬩ &fTrophies: &#EFC060⚱ %trophies%'
+  - '&#B4F85A⬩ &fPoints: &#FF6EC7✦ %points%'
+  - ''
+  - '&#6BDEFFMembers'
+  - '&#6BDEFF⬩ &fOnline: &#8ED13A%online%&f/%members%'
+  - '&#6BDEFF⬩ &fOffline: &#FF7575%offline%'
+  - '&#6BDEFF⬩ &fCapacity: %members%/%slots%'
+member:
+  lore:
+  - ''
+  - '&#53C7C6⬩ &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(%kd% KDR)'
+  - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
+  - '&#53C7C6⬩ &fKillstreak: &e%streak%'
+  - '&#53C7C6⬩ &fHighest Killstreak: &#8ED13A%highest%'
+  lore-manage:
+  - ''
+  - '&#FFD24C▸ &eShift Click to manage this player'
+manage:
+  lore:
+  - ''
+  - '&#53C7C6⬩ &fRole: %role%'
+  - '&#53C7C6⬩ &fKDR: %kd%'
+  - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
+  promote:
+    name: '&#8ED13APromote to Co-Leader'
+    lore:
+    - ''
+    - '&#FFD24C▸ &eClick to promote'
+  demote:
+    name: '&#FFA800Demote to Member'
+    lore:
+    - ''
+    - '&#FFD24C▸ &eClick to demote'
+  transfer:
+    name: '&#FADD5DTransfer Leadership'
+    lore:
+    - ''
+    - '&fMake this player the team leader.'
+    - ''
+    - '&#FF7575▸ Shift + Left Click to transfer'
+  kick:
+    name: '&#FF7575Kick Player'
+    lore:
+    - ''
+    - '&#FF7575▸ Shift + Right Click to kick'
+  back:
+    name: '&#FF7575Back'
+    lore:
+    - '&7Back to Team Members'
+back-to-top:
+  name: '&#FF7575Back'
+  lore:
+  - '&7Back to Team Top'
+shield:
+  name: '&#FFA800Raid Shield'
+  active: '&#8ED13AACTIVE'
+  inactive: '&#FF5555INACTIVE'
+  lore:
+  - '&7/shield'
+  - ''
+  - '&fActivate a Raid Shield, which will'
+  - '&fprotect all of your claimed cubes'
+  - '&ffor a short amount of time.'
+  - ''
+  - '&7▪ &fShield Status: %status%'
+  - '&7▪ &fShield Remaining: &#FFA800%remaining%'
+  - ''
+  - '&#FFD24C▸ &eLeft Click to open'
+beacon:
+  lore:
+  - '&7/genshop'
+  - ''
+  - '&fSet a team respawn location'
+  - '&fby placing a Team Respawn Beacon.'
+  - ''
+  - '&fTeam members respawn at the beacon'
+  - '&fwhile it stands.'
+  - ''
+  - '&#FFD24C▸ &eLeft Click to open shop'
+cores:
+  name: '&#E02A2ATeam Cube Cores'
+  lore:
+  - '&7/genshop'
+  - ''
+  - '&fClaim a chunk cube (16x16x16)'
+  - '&ffor your team, allowing you to'
+  - '&fplace generators and build'
+  - '&fyour base!'
+  - ''
+  - '&fYou should protect your core'
+  - '&fas enemies can raid your base,'
+  - '&fopen your chests and steal your'
+  - '&fgens once they have broken it.'
+  - ''
+  - '&#FFD24C▸ &eLeft Click to open shop'
+create:
+  name: '&#8ED13ACreate a Team'
+  lore:
+  - ''
+  - '&fA new team starts with 3 member slots.'
+  - ''
+  - '&#FFD24C▸ &eClick to type a name'
+invite-from:
+  name: '&#FADD5DInvite from %clan%'
+  lore:
+  - ''
+  - '&#FADD5D⬩ &fInvited by: %inviter%'
+  - ''
+  - '&#FFD24C▸ &eLeft Click to join'
+  - '&#FF7575▸ Right Click to deny'
+sub-tabs:
+  shop:
+    name: '&#FFC94ATeam Shop'
+    lore:
+    - ''
+    - '&fUpgrade your team to unlock new'
+    - '&ffeatures, making you even stronger.'
+    - ''
+    - '&#FFC94AFeatures:'
+    - '&#FFC94A⬩ &fTeam Member Slots'
+    - ''
+    - '&#FFD24C▸ &eClick to view shop'
+  management:
+    name: '&#53D4FFTeam Managment'
+    lore:
+    - ''
+    - '&fAdjust internal permissions and'
+    - '&fconfigure team management options.'
+    - ''
+    - '&#53D4FFFeatures:'
+    - '&#53D4FF⬩ &fManage team permissions'
+    - '&#53D4FF⬩ &fToggle core settings'
+    - ''
+    - '&#FFD24C▸ &eClick to configure settings'
+information:
+  name: '&#FFA800Information'
+  lore:
+  - ''
+  - '&fHere you can buy useful upgrades'
+  - '&fand perks for your team!'
+  - ''
+  - '&7▪ &#FCFB6A/clan info <team> &f- View info about a team.'
+  - '&7▪ &#FCFB6A/clan ally <team> &f- Ally another team.'
+  - '&7▪ &#FCFB6A/clan leave &f- Leave your current team.'
+  - '&7▪ &#FCFB6A/clan settings &f- Edit team settings.'
+  - '&7▪ &#FCFB6A/clan invite <player> &f- Invite a player to the team.'
+  - '&7▪ &#FCFB6A/clan kick <player> &f- Kick a player from the team.'
+  - '&7▪ &#FCFB6A/clan list &f- View all teams.'
+  - '&7▪ &#FCFB6A/clan kho &f- Open the team vault.'
+  - '&7▪ &#FCFB6A/clan lichsu &f- View the team logs.'
+  - '&7▪ &#FCFB6A/clan pvp &f- Toggle team friendly fire.'
+  - '&7▪ &#FCFB6A/cc <message> &f- Team chat.'
+  - '&7▪ &#FCFB6A/ac <message> &f- Ally chat.'
+  - '&7▪ &#FCFB6A/shield &f- Open the raid shield.'
+slots:
+  name: '&f+1 &#FFCC4DTeam Member Slot'
+  confirm-item: '&#FFCC4D+1 Team Member Slot'
+  lore:
+  - ''
+  - '&fIncrease your team'
+  - '&fmember limit by +1'
+  - ''
+  - '&#FFCC4DInformation:'
+  - '&#FFCC4D⬩ &fMax extra slots: &e%extra%'
+  - ''
+  - '&#FFCC4DCosts:'
+  - '&#FFCC4D⬩ &fCosts: &a%price%'
+  - '&#FFCC4D⬩ &fBalance: &a%balance%'
+  - ''
+  lore-buy:
+  - '&#FFD24C▸ &eClick to purchase'
+  lore-poor:
+  - '&#FF5555✘ Cannot Afford!'
+  lore-max:
+  - '&#8ED13A✔ Max slots reached!'
+permissions:
+  item:
+    lore-bottom:
+    - ''
+    - '&e▸ Click to manage this permission.'
+  previous:
+    name: '&ePrevious Page'
+  next:
+    name: '&eNext Page'
+  information:
+    name: '&aPermissions Information'
+    lore:
+    - ''
+    - '&fConfigure all &bteam permissions'
+    - '&ffor each role to fit your strategy.'
+    - '&fAdjust ranks, access, and control with ease.'
+    - ''
+    - '&fUse this menu to fine-tune team settings'
+    - '&fand optimize your overall coordination.'
+    - ''
+    - '&cNote: &fOnly members with the'
+    - '&c"Team Permissions" &fprivilege can'
+    - '&fmodify these options.'
+  list:
+    MANAGE_PERMISSIONS:
+      name: Team Permissions
+      description:
+      - '&fAllow &bTeam Members &fto manage role-based'
+      - '&fpermissions via &b"/clan permissions"&f.'
+    SET_DESCRIPTION:
+      name: Team Description
+      description:
+      - '&fAllow &bTeam Members &fto edit the public'
+      - '&b/clan desc &fof your group.'
+    RENAME_CLAN:
+      name: Team Rename
+      description:
+      - '&fAllow &bTeam Members &fto rename the'
+      - '&fteam using &b"/clan rename"&f.'
+    INVITE_MEMBERS:
+      name: Team Invite
+      description:
+      - '&fAllow &bTeam Members &fto invite new players'
+      - '&fto the team using &b"/clan invite"&f.'
+    KICK_MEMBERS:
+      name: Team Kick
+      description:
+      - '&fAllow &bTeam Members &fto remove others from'
+      - '&fthe team via &b"/clan kick"&f.'
+    USE_CLAN_CHAT:
+      name: Team Chat
+      description:
+      - '&fAllow &bTeam Members &fto talk in the'
+      - '&fteam chat using &b"/cc"&f.'
+    USE_VAULT:
+      name: Team Vault
+      description:
+      - '&fAllow &bTeam Members &fto open and store items'
+      - '&fwithin the shared &b/clan kho&f.'
+    MODIFY_FRIENDLY_FIRE:
+      name: Team Friendly Fire
+      description:
+      - '&fAllow &bTeam Members &fto toggle damage settings'
+      - '&fusing &b"/clan pvp" &fcommand.'
+permission-menu:
+  role-names:
+    ThanhVien: Member
+    PhoBang: Co-Leader
+    MinhChu: Leader
+  head-lore:
+  - ''
+  - ' &f✦ &6Current State: %state%'
+  - ''
+  head-click:
+  - '&e▸ Click to toggle'
+  head-locked:
+  - '&7The Leader always has every permission.'
+  head-no-access:
+  - '&7Only roles above can change this.'
+  state-on: '&a✔ &fHas Permission'
+  state-off: '&c✘ &fNo Permission'
+  toggle-on:
+    name: '&a✔ &fHas Permission'
+    lore:
+    - '&fTeam members with the role &e%role%'
+    - '&aDO &fhave access to this permission.'
+  toggle-off:
+    name: '&c✘ &fNo Permission'
+    lore:
+    - '&fTeam members with the role &e%role%'
+    - '&cDO NOT &fhave access to this permission.'
+  back:
+    name: '&cGo Back'
+logs:
+  loading:
+    name: '&7Loading...'
+  empty:
+    name: '&#FF7575No logs yet'
+  filter:
+    name: '&#DB9BFFLogs Filter'
+    lore-top:
+    - ''
+    - '&fFilter and refine which logs are shown.'
+    - ''
+    all: All Logs
+    lore-bottom:
+    - ''
+    - '&#FFD24C▸ &eClick to cycle filters'
+  filters:
+    joins:
+      name: Team Joins
+    leaves:
+      name: Team Leaves
+    kicks:
+      name: Member Kicks
+    roles:
+      name: Promotions & Demotions
+    vault:
+      name: Vault Changes
+    allies:
+      name: Alliances
+    team:
+      name: Team Changes

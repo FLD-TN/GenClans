@@ -117,4 +117,4 @@ member-slots:
 # Kho chung của clan (/clan kho): số hàng (1-6) và tiêu đề (%clan% = tên clan)
 vault:
   rows: 6
-  title: 'Kho clan | %clan%'
+  title: 'Kho bang | %clan%'

@@ -51,7 +51,7 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
             }
         }
         return new GenSettings(max, request, pvp, shortcut, format, Collections.unmodifiableMap(prices),
-                (int) YamlFiles.integer(y, "vault.rows", 6), YamlFiles.string(y, "vault.title", "Kho clan | %clan%"));
+                (int) YamlFiles.integer(y, "vault.rows", 6), YamlFiles.string(y, "vault.title", "Kho bang | %clan%"));
     }
 
     /** The highest number of slots that can be bought, or {@code current} when nothing is for sale. */

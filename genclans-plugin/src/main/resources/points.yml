@@ -57,7 +57,7 @@ sources:
     display: 'Thắng Clan War'
   event:
     points: 0                  # staff tự nhập số điểm
-    display: 'Event'
+    display: 'Sự kiện'
     lore: ''
   # --- BoxQuest: số điểm do từng quest quyết định ---
   quest:

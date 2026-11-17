@@ -48,119 +48,119 @@ layouts:
       - 'OOOOOOO'
 
 roles:
-  MinhChu: '&#FADD5DLeader'
-  PhoBang: '&#55D8FFCo-Leader'
-  ThanhVien: '&#8ED13AMember'
+  MinhChu: '&#FADD5DMinh Chủ'
+  PhoBang: '&#55D8FFPhó Bang'
+  ThanhVien: '&#8ED13AThành Viên'
 
-none: 'None'
+none: 'Không có'
 
 # Kho clan: bắt đầu start-rows hàng, mua thêm từng hàng bằng Xu (Pika: 250 Gold / hàng), tối đa vault.rows của config.yml
 vault:
   start-rows: 1
   row-price-xu: 35
   # tên món trong hộp xác nhận
-  confirm-item: '&#00D19EVault Row'
+  confirm-item: '&#00D19EHàng kho bang'
   # %rows%
   bought: '&#7CFC9A✔ Kho clan giờ có %rows% hàng'
   # Ô 39 (Team Members). %rows% %max% %price%
   material: CHEST
-  name: '&#00D19ETeam Vault'
+  name: '&#00D19EKho bang hội'
   lore:
     - '&7/clan kho'
     - ''
-    - '&fStore valuable items that can be'
-    - '&faccessed by your fellow team'
-    - '&fmembers.'
+    - '&fCất đồ giá trị để mọi'
+    - '&fthành viên bang hội'
+    - '&fđều lấy được.'
     - ''
-    - ' &fYou can purchase more &#00D19EVault'
-    - ' &#00D19ERows &ffor &#FFA800%price% Xu &feach.'
+    - ' &fMua thêm &#00D19Ehàng kho'
+    - ' &fvới giá &#FFA800%price% Xu &fmỗi hàng.'
     - ''
-    - '&#00D19E⬩ &fVault Rows: &#00D19E%rows%/%max%'
+    - '&#00D19E⬩ &fSố hàng kho: &#00D19E%rows%/%max%'
     - ''
-    - '&#FFD24C▸ &eLeft Click to open'
-    - '&#FFD24C▸ &eRight Click to upgrade'
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&8[&#7FDBFFChuột phải để nâng cấp&8]'
 
 no-clan:
   material: BARRIER
-  name: '&cYou are not in a team'
+  name: '&cBạn chưa có bang hội'
   lore:
-    - '&fCreate or join one in Team Members.'
+    - '&fLập hoặc vào bang ở mục Thành viên.'
 
 # Icon cột trái (ô 0, 9, 18, 27 của nhóm Team)
 tabs:
   members:
-    title: 'Team Members'
+    title: 'Thành viên bang hội'
     material: WHITE_BANNER
-    name: '&#FF6C6CTeam Members'
+    name: '&#FF6C6CThành viên bang hội'
     lore:
       - ''
-      - '&fManage members, roles, contributions'
-      - '&fand leadership status for your team.'
+      - '&fQuản lý thành viên, vai trò, đóng góp'
+      - '&fvà ban lãnh đạo của bang hội.'
       - ''
-      - '&#FF6C6CFeatures:'
-      - '&#FF6C6C⬩ &fView member list'
-      - '&#FF6C6C⬩ &fCheck points contributed'
-      - '&#FF6C6C⬩ &fOpen & upgrade team vault'
+      - '&#FF6C6CGồm có:'
+      - '&#FF6C6C⬩ &fXem danh sách thành viên'
+      - '&#FF6C6C⬩ &fXem điểm đóng góp'
+      - '&#FF6C6C⬩ &fMở & nâng cấp kho bang'
       - ''
-      - '&#FFD24C▸ &eClick to view members'
+      - '&8[&#7CFC9AChuột trái để xem thành viên&8]'
   manage:
     # tiêu đề menu theo tab con đang mở
-    title-shop: 'Team Shop'
-    title-permissions: 'Team Permissions'
+    title-shop: 'Cửa hàng bang hội'
+    title-permissions: 'Quyền bang hội'
     material: REPEATER
-    name: '&#53D4FFTeam Upgrades & Management'
+    name: '&#53D4FFNâng cấp & quản lý bang hội'
     lore:
       - ''
-      - '&fUpgrade your team to become even stronger!'
-      - '&fAdjust internal permissions and'
-      - '&fconfigure team management options.'
+      - '&fNâng cấp bang hội để mạnh hơn nữa!'
+      - '&fChỉnh quyền nội bộ và'
+      - '&fcác tuỳ chọn quản lý bang.'
       - ''
-      - '&#53D4FFFeatures:'
-      - '&#53D4FF⬩ &fUpgrade your team'
-      - '&#53D4FF⬩ &fManage team permissions'
-      - '&#53D4FF⬩ &fToggle core settings'
+      - '&#53D4FFGồm có:'
+      - '&#53D4FF⬩ &fNâng cấp bang hội'
+      - '&#53D4FF⬩ &fQuản lý quyền bang hội'
+      - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
       - ''
-      - '&#FFD24C▸ &eClick to view'
+      - '&8[&#7CFC9AChuột trái để xem&8]'
   logs:
-    title: 'Team Logs'
+    title: 'Nhật ký bang hội'
     material: BOOK
-    name: '&#DB9BFFTeam Logs'
+    name: '&#DB9BFFNhật ký bang hội'
     lore:
       - ''
-      - '&fTrack the actions of your team.'
-      - '&fView recent events and changes.'
+      - '&fTheo dõi hoạt động của bang hội.'
+      - '&fXem sự kiện và thay đổi gần đây.'
       - ''
-      - '&#DB9BFFFeatures:'
-      - '&#DB9BFF⬩ &fActivity feed'
-      - '&#DB9BFF⬩ &fJoin/leave & role changes'
-      - '&#DB9BFF⬩ &fContributions & payouts'
+      - '&#DB9BFFGồm có:'
+      - '&#DB9BFF⬩ &fHoạt động gần đây'
+      - '&#DB9BFF⬩ &fVào / rời & đổi vai trò'
+      - '&#DB9BFF⬩ &fĐóng góp & giải thưởng'
       - ''
-      - '&#FFD24C▸ &eClick to open logs'
+      - '&8[&#7CFC9AChuột trái để mở nhật ký&8]'
 
 # ------------------------------------------------------------------ Team Members
 # Ô 5: head chủ clan. %clan% %leader% %vices% %kills% %deaths% %position% %trophies% %points% %online% %offline%
 # %members% %slots%  (Position / Points = Weekly Top của GenEvents; Trophies = số lần vào top payout)
 overview:
-  name: '&#55D8FFTeam Overview &#B6B2B5&o(%clan%)'
+  name: '&#55D8FFTổng quan bang hội &#B6B2B5(%clan%)'
   lore:
     - ''
-    - '&#FADD5DLeadership'
-    - '&#FADD5D⬩ &fLeader: %leader%'
-    - '&#FADD5D⬩ &fCo-Leaders: %vices%'
+    - '&#FADD5DBan lãnh đạo'
+    - '&#FADD5D⬩ &fMinh Chủ: %leader%'
+    - '&#FADD5D⬩ &fPhó Bang: %vices%'
     - ''
-    - '&#7BC812Performance'
-    - '&#7BC812⬩ &fKills: &#8ED13A%kills%'
-    - '&#7BC812⬩ &fDeaths: &#FF7575%deaths%'
+    - '&#7BC812Thành tích'
+    - '&#7BC812⬩ &fHạ gục: &#8ED13A%kills%'
+    - '&#7BC812⬩ &fBị hạ: &#FF7575%deaths%'
     - ''
-    - '&#B4F85ALeaderboard'
-    - '&#B4F85A⬩ &fPosition: &#E04848#%position%'
-    - '&#B4F85A⬩ &fTrophies: &#EFC060⚱ %trophies%'
-    - '&#B4F85A⬩ &fPoints: &#FF6EC7✦ %points%'
+    - '&#B4F85ABảng xếp hạng'
+    - '&#B4F85A⬩ &fHạng: &#E04848#%position%'
+    - '&#B4F85A⬩ &fCúp: &#EFC060%trophies%'
+    - '&#B4F85A⬩ &fĐiểm: &#FF6EC7%points%'
     - ''
-    - '&#6BDEFFMembers'
+    - '&#6BDEFFThành viên'
     - '&#6BDEFF⬩ &fOnline: &#8ED13A%online%&f/%members%'
     - '&#6BDEFF⬩ &fOffline: &#FF7575%offline%'
-    - '&#6BDEFF⬩ &fCapacity: %members%/%slots%'
+    - '&#6BDEFF⬩ &fSức chứa: %members%/%slots%'
 
 # Ô 21-25: thành viên (chủ clan luôn ô đầu, ô trống = kính xám)
 member:
@@ -168,13 +168,13 @@ member:
   # %role% %kd% %kills% %deaths% %points% %streak% %highest%
   lore:
     - ''
-    - '&#53C7C6⬩ &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(%kd% KDR)'
-    - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
-    - '&#53C7C6⬩ &fKillstreak: &e%streak%'
-    - '&#53C7C6⬩ &fHighest Killstreak: &#8ED13A%highest%'
+    - '&#53C7C6⬩ &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(KDR %kd%)'
+    - '&#53C7C6⬩ &fĐiểm đóng góp: &#FF6EC7%points%'
+    - '&#53C7C6⬩ &fChuỗi hạ gục: &e%streak%'
+    - '&#53C7C6⬩ &fChuỗi cao nhất: &#8ED13A%highest%'
   lore-manage:
     - ''
-    - '&#FFD24C▸ &eShift Click to manage this player'
+    - '&8[&#7FDBFFShift + chuột trái để quản lý&8]'
 
 # Shift click một thành viên: ô 5 head, 21 lên phó, 22 xuống thành viên, 23 chuyển chủ, 25 kick, 48 quay lại
 manage:
@@ -182,65 +182,65 @@ manage:
   # %role% %kd% %points%
   lore:
     - ''
-    - '&#53C7C6⬩ &fRole: %role%'
+    - '&#53C7C6⬩ &fVai trò: %role%'
     - '&#53C7C6⬩ &fKDR: %kd%'
-    - '&#53C7C6⬩ &fPoints Contributed: &#FF6EC7✦ %points%'
+    - '&#53C7C6⬩ &fĐiểm đóng góp: &#FF6EC7%points%'
   promote:
     material: LIME_DYE
-    name: '&#8ED13APromote to Co-Leader'
+    name: '&#8ED13AThăng lên Phó Bang'
     lore:
       - ''
-      - '&#FFD24C▸ &eClick to promote'
+      - '&8[&#7CFC9AChuột trái để thăng chức&8]'
   demote:
     material: ORANGE_DYE
-    name: '&#FFA800Demote to Member'
+    name: '&#FFA800Hạ xuống Thành Viên'
     lore:
       - ''
-      - '&#FFD24C▸ &eClick to demote'
+      - '&8[&#FF8A8AChuột trái để hạ chức&8]'
   transfer:
     material: GOLDEN_HELMET
-    name: '&#FADD5DTransfer Leadership'
+    name: '&#FADD5DChuyển Minh Chủ'
     lore:
       - ''
-      - '&fMake this player the team leader.'
+      - '&fCho người này làm Minh Chủ.'
       - ''
-      - '&#FF7575▸ Shift + Left Click to transfer'
+      - '&8[&#FF8A8AShift + chuột trái để chuyển&8]'
   kick:
     material: BARRIER
-    name: '&#FF7575Kick Player'
+    name: '&#FF7575Đuổi khỏi bang'
     lore:
       - ''
-      - '&#FF7575▸ Shift + Right Click to kick'
+      - '&8[&#FF8A8AShift + chuột phải để đuổi&8]'
   back:
     material: ARROW
-    name: '&#FF7575Back'
+    name: '&#FF7575Quay lại'
     lore:
-      - '&7Back to Team Members'
+      - '&7Về danh sách thành viên'
 
 # Đang xem team khác (/clan info <team>, bấm một team trong Team Top): ô 48
 back-to-top:
   material: ARROW
-  name: '&#FF7575Back'
+  name: '&#FF7575Quay lại'
   lore:
-    - '&7Back to Team Top'
+    - '&7Về Top bang hội'
 
 # Ô 43. %status% %remaining%
 shield:
   material: SHIELD
-  name: '&#FFA800Raid Shield'
-  active: '&#8ED13AACTIVE'
-  inactive: '&#FF5555INACTIVE'
+  name: '&#FFA800Khiên chống raid'
+  active: '&#8ED13AĐang bật'
+  inactive: '&#FF5555Đang tắt'
   lore:
     - '&7/shield'
     - ''
-    - '&fActivate a Raid Shield, which will'
-    - '&fprotect all of your claimed cubes'
-    - '&ffor a short amount of time.'
+    - '&fBật khiên chống raid để'
+    - '&fbảo vệ mọi cube đã chiếm'
+    - '&ftrong một khoảng thời gian.'
     - ''
-    - '&7▪ &fShield Status: %status%'
-    - '&7▪ &fShield Remaining: &#FFA800%remaining%'
+    - '&7▪ &fTrạng thái: %status%'
+    - '&7▪ &fKhiên còn: &#FFA800%remaining%'
     - ''
-    - '&#FFD24C▸ &eLeft Click to open'
+    - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Ô 42: mở tab shop có beacon hồi sinh của clan
 beacon:
@@ -250,130 +250,130 @@ beacon:
   lore:
     - '&7/genshop'
     - ''
-    - '&fSet a team respawn location'
-    - '&fby placing a Team Respawn Beacon.'
+    - '&fĐặt điểm hồi sinh cho bang'
+    - '&fbằng Team Respawn Beacon.'
     - ''
-    - '&fTeam members respawn at the beacon'
-    - '&fwhile it stands.'
+    - '&fThành viên hồi sinh tại beacon'
+    - '&fkhi beacon còn đứng.'
     - ''
-    - '&#FFD24C▸ &eLeft Click to open shop'
+    - '&8[&#7CFC9AChuột trái để mở shop&8]'
 
 # Ô 41: mở tab shop có lõi cube
 cores:
   tab: 'shop:utility+turrets'
   material: SEA_LANTERN
-  name: '&#E02A2ATeam Cube Cores'
+  name: '&#E02A2ALõi cube bang hội'
   lore:
     - '&7/genshop'
     - ''
-    - '&fClaim a chunk cube (16x16x16)'
-    - '&ffor your team, allowing you to'
-    - '&fplace generators and build'
-    - '&fyour base!'
+    - '&fChiếm 1 cube (16x16x16)'
+    - '&fcho bang hội, để'
+    - '&fđặt máy gens và xây'
+    - '&fbase của bạn!'
     - ''
-    - '&fYou should protect your core'
-    - '&fas enemies can raid your base,'
-    - '&fopen your chests and steal your'
-    - '&fgens once they have broken it.'
+    - '&fHãy bảo vệ lõi cube'
+    - '&fvì kẻ địch phá được lõi sẽ'
+    - '&fraid base, mở rương và lấy'
+    - '&fmáy gens của bạn.'
     - ''
-    - '&#FFD24C▸ &eLeft Click to open shop'
+    - '&8[&#7CFC9AChuột trái để mở shop&8]'
 
 # Chưa có clan: ô 5 tạo clan, ô 21-25 lời mời
 create:
   material: WHITE_BANNER
-  name: '&#8ED13ACreate a Team'
+  name: '&#8ED13ALập bang hội'
   lore:
     - ''
-    - '&fA new team starts with 3 member slots.'
+    - '&fBang mới có sẵn 3 chỗ thành viên.'
     - ''
-    - '&#FFD24C▸ &eClick to type a name'
+    - '&8[&#7CFC9AChuột trái để nhập tên&8]'
 # %clan% %inviter%
 invite-from:
   material: PAPER
-  name: '&#FADD5DInvite from %clan%'
+  name: '&#FADD5DLời mời từ %clan%'
   lore:
     - ''
-    - '&#FADD5D⬩ &fInvited by: %inviter%'
+    - '&#FADD5D⬩ &fNgười mời: %inviter%'
     - ''
-    - '&#FFD24C▸ &eLeft Click to join'
-    - '&#FF7575▸ Right Click to deny'
+    - '&8[&#7CFC9AChuột trái để vào bang&8]'
+    - '&8[&#FF8A8AChuột phải để từ chối&8]'
 
 # ------------------------------------------------------------------ Team Upgrades & Management
 # Tab con ở hàng đầu (ô 2, 3), hàng 2 (ô 11-17) kính xám, kính xanh lá dưới tab con đang mở
 sub-tabs:
   shop:
     material: CRAFTER
-    name: '&#FFC94ATeam Shop'
+    name: '&#FFC94ACửa hàng bang hội'
     lore:
       - ''
-      - '&fUpgrade your team to unlock new'
-      - '&ffeatures, making you even stronger.'
+      - '&fNâng cấp bang hội để mở'
+      - '&fthêm tính năng, mạnh hơn nữa.'
       - ''
-      - '&#FFC94AFeatures:'
-      - '&#FFC94A⬩ &fTeam Member Slots'
+      - '&#FFC94AGồm có:'
+      - '&#FFC94A⬩ &fThêm chỗ thành viên'
       - ''
-      - '&#FFD24C▸ &eClick to view shop'
+      - '&8[&#7CFC9AChuột trái để xem shop&8]'
   management:
     material: REPEATER
-    name: '&#53D4FFTeam Managment'
+    name: '&#53D4FFQuản lý bang hội'
     lore:
       - ''
-      - '&fAdjust internal permissions and'
-      - '&fconfigure team management options.'
+      - '&fChỉnh quyền nội bộ và'
+      - '&fcác tuỳ chọn quản lý bang.'
       - ''
-      - '&#53D4FFFeatures:'
-      - '&#53D4FF⬩ &fManage team permissions'
-      - '&#53D4FF⬩ &fToggle core settings'
+      - '&#53D4FFGồm có:'
+      - '&#53D4FF⬩ &fQuản lý quyền bang hội'
+      - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
       - ''
-      - '&#FFD24C▸ &eClick to configure settings'
+      - '&8[&#7CFC9AChuột trái để chỉnh cài đặt&8]'
 
 # Ô 50 (cả 2 tab con)
 information:
   material: BOOK
-  name: '&#FFA800Information'
+  name: '&#FFA800Thông tin'
   lore:
     - ''
-    - '&fHere you can buy useful upgrades'
-    - '&fand perks for your team!'
+    - '&fMua các nâng cấp và quyền lợi'
+    - '&fhữu ích cho bang hội!'
     - ''
-    - '&7▪ &#FCFB6A/clan info <team> &f- View info about a team.'
-    - '&7▪ &#FCFB6A/clan ally <team> &f- Ally another team.'
-    - '&7▪ &#FCFB6A/clan leave &f- Leave your current team.'
-    - '&7▪ &#FCFB6A/clan settings &f- Edit team settings.'
-    - '&7▪ &#FCFB6A/clan invite <player> &f- Invite a player to the team.'
-    - '&7▪ &#FCFB6A/clan kick <player> &f- Kick a player from the team.'
-    - '&7▪ &#FCFB6A/clan list &f- View all teams.'
-    - '&7▪ &#FCFB6A/clan kho &f- Open the team vault.'
-    - '&7▪ &#FCFB6A/clan lichsu &f- View the team logs.'
-    - '&7▪ &#FCFB6A/clan pvp &f- Toggle team friendly fire.'
-    - '&7▪ &#FCFB6A/cc <message> &f- Team chat.'
-    - '&7▪ &#FCFB6A/ac <message> &f- Ally chat.'
-    - '&7▪ &#FCFB6A/shield &f- Open the raid shield.'
+    - '&7▪ &#FCFB6A/clan info <bang> &f- Xem thông tin bang.'
+    - '&7▪ &#FCFB6A/clan ally <bang> &f- Đồng minh với bang khác.'
+    - '&7▪ &#FCFB6A/clan leave &f- Rời bang hiện tại.'
+    - '&7▪ &#FCFB6A/clan settings &f- Chỉnh cài đặt bang.'
+    - '&7▪ &#FCFB6A/clan invite <tên> &f- Mời người vào bang.'
+    - '&7▪ &#FCFB6A/clan kick <tên> &f- Đuổi người khỏi bang.'
+    - '&7▪ &#FCFB6A/clan list &f- Xem mọi bang hội.'
+    - '&7▪ &#FCFB6A/clan kho &f- Mở kho bang.'
+    - '&7▪ &#FCFB6A/clan lichsu &f- Xem nhật ký bang.'
+    - '&7▪ &#FCFB6A/clan pvp &f- Bật / tắt đánh đồng đội.'
+    - '&7▪ &#FCFB6A/cc <tin nhắn> &f- Chat bang hội.'
+    - '&7▪ &#FCFB6A/ac <tin nhắn> &f- Chat đồng minh.'
+    - '&7▪ &#FCFB6A/shield &f- Mở khiên chống raid.'
 
 # Ô 32 (Team Shop): +1 thành viên. %extra% %price% %balance%
 slots:
   material: BLAST_FURNACE
-  name: '&f+1 &#FFCC4DTeam Member Slot'
-  confirm-item: '&#FFCC4D+1 Team Member Slot'
+  name: '&f+1 &#FFCC4Dchỗ thành viên'
+  confirm-item: '&#FFCC4D+1 chỗ thành viên'
   poor-message: '&#FF6B6B✘ Bạn không đủ tiền để mua thêm slot'
   lore:
     - ''
-    - '&fIncrease your team'
-    - '&fmember limit by +1'
+    - '&fTăng giới hạn thành viên'
+    - '&fcủa bang thêm +1'
     - ''
-    - '&#FFCC4DInformation:'
-    - '&#FFCC4D⬩ &fMax extra slots: &e%extra%'
+    - '&#FFCC4DThông tin:'
+    - '&#FFCC4D⬩ &fTối đa mua thêm: &e%extra%'
     - ''
-    - '&#FFCC4DCosts:'
-    - '&#FFCC4D⬩ &fCosts: &a%price%'
-    - '&#FFCC4D⬩ &fBalance: &a%balance%'
+    - '&#FFCC4DChi phí:'
+    - '&#FFCC4D⬩ &fGiá: &a%price%'
+    - '&#FFCC4D⬩ &fSố dư: &a%balance%'
     - ''
   lore-buy:
-    - '&#FFD24C▸ &eClick to purchase'
+    - '&8[&#7CFC9AChuột trái để mua&8]'
   lore-poor:
-    - '&#FF5555✘ Cannot Afford!'
+    - '&#FF6B6B✘ Không đủ tiền'
   lore-max:
-    - '&#8ED13A✔ Max slots reached!'
+    - '&#7CFC9A✔ Đã đạt tối đa'
 
 # ------------------------------------------------------------------ Team Permissions (tab con Team Management)
 # Theo Pika. Mỗi quyền: slot (ô menu tổng), page (trang, mặc định 1), material (+ texture nếu PLAYER_HEAD), name,
@@ -388,100 +388,100 @@ permissions:
       - ''
     lore-bottom:
       - ''
-      - '&e▸ Click to manage this permission.'
+      - '&8[&#7CFC9AChuột trái để chỉnh quyền này&8]'
   # trang trước / sau (chỉ hiện khi có trang 2)
   previous:
     slot: 46
     material: ARROW
-    name: '&ePrevious Page'
+    name: '&eTrang trước'
     lore: []
   next:
     slot: 52
     material: ARROW
-    name: '&eNext Page'
+    name: '&eTrang sau'
     lore: []
   # Ô 50
   information:
     material: BOOK
-    name: '&aPermissions Information'
+    name: '&aThông tin quyền'
     lore:
       - ''
-      - '&fConfigure all &bteam permissions'
-      - '&ffor each role to fit your strategy.'
-      - '&fAdjust ranks, access, and control with ease.'
+      - '&fChỉnh mọi &bquyền bang hội'
+      - '&fcho từng vai trò theo chiến thuật.'
+      - '&fĐiều chỉnh vai trò, quyền truy cập dễ dàng.'
       - ''
-      - '&fUse this menu to fine-tune team settings'
-      - '&fand optimize your overall coordination.'
+      - '&fDùng menu này để tinh chỉnh bang'
+      - '&fvà phối hợp tốt hơn.'
       - ''
-      - '&cNote: &fOnly members with the'
-      - '&c"Team Permissions" &fprivilege can'
-      - '&fmodify these options.'
+      - '&cLưu ý: &fChỉ thành viên có quyền'
+      - '&c"Quyền bang hội" &fmới'
+      - '&fđổi được các tuỳ chọn này.'
   list:
     MANAGE_PERMISSIONS:
       slot: 21
       material: COMPASS
-      name: 'Team Permissions'
+      name: 'Quyền bang hội'
       description:
-        - '&fAllow &bTeam Members &fto manage role-based'
-        - '&fpermissions via &b"/clan permissions"&f.'
+        - '&fCho &bthành viên &fquản lý quyền'
+        - '&ftheo vai trò qua &b"/clan permissions"&f.'
     SET_DESCRIPTION:
       slot: 22
       material: PAPER
-      name: 'Team Description'
+      name: 'Mô tả bang'
       description:
-        - '&fAllow &bTeam Members &fto edit the public'
-        - '&b/clan desc &fof your group.'
+        - '&fCho &bthành viên &fsửa mô tả công khai'
+        - '&f(&b/clan desc&f) của bang.'
     RENAME_CLAN:
       slot: 23
       material: WRITABLE_BOOK
-      name: 'Team Rename'
+      name: 'Đổi tên bang'
       description:
-        - '&fAllow &bTeam Members &fto rename the'
-        - '&fteam using &b"/clan rename"&f.'
+        - '&fCho &bthành viên &fđổi tên'
+        - '&fbang bằng &b"/clan rename"&f.'
     INVITE_MEMBERS:
       slot: 24
       material: ENCHANTED_BOOK
-      name: 'Team Invite'
+      name: 'Mời vào bang'
       description:
-        - '&fAllow &bTeam Members &fto invite new players'
-        - '&fto the team using &b"/clan invite"&f.'
+        - '&fCho &bthành viên &fmời người mới'
+        - '&fvào bang bằng &b"/clan invite"&f.'
     KICK_MEMBERS:
       slot: 25
       material: BONE
-      name: 'Team Kick'
+      name: 'Đuổi khỏi bang'
       description:
-        - '&fAllow &bTeam Members &fto remove others from'
-        - '&fthe team via &b"/clan kick"&f.'
+        - '&fCho &bthành viên &fđuổi người khác'
+        - '&fkhỏi bang bằng &b"/clan kick"&f.'
     USE_CLAN_CHAT:
       slot: 30
       material: OAK_SIGN
-      name: 'Team Chat'
+      name: 'Chat bang hội'
       description:
-        - '&fAllow &bTeam Members &fto talk in the'
-        - '&fteam chat using &b"/cc"&f.'
+        - '&fCho &bthành viên &fnói chuyện'
+        - '&ftrong chat bang bằng &b"/cc"&f.'
     USE_VAULT:
       slot: 32
       material: VAULT
-      name: 'Team Vault'
+      name: 'Kho bang hội'
       description:
-        - '&fAllow &bTeam Members &fto open and store items'
-        - '&fwithin the shared &b/clan kho&f.'
+        - '&fCho &bthành viên &fmở và cất đồ'
+        - '&ftrong kho chung &b/clan kho&f.'
     MODIFY_FRIENDLY_FIRE:
       slot: 33
       material: FIRE_CHARGE
-      name: 'Team Friendly Fire'
+      name: 'Đánh đồng đội'
       description:
-        - '&fAllow &bTeam Members &fto toggle damage settings'
-        - '&fusing &b"/clan pvp" &fcommand.'
+        - '&fCho &bthành viên &fbật / tắt đánh nhau'
+        - '&ftrong bang bằng lệnh &b"/clan pvp"&f.'
 
 # Menu của một quyền (Pika: 4 hàng, tiêu đề = tên quyền). Mỗi role: head (ô head) + thuốc nhuộm (ô toggle).
 # Pika có 5 role ở ô 11-15 / 20-24; server 3 role nên đặt giữa: 12-14 / 21-23. Ô 31 Go Back.
 permission-menu:
   rows: 4
   role-names:
-    ThanhVien: 'Member'
-    PhoBang: 'Co-Leader'
-    MinhChu: 'Leader'
+    ThanhVien: 'Thành Viên'
+    PhoBang: 'Phó Bang'
+    MinhChu: 'Minh Chủ'
   roles:
     ThanhVien: { head: 12, toggle: 21, material: PLAYER_HEAD, texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmEyZjdjYzNhOGJhNTcyNzFhYjQ2MzYxMWIyNmJjMmI3NGVlZjQ4OTBjNWQwMWQ0ZmFiYzU3MTUxYTgzZDU2YyJ9fX0=' }
     PhoBang: { head: 13, toggle: 22, material: PLAYER_HEAD, texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmIwMjkyNDQwNDJlZTY5NDFkMDEwNzU1ZTMwYWI1ZjRkMDk1YTMwZmE4MGZmNThiYmE2N2U4NWNhNWI4OTU3ZCJ9fX0=' }
@@ -491,65 +491,65 @@ permission-menu:
   # %state%
   head-lore:
     - ''
-    - ' &f✦ &6Current State: %state%'
+    - ' &6Hiện tại: %state%'
     - ''
   head-click:
-    - '&e▸ Click to toggle'
+    - '&8[&#7CFC9AChuột trái để bật / tắt&8]'
   # Minh Chủ: luôn có, không tắt được
   head-locked:
-    - '&7The Leader always has every permission.'
+    - '&7Minh Chủ luôn có mọi quyền.'
   # người xem không đổi được role này
   head-no-access:
-    - '&7Only roles above can change this.'
-  state-on: '&a✔ &fHas Permission'
-  state-off: '&c✘ &fNo Permission'
+    - '&7Chỉ vai trò cao hơn mới đổi được.'
+  state-on: '&a✔ &fCó quyền'
+  state-off: '&c✘ &fKhông có quyền'
   # %role%
   toggle-on:
     material: LIME_DYE
-    name: '&a✔ &fHas Permission'
+    name: '&a✔ &fCó quyền'
     lore:
-      - '&fTeam members with the role &e%role%'
-      - '&aDO &fhave access to this permission.'
+      - '&fThành viên có vai trò &e%role%'
+      - '&aCÓ &fquyền này.'
   toggle-off:
     material: GRAY_DYE
-    name: '&c✘ &fNo Permission'
+    name: '&c✘ &fKhông có quyền'
     lore:
-      - '&fTeam members with the role &e%role%'
-      - '&cDO NOT &fhave access to this permission.'
+      - '&fThành viên có vai trò &e%role%'
+      - '&cKHÔNG CÓ &fquyền này.'
   back:
     slot: 31
     material: RED_BED
-    name: '&cGo Back'
+    name: '&cQuay lại'
     lore: []
 
 # ------------------------------------------------------------------ Team Logs
 logs:
   loading:
     material: CLOCK
-    name: '&7Loading...'
+    name: '&7Đang tải...'
     lore: []
   empty:
     material: BARRIER
-    name: '&#FF7575No logs yet'
+    name: '&#FF7575Chưa có nhật ký'
     lore: []
   filter:
-    name: '&#DB9BFFLogs Filter'
+    name: '&#DB9BFFLọc nhật ký'
     lore-top:
       - ''
-      - '&fFilter and refine which logs are shown.'
+      - '&fChọn loại nhật ký muốn xem.'
       - ''
     line: '&7- %name%'
     line-selected: '&#DB9BFF> %name%'
-    all: 'All Logs'
+    all: 'Tất cả'
     lore-bottom:
       - ''
-      - '&#FFD24C▸ &eClick to cycle filters'
+      - '&8[&#7CFC9AChuột trái để đổi bộ lọc&8]'
   # Bộ lọc: name + types (tên loại lịch sử của GenClans)
   filters:
-    joins: { name: 'Team Joins', types: [JOIN] }
-    leaves: { name: 'Team Leaves', types: [LEAVE] }
-    kicks: { name: 'Member Kicks', types: [KICK, KICK_OVER_LIMIT] }
-    roles: { name: 'Promotions & Demotions', types: [ROLE, LEADER] }
-    vault: { name: 'Vault Changes', types: [VAULT_WITHDRAW, VAULT_USE, VAULT_GIVE, VAULT_REMOVE] }
-    allies: { name: 'Alliances', types: [ALLY_ADD, ALLY_REMOVE] }
-    team: { name: 'Team Changes', types: [CREATE, RENAME, ICON, PVP, SLOT_UPGRADE] }
+    joins: { name: 'Vào bang', types: [JOIN] }
+    leaves: { name: 'Rời bang', types: [LEAVE] }
+    kicks: { name: 'Bị đuổi', types: [KICK, KICK_OVER_LIMIT] }
+    roles: { name: 'Thăng & hạ chức', types: [ROLE, LEADER] }
+    vault: { name: 'Thay đổi kho', types: [VAULT_WITHDRAW, VAULT_USE, VAULT_GIVE, VAULT_REMOVE] }
+    allies: { name: 'Đồng minh', types: [ALLY_ADD, ALLY_REMOVE] }
+    team: { name: 'Thay đổi bang', types: [CREATE, RENAME, ICON, PVP, SLOT_UPGRADE] }

@@ -215,7 +215,7 @@ public final class ClanTabs {
     private String vices(ClanData c) {
         List<String> vices = new ArrayList<>();
         for (UUID v : c.withRole(ClanRole.VICE)) vices.add(Names.of(v));
-        return vices.isEmpty() ? cfg.str("none", "None") : String.join(", ", vices);
+        return vices.isEmpty() ? cfg.str("none", "Không có") : String.join(", ", vices);
     }
 
     /** {points, place} of the Weekly Top (GenEvents), else the GenClans points and rank. */
@@ -253,7 +253,7 @@ public final class ClanTabs {
             return;
         }
         if (vaultRows(c.uuid()) >= maxRows()) return;
-        pane.confirm("buy", cfg.str("vault.confirm-item", "&#00D19EVault Row"),
+        pane.confirm("buy", cfg.str("vault.confirm-item", "&#00D19EHàng kho bang"),
                 "&e" + cfg.longValue("vault.row-price-xu", 250) + " Xu", () -> buyRow(p, c, pane::redraw));
     }
 
@@ -289,7 +289,7 @@ public final class ClanTabs {
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.members.title", "Team Members");
+            return cfg.str("tabs.members.title", "Thành viên bang hội");
         }
 
         @Override
@@ -368,7 +368,7 @@ public final class ClanTabs {
             long shield = GenMenuApi.shieldLeft(c.uuid());
             pane.slot(at("members", 'S'), ClanTabs.this.icon("shield", Material.SHIELD,
                     "status", cfg.str(shield > 0 ? "shield.active" : "shield.inactive", shield > 0 ? "ACTIVE" : "INACTIVE"),
-                    "remaining", shield > 0 ? GenMenuApi.duration(shield) : cfg.str("none", "None")), click -> {
+                    "remaining", shield > 0 ? GenMenuApi.duration(shield) : cfg.str("none", "Không có")), click -> {
                 if (click == ClickType.LEFT) closed(viewer, () -> GenMenuApi.openShield(viewer));
             });
         }
@@ -383,7 +383,7 @@ public final class ClanTabs {
                 deaths += stat(m.player(), "deaths");
             }
             long[] s = standing(c);
-            return head(c.leader(), Text.fill(cfg.str("overview.name", "&#55D8FFTeam Overview &#B6B2B5&o(%clan%)"),
+            return head(c.leader(), Text.fill(cfg.str("overview.name", "&#55D8FFTổng quan bang hội &#B6B2B5(%clan%)"),
                     "clan", c.name().plain()), Text.fill(cfg.list("overview.lore"),
                     "clan", c.name().plain(), "leader", Names.of(c.leader()), "vices", vices(c),
                     "kills", Numbers.grouped(kills), "deaths", Numbers.grouped(deaths),
@@ -466,7 +466,7 @@ public final class ClanTabs {
         public String title(Player viewer) {
             int sub = subTab.getOrDefault(viewer.getUniqueId(), 0);
             return cfg.str(sub == 0 ? "tabs.manage.title-shop" : "tabs.manage.title-permissions",
-                    sub == 0 ? "Team Shop" : "Team Permissions");
+                    sub == 0 ? "Cửa hàng bang hội" : "Quyền bang hội");
         }
 
         @Override
@@ -526,13 +526,13 @@ public final class ClanTabs {
                     "price", max ? "-" : Numbers.money(price), "balance", Numbers.money(balance)));
             lore.addAll(cfg.list(max ? "slots.lore-max" : afford ? "slots.lore-buy" : "slots.lore-poor"));
             pane.slot(at("upgrades", 'N'), Icons.of(Icons.material(cfg.str("slots.material", "BLAST_FURNACE"), Material.BLAST_FURNACE),
-                    cfg.str("slots.name", "&f+1 &#FFCC4DTeam Member Slot"), lore), click -> {
+                    cfg.str("slots.name", "&f+1 &#FFCC4Dchỗ thành viên"), lore), click -> {
                 if (click != ClickType.LEFT || max) return;
                 if (!afford) {
                     viewer.sendMessage(Text.color(cfg.str("slots.poor-message", "&#FF6B6B✘ Bạn không đủ tiền")));
                     return;
                 }
-                pane.confirm("buy", cfg.str("slots.confirm-item", "&#FFCC4D+1 Team Member Slot"), Numbers.money(price),
+                pane.confirm("buy", cfg.str("slots.confirm-item", "&#FFCC4D+1 chỗ thành viên"), Numbers.money(price),
                         () -> {
                             plugin.genActions().upgradeSlots(viewer);
                             pane.redraw();
@@ -614,7 +614,7 @@ public final class ClanTabs {
                 boolean on = plugin.manager().roleCan(c, r, perm);
                 boolean toggle = canToggle(c, viewer.getUniqueId(), r);
                 String role = plainRole(r);
-                String state = cfg.str(on ? base + "state-on" : base + "state-off", on ? "Has Permission" : "No Permission");
+                String state = cfg.str(on ? base + "state-on" : base + "state-off", on ? "Có quyền" : "Không có quyền");
                 List<String> lore = new ArrayList<>(cfg.list(path + ".description"));
                 lore.addAll(Text.fill(cfg.list(base + "head-lore"), "state", state));
                 lore.addAll(cfg.list(r == ClanRole.LEADER ? base + "head-locked" : toggle ? base + "head-click"
@@ -668,7 +668,7 @@ public final class ClanTabs {
 
         @Override
         public String title(Player viewer) {
-            return cfg.str("tabs.logs.title", "Team Logs");
+            return cfg.str("tabs.logs.title", "Nhật ký bang hội");
         }
 
         private List<String> filters() {
@@ -710,7 +710,7 @@ public final class ClanTabs {
             }
             List<String> lore = new ArrayList<>(cfg.list("logs.filter.lore-top"));
             lore.add(Text.fill(cfg.str(f < 0 ? "logs.filter.line-selected" : "logs.filter.line", "%name%"),
-                    "name", cfg.str("logs.filter.all", "All Logs")));
+                    "name", cfg.str("logs.filter.all", "Tất cả")));
             for (int k = 0; k < filters.size(); k++) {
                 lore.add(Text.fill(cfg.str(f == k ? "logs.filter.line-selected" : "logs.filter.line", "%name%"),
                         "name", cfg.str("logs.filters." + filters.get(k) + ".name", filters.get(k))));
