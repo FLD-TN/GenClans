@@ -1,0 +1,22 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+ally-item:
+  lore-manage:
+  - ''
+  - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
+request-item:
+  lore-manage:
+  - ''
+  - '&8[&#7CFC9AChuột trái để đồng ý&8]'
+  - '&8[&#FF8A8AChuột phải để từ chối&8]'
+items:
+  F:
+    lore:
+    - '&#BFC7D5Chuyển sang: &f%view%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để đổi&8]'
+  A:
+    lore:
+    - '&#BFC7D5Gửi lời mời tới bang khác'
+    - '&#BFC7D5bằng lệnh &f/clan ally <mã bang>'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'

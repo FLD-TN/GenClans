@@ -47,8 +47,8 @@ import static org.mockito.Mockito.when;
 /** 1.1.0 (BOXCLANS_SHOP_SPEC.md §1): Vietnamese texts, Danh Vọng, clan key kept inside the clan, default colour. */
 class VietnameseUiTest {
 
-    /** Small caps and the decorative symbols the server does not use (✔ ✘ ✓ ✗ ➟ ∞). */
-    private static final Pattern FORBIDDEN = Pattern.compile("[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢѕх✔✘✓✗➟∞✦▸➥⚠]");
+    /** Small caps and the decorative symbols the server does not use (✔ ✘ ✓ ✗ ➟ ∞; ▸ » allowed, owner 18/11). */
+    private static final Pattern FORBIDDEN = Pattern.compile("[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢѕх✔✘✓✗➟∞✦➥⚠]");
     private static final List<String> FILES = List.of("config.yml", "messages.yml", "icons.yml", "roles.yml",
             "points.yml", "sounds.yml", "perks.yml");
 

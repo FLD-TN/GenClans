@@ -1,0 +1,10 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+invite-item:
+  lore:
+  - '&#AAAAAANgười mời: &#FFFFFF%player%'
+  - '&#AAAAAAHết hạn sau: &#FFFFFF%expiry%'
+  - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
+  - '&#AAAAAADanh Vọng: &#FFC94D%score%'
+  - ''
+  - '&#55FF55Chuột trái để chấp nhận'
+  - '&#FF5555Chuột phải để từ chối'

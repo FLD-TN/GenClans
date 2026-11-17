@@ -37,7 +37,7 @@ ally-item:
   # Thêm vào khi người xem là Minh Chủ / Phó Bang
   lore-manage:
     - ''
-    - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
+    - '&#FF7575▸ &cShift + chuột phải để huỷ liên minh'
 
 # Lời mời liên minh gửi tới bang mình. Thêm %expiry%
 request-item:
@@ -51,8 +51,8 @@ request-item:
     - '&7⬩ Hết hạn sau: &e%expiry%'
   lore-manage:
     - ''
-    - '&8[&#7CFC9AChuột trái để đồng ý&8]'
-    - '&8[&#FF8A8AChuột phải để từ chối&8]'
+    - '&#FFD24C▸ &eChuột trái để đồng ý'
+    - '&#FF7575▸ &cChuột phải để từ chối'
 
 items:
   I:
@@ -72,7 +72,7 @@ items:
     lore:
       - '&#BFC7D5Chuyển sang: &f%view%'
       - ''
-      - '&8[&#7CFC9AChuột trái để đổi&8]'
+      - '&#FFD24C▸ &eChuột trái để đổi'
   A:
     material: WRITABLE_BOOK
     name: '&#7CFC9AMời liên minh'
@@ -80,7 +80,7 @@ items:
       - '&#BFC7D5Gửi lời mời tới bang khác'
       - '&#BFC7D5bằng lệnh &f/clan ally <mã bang>'
       - ''
-      - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'
+      - '&#FFD24C▸ &eChuột trái để nhập lệnh'
   P:
     material: ARROW
     name: '&#FFD166Trang trước'

@@ -2,3 +2,38 @@
 items:
   K:
     name: '&#C8A27AKho clan'
+    lore:
+    - '&#BFC7D5Rương chung của cả clan'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  Y:
+    lore:
+    - '&#BFC7D5Đồng minh không đánh nhau'
+    - '&#BFC7D5và không phá đồ của nhau'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+  U:
+    lore:
+    - '&#BFC7D5Thêm 1 chỗ cho thành viên'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Slot hiện tại: &f%slots%&7/&f%max_slots%'
+    - '&7⬩ Giá nâng: &a%price%'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7⬩ Chỉ Minh Chủ được nâng'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng&8]'
+member-item:
+  lore-leader:
+  - ''
+  - '&#AAAAAAChuột trái: &#5CD6FFLên Phó Bang'
+  - '&#AAAAAAChuột phải: &#7CFC7CVề Thành Viên'
+  - '&#AAAAAAShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
+  - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
+  lore-kick:
+  - ''
+  - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
