@@ -98,6 +98,7 @@ public final class GenClansPlugin extends JavaPlugin {
     private volatile com.dex.genclans.config.GenSettings genSettings;
     private com.dex.genclans.clan.AllyService allies;
     private com.dex.genclans.command.GenActions genActions;
+    private com.dex.genclans.command.ClanHome clanHome;
     private com.dex.genclans.hook.VaultEconomy economy;
     private com.dex.genclans.vault.ClanVault clanVault;
     private Object clanTabs;
@@ -212,6 +213,7 @@ public final class GenClansPlugin extends JavaPlugin {
         guis = new Guis(this);
         adminCommand = new ClanAdminCommand(this);
         genActions = new com.dex.genclans.command.GenActions(this);
+        clanHome = new com.dex.genclans.command.ClanHome(this);
         command("ac", new com.dex.genclans.command.AllyChatCommand(this));
         clanVault = new com.dex.genclans.vault.ClanVault(this);
         getServer().getPluginManager().registerEvents(clanVault, this);
@@ -331,6 +333,7 @@ public final class GenClansPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (clanHome != null) clanHome.shutdown();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) p.closeInventory();
         }
@@ -475,6 +478,10 @@ public final class GenClansPlugin extends JavaPlugin {
 
     public com.dex.genclans.vault.ClanVault clanVault() {
         return clanVault;
+    }
+
+    public com.dex.genclans.command.ClanHome clanHome() {
+        return clanHome;
     }
 
     public com.dex.genclans.command.GenActions genActions() {

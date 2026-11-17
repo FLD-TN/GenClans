@@ -5,7 +5,7 @@ items:
     lore:
     - '&#BFC7D5Rương chung của cả clan'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   Y:
     lore:
     - '&#BFC7D5Đồng minh không đánh nhau'
@@ -14,7 +14,7 @@ items:
     - '&#FFD166Thông tin:'
     - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   U:
     lore:
     - '&#BFC7D5Thêm 1 chỗ cho thành viên'
@@ -26,14 +26,14 @@ items:
     - '&#FFD166Lưu ý:'
     - '&7⬩ Chỉ Minh Chủ được nâng'
     - ''
-    - '&8[&#7CFC9AChuột trái để nâng&8]'
+    - '&#FFD24C▸ &eChuột trái để nâng'
 member-item:
   lore-leader:
   - ''
-  - '&#AAAAAAChuột trái: &#5CD6FFLên Phó Bang'
-  - '&#AAAAAAChuột phải: &#7CFC7CVề Thành Viên'
-  - '&#AAAAAAShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
-  - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
+  - '&#FFD24C▸ &eChuột trái: &#5CD6FFLên Phó Bang'
+  - '&#FFD24C▸ &eChuột phải: &#7CFC7CVề Thành Viên'
+  - '&#FFD24C▸ &eShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
+  - '&#FFD24C▸ &eShift + chuột phải: &#FF5555Kick'
   lore-kick:
   - ''
-  - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
+  - '&#FFD24C▸ &eShift + chuột phải: &#FF5555Kick'

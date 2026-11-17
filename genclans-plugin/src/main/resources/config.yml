@@ -118,3 +118,12 @@ member-slots:
 vault:
   rows: 6
   title: 'Kho bang | %clan%'
+
+# Home bang hội: Minh Chủ / Phó Bang đặt bằng /clan sethome (xoá: /clan delhome), cả bang dịch chuyển bằng /clan home
+home:
+  # Đứng yên bấy nhiêu giây mới dịch chuyển (di chuyển hoặc bị đánh là huỷ). 0 = dịch chuyển ngay
+  warmup-seconds: 3
+  # Mỗi người chờ bấy nhiêu giây giữa 2 lần /clan home
+  cooldown-seconds: 10
+  # Có GenCore: home phải nằm trong cube của bang (lúc đặt và lúc dịch chuyển; mất cube thì home hết dùng được)
+  require-own-cube: true

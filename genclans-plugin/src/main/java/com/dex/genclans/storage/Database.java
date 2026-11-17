@@ -42,11 +42,11 @@ public final class Database {
     /** A clan row as stored, plus its members. */
     public record ClanRow(UUID uuid, String key, String name, String flag, String description, UUID leader,
                           long createdAt, boolean friendlyFire, long points, int maxMembers, long lastRename,
-                          String icon, String ownedIcons, long minhHuy) {
+                          String icon, String ownedIcons, long minhHuy, String home) {
         public static ClanRow of(ClanData d) {
             return new ClanRow(d.uuid(), d.key(), d.name().raw(), d.flag(), d.description(), d.leader(), d.createdAt(),
                     d.friendlyFire(), d.points(), d.maxMembers(), d.lastRename(), d.icon(),
-                    String.join(",", d.ownedIcons()), d.minhHuy());
+                    String.join(",", d.ownedIcons()), d.minhHuy(), d.home());
         }
     }
 
@@ -146,6 +146,7 @@ public final class Database {
             addColumn(c, "clans", "icon", "TEXT NOT NULL DEFAULT ''");
             addColumn(c, "clans", "owned_icons", "TEXT NOT NULL DEFAULT ''");
             addColumn(c, "clans", "minh_huy", "INTEGER NOT NULL DEFAULT 0");
+            addColumn(c, "clans", "home", "TEXT NOT NULL DEFAULT ''");
             st.execute("""
                     CREATE TABLE IF NOT EXISTS members (
                         player        TEXT    PRIMARY KEY,
@@ -439,7 +440,7 @@ public final class Database {
             Map<UUID, ClanData> clans = new LinkedHashMap<>();
             try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery(
                     "SELECT uuid, key, name, flag, description, leader, created_at, friendly_fire, points, max_members, "
-                            + "last_rename, icon, owned_icons, minh_huy FROM clans ORDER BY created_at")) {
+                            + "last_rename, icon, owned_icons, minh_huy, home FROM clans ORDER BY created_at")) {
                 while (rs.next()) {
                     UUID uuid = UUID.fromString(rs.getString(1));
                     ClanName name = names.apply(rs.getString(3)).withKey(rs.getString(2));
@@ -452,6 +453,7 @@ public final class Database {
                         for (String id : owned.split(",")) if (!id.isBlank()) clan.ownedIcons().add(id.trim());
                     }
                     clan.minhHuy(rs.getLong(14));
+                    clan.home(rs.getString(15));
                     clans.put(uuid, clan);
                 }
             }
@@ -519,14 +521,14 @@ public final class Database {
         write("save clan " + r.key() + " (" + r.uuid() + ")", c -> {
             try (PreparedStatement ps = c.prepareStatement("""
                     INSERT INTO clans (uuid, key, name, flag, description, leader, created_at, friendly_fire, points,
-                                       max_members, last_rename, icon, owned_icons, minh_huy)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                       max_members, last_rename, icon, owned_icons, minh_huy, home)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(uuid) DO UPDATE SET key = excluded.key, name = excluded.name, flag = excluded.flag,
                         description = excluded.description, leader = excluded.leader,
                         friendly_fire = excluded.friendly_fire, points = excluded.points,
                         max_members = excluded.max_members, last_rename = excluded.last_rename,
                         icon = excluded.icon, owned_icons = excluded.owned_icons,
-                        minh_huy = excluded.minh_huy""")) {
+                        minh_huy = excluded.minh_huy, home = excluded.home""")) {
                 ps.setString(1, r.uuid().toString());
                 ps.setString(2, r.key());
                 ps.setString(3, r.name());
@@ -541,6 +543,7 @@ public final class Database {
                 ps.setString(12, r.icon());
                 ps.setString(13, r.ownedIcons());
                 ps.setLong(14, r.minhHuy());
+                ps.setString(15, r.home());
                 ps.executeUpdate();
             }
             return null;

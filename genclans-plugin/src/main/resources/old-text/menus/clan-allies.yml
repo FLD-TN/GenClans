@@ -2,21 +2,21 @@
 ally-item:
   lore-manage:
   - ''
-  - '&8[&#FF8A8AShift + chuột phải để huỷ liên minh&8]'
+  - '&#FF7575▸ &cShift + chuột phải để huỷ liên minh'
 request-item:
   lore-manage:
   - ''
-  - '&8[&#7CFC9AChuột trái để đồng ý&8]'
-  - '&8[&#FF8A8AChuột phải để từ chối&8]'
+  - '&#FFD24C▸ &eChuột trái để đồng ý'
+  - '&#FF7575▸ &cChuột phải để từ chối'
 items:
   F:
     lore:
     - '&#BFC7D5Chuyển sang: &f%view%'
     - ''
-    - '&8[&#7CFC9AChuột trái để đổi&8]'
+    - '&#FFD24C▸ &eChuột trái để đổi'
   A:
     lore:
     - '&#BFC7D5Gửi lời mời tới bang khác'
     - '&#BFC7D5bằng lệnh &f/clan ally <mã bang>'
     - ''
-    - '&8[&#7CFC9AChuột trái để nhập lệnh&8]'
+    - '&#FFD24C▸ &eChuột trái để nhập lệnh'

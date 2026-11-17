@@ -362,8 +362,14 @@ public final class ClanTabs {
             pane.slot(at("members", 'C'), ClanTabs.this.icon("cores", Material.SEA_LANTERN), click -> {
                 if (click == ClickType.LEFT) pane.openTab(cfg.str("cores.tab", "shop:utility+turrets"));
             });
-            pane.slot(at("members", 'B'), ClanTabs.this.icon("beacon", Material.BEACON), click -> {
-                if (click == ClickType.LEFT) pane.openTab(cfg.str("beacon.tab", "shop:utility+turrets"));
+            String home = c.home();
+            String[] h = home.split(";");
+            pane.slot(at("members", 'B'), ClanTabs.this.icon("home", Material.RED_BED, "home", h.length >= 4
+                    ? (int) Math.floor(Double.parseDouble(h[1])) + " " + (int) Math.floor(Double.parseDouble(h[2])) + " "
+                    + (int) Math.floor(Double.parseDouble(h[3]))
+                    : cfg.str("home.none", "&cChưa đặt")), click -> {
+                if (click == ClickType.LEFT) closed(viewer, () -> plugin.clanHome().teleport(viewer));
+                else if (click == ClickType.RIGHT) closed(viewer, () -> plugin.clanHome().set(viewer));
             });
             long shield = GenMenuApi.shieldLeft(c.uuid());
             pane.slot(at("members", 'S'), ClanTabs.this.icon("shield", Material.SHIELD,

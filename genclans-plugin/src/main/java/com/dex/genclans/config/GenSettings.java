@@ -16,10 +16,13 @@ import java.util.TreeMap;
  * @param allyPvp            whether members of allied clans may damage each other
  * @param allyChatShortcut   chat prefix that sends to the alliance chat ("" = off)
  * @param slotPrices         member slots -> price in Vault money to reach that number (e.g. 4 -> 100M)
+ * @param homeWarmup         seconds standing still before {@code /clan home} teleports (0 = at once)
+ * @param homeCooldown       seconds between two {@code /clan home} of a player
+ * @param homeOwnCube        with GenCore: the home must be in a cube of the clan (set and use)
  */
 public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, String allyChatShortcut,
                           String allyChatFormat, Map<Integer, Double> slotPrices, int vaultRows,
-                          String vaultTitle) {
+                          String vaultTitle, int homeWarmup, int homeCooldown, boolean homeOwnCube) {
 
     public static GenSettings from(YamlConfiguration y) {
         int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
@@ -51,7 +54,10 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
             }
         }
         return new GenSettings(max, request, pvp, shortcut, format, Collections.unmodifiableMap(prices),
-                (int) YamlFiles.integer(y, "vault.rows", 6), YamlFiles.string(y, "vault.title", "Kho bang | %clan%"));
+                (int) YamlFiles.integer(y, "vault.rows", 6), YamlFiles.string(y, "vault.title", "Kho bang | %clan%"),
+                (int) Math.max(0, YamlFiles.integer(y, "home.warmup-seconds", 3)),
+                (int) Math.max(0, YamlFiles.integer(y, "home.cooldown-seconds", 10)),
+                YamlFiles.bool(y, "home.require-own-cube", true));
     }
 
     /** The highest number of slots that can be bought, or {@code current} when nothing is for sale. */

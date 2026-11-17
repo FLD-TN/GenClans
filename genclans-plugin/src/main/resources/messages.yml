@@ -1646,7 +1646,9 @@ help:
   - '&e/clan ally [mã bang] &7- Liên minh (accept / deny / remove <mã>)'
   - '&e/ac <tin nhắn> &7- Chat với bang và đồng minh'
   - '&e/clan nangcap &7- Nâng slot thành viên (Minh Chủ)'
-  - '&e/clan kho &7- Kho chung của clan'
+  - '&e/clan kho &7- Kho chung của bang'
+  - '&e/clan home &7- Dịch chuyển về home bang hội'
+  - '&e/clan sethome &7/ &edelhome &7- Đặt / xoá home bang (Minh Chủ, Phó Bang)'
   - '&e/clan icons &7- Chọn icon bang hội'
   - '&e/clan lichsu &7- Lịch sử bang hội'
   - '&e/clan info [mã|người] &7- Thông tin bang hội'
@@ -2018,3 +2020,91 @@ ally-hit-blocked:
     enabled: true
     text: '&#FF6B6B&f%player% &#FF6B6Blà đồng minh, không đánh được'
 
+# ---------------------------------------------------------------- home bang hội (/clan sethome, /clan home)
+home-set:
+  chat:
+    enabled: true
+    text: '&f%player% &#7CFC9Ađã đặt home bang tại &f%x% %y% %z%&#7CFC9A, dùng &e/clan home &#7CFC9Ađể tới'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-deleted:
+  chat:
+    enabled: true
+    text: '&#FFD166(!) &f%player% &#FFD166đã xoá home bang'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-none:
+  chat:
+    enabled: true
+    text: '&#FF6B6BBang chưa có home, Minh Chủ hoặc Phó Bang đặt bằng &e/clan sethome'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-no-permission:
+  chat:
+    enabled: true
+    text: '&#FF6B6BChỉ Minh Chủ và Phó Bang mới đặt / xoá được home bang'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-not-own-cube:
+  chat:
+    enabled: true
+    text: '&#FF6B6BChỉ đặt được home trong cube của bang mình'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-invalid:
+  chat:
+    enabled: true
+    text: '&#FF6B6BHome bang không còn nằm trong cube của bang, hãy đặt lại bằng &e/clan sethome'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-in-combat:
+  chat:
+    enabled: true
+    text: '&#FF6B6BĐang giao chiến, không về home được'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-cooldown:
+  chat:
+    enabled: true
+    text: '&#FF6B6BThử lại sau &f%seconds% giây'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-warmup:
+  chat:
+    enabled: true
+    text: '&#FFD166(!) Đứng yên &f%seconds% giây &#FFD166để về home bang'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-cancelled:
+  chat:
+    enabled: true
+    text: '&#FF6B6BĐã huỷ về home vì bạn di chuyển hoặc bị đánh'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-teleported:
+  chat:
+    enabled: true
+    text: '&#7CFC9AĐã về home bang'
+  actionbar:
+    enabled: false
+    text: ''

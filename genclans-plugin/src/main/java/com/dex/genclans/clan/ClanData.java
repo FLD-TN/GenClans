@@ -78,6 +78,8 @@ public final class ClanData {
     private int maxMembers;
     private long lastRename;
     private String icon = "";
+    /** Clan home ({@code /clan sethome}): "world;x;y;z;yaw;pitch", empty when none. */
+    private String home = "";
     private final Set<String> ownedIcons = new LinkedHashSet<>();
     private final Set<UUID> allies = new LinkedHashSet<>();
     private long minhHuy;
@@ -172,6 +174,15 @@ public final class ClanData {
 
     public void lastRename(long lastRename) {
         this.lastRename = lastRename;
+    }
+
+    /** Clan home as stored ("world;x;y;z;yaw;pitch"), empty when none. */
+    public String home() {
+        return home;
+    }
+
+    public void home(String home) {
+        this.home = home == null ? "" : home;
     }
 
     /** Shield icon id in use, empty when none. */

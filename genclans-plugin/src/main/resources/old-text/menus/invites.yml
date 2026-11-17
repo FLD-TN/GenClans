@@ -6,5 +6,5 @@ invite-item:
   - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
   - '&#AAAAAADanh Vọng: &#FFC94D%score%'
   - ''
-  - '&#55FF55Chuột trái để chấp nhận'
-  - '&#FF5555Chuột phải để từ chối'
+  - '&#FFD24C▸ &eChuột trái để chấp nhận'
+  - '&#FF7575▸ &cChuột phải để từ chối'

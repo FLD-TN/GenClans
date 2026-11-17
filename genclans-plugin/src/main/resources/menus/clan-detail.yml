@@ -34,14 +34,14 @@ member-item:
   # Thêm vào lore khi người xem là Minh Chủ
   lore-leader:
     - ''
-    - '&#FFD24C▸ &eChuột trái: &#5CD6FFLên Phó Bang'
-    - '&#FFD24C▸ &eChuột phải: &#7CFC7CVề Thành Viên'
-    - '&#FFD24C▸ &eShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
-    - '&#FFD24C▸ &eShift + chuột phải: &#FF5555Kick'
+    - '&#AAAAAAChuột trái: &#5CD6FFLên Phó Bang'
+    - '&#AAAAAAChuột phải: &#7CFC7CVề Thành Viên'
+    - '&#AAAAAAShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
+    - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
   # Thêm vào lore khi người xem có quyền kick người này (không phải Minh Chủ)
   lore-kick:
     - ''
-    - '&#FFD24C▸ &eShift + chuột phải: &#FF5555Kick'
+    - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
 status-online: '&#55FF55'
 status-offline: '&#AAAAAA'
 you-tag: '&#FFFFFF(bạn)'
@@ -106,14 +106,14 @@ items:
       - '&#FFD166Thông tin:'
       - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   K:
     material: BARREL
     name: '&#C8A27AKho bang hội'
     lore:
       - '&#BFC7D5Rương chung của cả clan'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   U:
     material: EXPERIENCE_BOTTLE
     name: '&#FFB86BNâng slot thành viên'
@@ -127,7 +127,7 @@ items:
       - '&#FFD166Lưu ý:'
       - '&7⬩ Chỉ Minh Chủ được nâng'
       - ''
-      - '&#FFD24C▸ &eChuột trái để nâng'
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
   G:
     material: WRITABLE_BOOK
     name: '&#FFD600Lịch sử bang hội'
