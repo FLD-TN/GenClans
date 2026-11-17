@@ -77,8 +77,8 @@ vault:
     - ''
     - '&#00D19E⬩ &fSố hàng kho: &#00D19E%rows%/%max%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
-    - '&8[&#7FDBFFChuột phải để nâng cấp&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
+    - '&#FFD24C▸ &eChuột phải để nâng cấp'
 
 no-clan:
   material: BARRIER
@@ -102,7 +102,7 @@ tabs:
       - '&#FF6C6C⬩ &fXem điểm đóng góp'
       - '&#FF6C6C⬩ &fMở & nâng cấp kho bang'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem thành viên&8]'
+      - '&#FFD24C▸ &eChuột trái để xem thành viên'
   manage:
     # tiêu đề menu theo tab con đang mở
     title-shop: 'Cửa hàng bang hội'
@@ -120,7 +120,7 @@ tabs:
       - '&#53D4FF⬩ &fQuản lý quyền bang hội'
       - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem&8]'
+      - '&#FFD24C▸ &eChuột trái để xem'
   logs:
     title: 'Nhật ký bang hội'
     material: BOOK
@@ -135,7 +135,7 @@ tabs:
       - '&#DB9BFF⬩ &fVào / rời & đổi vai trò'
       - '&#DB9BFF⬩ &fĐóng góp & giải thưởng'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở nhật ký&8]'
+      - '&#FFD24C▸ &eChuột trái để mở nhật ký'
 
 # ------------------------------------------------------------------ Team Members
 # Ô 5: head chủ clan. %clan% %leader% %vices% %kills% %deaths% %position% %trophies% %points% %online% %offline%
@@ -174,7 +174,7 @@ member:
     - '&#53C7C6⬩ &fChuỗi cao nhất: &#8ED13A%highest%'
   lore-manage:
     - ''
-    - '&8[&#7FDBFFShift + chuột trái để quản lý&8]'
+    - '&#FFD24C▸ &eShift + chuột trái để quản lý'
 
 # Shift click một thành viên: ô 5 head, 21 lên phó, 22 xuống thành viên, 23 chuyển chủ, 25 kick, 48 quay lại
 manage:
@@ -190,13 +190,13 @@ manage:
     name: '&#8ED13AThăng lên Phó Bang'
     lore:
       - ''
-      - '&8[&#7CFC9AChuột trái để thăng chức&8]'
+      - '&#FFD24C▸ &eChuột trái để thăng chức'
   demote:
     material: ORANGE_DYE
     name: '&#FFA800Hạ xuống Thành Viên'
     lore:
       - ''
-      - '&8[&#FF8A8AChuột trái để hạ chức&8]'
+      - '&#FFD24C▸ &eChuột trái để hạ chức'
   transfer:
     material: GOLDEN_HELMET
     name: '&#FADD5DChuyển Minh Chủ'
@@ -204,13 +204,13 @@ manage:
       - ''
       - '&fCho người này làm Minh Chủ.'
       - ''
-      - '&8[&#FF8A8AShift + chuột trái để chuyển&8]'
+      - '&#FF7575▸ Shift + chuột trái để chuyển'
   kick:
     material: BARRIER
     name: '&#FF7575Đuổi khỏi bang'
     lore:
       - ''
-      - '&8[&#FF8A8AShift + chuột phải để đuổi&8]'
+      - '&#FF7575▸ Shift + chuột phải để đuổi'
   back:
     material: ARROW
     name: '&#FF7575Quay lại'
@@ -240,7 +240,7 @@ shield:
     - '&7▪ &fTrạng thái: %status%'
     - '&7▪ &fKhiên còn: &#FFA800%remaining%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
 
 # Ô 42: mở tab shop có beacon hồi sinh của clan
 beacon:
@@ -256,7 +256,7 @@ beacon:
     - '&fThành viên hồi sinh tại beacon'
     - '&fkhi beacon còn đứng.'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở shop&8]'
+    - '&#FFD24C▸ &eChuột trái để mở shop'
 
 # Ô 41: mở tab shop có lõi cube
 cores:
@@ -276,7 +276,7 @@ cores:
     - '&fraid base, mở rương và lấy'
     - '&fmáy gens của bạn.'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở shop&8]'
+    - '&#FFD24C▸ &eChuột trái để mở shop'
 
 # Chưa có clan: ô 5 tạo clan, ô 21-25 lời mời
 create:
@@ -286,7 +286,7 @@ create:
     - ''
     - '&fBang mới có sẵn 3 chỗ thành viên.'
     - ''
-    - '&8[&#7CFC9AChuột trái để nhập tên&8]'
+    - '&#FFD24C▸ &eChuột trái để nhập tên'
 # %clan% %inviter%
 invite-from:
   material: PAPER
@@ -295,8 +295,8 @@ invite-from:
     - ''
     - '&#FADD5D⬩ &fNgười mời: %inviter%'
     - ''
-    - '&8[&#7CFC9AChuột trái để vào bang&8]'
-    - '&8[&#FF8A8AChuột phải để từ chối&8]'
+    - '&#FFD24C▸ &eChuột trái để vào bang'
+    - '&#FF7575▸ Chuột phải để từ chối'
 
 # ------------------------------------------------------------------ Team Upgrades & Management
 # Tab con ở hàng đầu (ô 2, 3), hàng 2 (ô 11-17) kính xám, kính xanh lá dưới tab con đang mở
@@ -312,7 +312,7 @@ sub-tabs:
       - '&#FFC94AGồm có:'
       - '&#FFC94A⬩ &fThêm chỗ thành viên'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem shop&8]'
+      - '&#FFD24C▸ &eChuột trái để xem shop'
   management:
     material: REPEATER
     name: '&#53D4FFQuản lý bang hội'
@@ -325,7 +325,7 @@ sub-tabs:
       - '&#53D4FF⬩ &fQuản lý quyền bang hội'
       - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
       - ''
-      - '&8[&#7CFC9AChuột trái để chỉnh cài đặt&8]'
+      - '&#FFD24C▸ &eChuột trái để chỉnh cài đặt'
 
 # Ô 50 (cả 2 tab con)
 information:
@@ -369,7 +369,7 @@ slots:
     - '&#FFCC4D⬩ &fSố dư: &a%balance%'
     - ''
   lore-buy:
-    - '&8[&#7CFC9AChuột trái để mua&8]'
+    - '&#FFD24C▸ &eChuột trái để mua'
   lore-poor:
     - '&#FF6B6B✘ Không đủ tiền'
   lore-max:
@@ -388,7 +388,7 @@ permissions:
       - ''
     lore-bottom:
       - ''
-      - '&8[&#7CFC9AChuột trái để chỉnh quyền này&8]'
+      - '&e▸ Chuột trái để chỉnh quyền này'
   # trang trước / sau (chỉ hiện khi có trang 2)
   previous:
     slot: 46
@@ -494,7 +494,7 @@ permission-menu:
     - ' &6Hiện tại: %state%'
     - ''
   head-click:
-    - '&8[&#7CFC9AChuột trái để bật / tắt&8]'
+    - '&e▸ Chuột trái để bật / tắt'
   # Minh Chủ: luôn có, không tắt được
   head-locked:
     - '&7Minh Chủ luôn có mọi quyền.'
@@ -543,7 +543,7 @@ logs:
     all: 'Tất cả'
     lore-bottom:
       - ''
-      - '&8[&#7CFC9AChuột trái để đổi bộ lọc&8]'
+      - '&#FFD24C▸ &eChuột trái để đổi bộ lọc'
   # Bộ lọc: name + types (tên loại lịch sử của GenClans)
   filters:
     joins: { name: 'Vào bang', types: [JOIN] }
