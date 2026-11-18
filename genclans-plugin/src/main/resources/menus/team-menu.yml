@@ -479,6 +479,34 @@ permissions:
       description:
         - '&fCho &bthành viên &fbật / tắt đánh nhau'
         - '&ftrong bang bằng lệnh &b"/clan pvp"&f.'
+    USE_HOME:
+      slot: 31
+      material: ENDER_PEARL
+      name: 'Về home bang'
+      description:
+        - '&fCho &bthành viên &fdịch chuyển về'
+        - '&fhome bang bằng &b"/clan home"&f.'
+    SET_HOME:
+      slot: 34
+      material: RED_BED
+      name: 'Đặt home bang'
+      description:
+        - '&fCho &bthành viên &fđặt / xoá home'
+        - '&fbang bằng &b"/clan sethome"&f.'
+    PLACE_CORE:
+      slot: 40
+      material: BEACON
+      name: 'Đặt lõi cube'
+      description:
+        - '&fCho &bthành viên &fđặt lõi để'
+        - '&fchiếm cube cho bang.'
+    BREAK_CORE:
+      slot: 42
+      material: TNT
+      name: 'Phá lõi cube'
+      description:
+        - '&fCho &bthành viên &fphá lõi để'
+        - '&fbỏ chiếm cube của bang.'
 
 # Menu của một quyền (Pika: 4 hàng, tiêu đề = tên quyền). Mỗi role: head (ô head) + thuốc nhuộm (ô toggle).
 # Pika có 5 role ở ô 11-15 / 20-24; server 3 role nên đặt giữa: 12-14 / 21-23. Ô 31 Go Back.

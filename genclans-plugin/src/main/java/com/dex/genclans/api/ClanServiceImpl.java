@@ -43,6 +43,20 @@ public final class ClanServiceImpl implements ClanService {
         return clan == null ? Optional.empty() : Optional.ofNullable(clan.roleOf(player));
     }
 
+    private volatile java.util.function.BiPredicate<UUID, String> permissions;
+
+    /** Set by the plugin: the clan permission check (roles.yml + Team Permissions). */
+    public void permissions(java.util.function.BiPredicate<UUID, String> check) {
+        this.permissions = check;
+    }
+
+    @Override
+    public boolean hasPermission(UUID player, String permission) {
+        java.util.function.BiPredicate<UUID, String> p = permissions;
+        if (p != null) return p.test(player, permission);
+        return roleOf(player).map(r -> r == ClanRole.LEADER).orElse(false);
+    }
+
     @Override
     public String roleDisplay(ClanRole role) {
         if (role == null) return "";

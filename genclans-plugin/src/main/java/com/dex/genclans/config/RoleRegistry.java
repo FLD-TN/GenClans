@@ -59,6 +59,21 @@ public final class RoleRegistry {
         this.roles = roles;
     }
 
+    /** Permissions of 19/11/2026 and the roles that get them when roles.yml does not name them. */
+    private static final Map<ClanRole, Set<RolePermission>> ADDED_DEFAULTS = Map.of(
+            ClanRole.VICE, Set.of(RolePermission.SET_HOME, RolePermission.USE_HOME, RolePermission.PLACE_CORE,
+                    RolePermission.BREAK_CORE),
+            ClanRole.MEMBER, Set.of(RolePermission.USE_HOME, RolePermission.PLACE_CORE));
+
+    private static boolean mentions(List<String> names, RolePermission perm) {
+        for (String n : names) {
+            String t = n.trim();
+            if (t.startsWith("-")) t = t.substring(1);
+            if (t.equalsIgnoreCase(perm.name())) return true;
+        }
+        return false;
+    }
+
     public static RoleRegistry from(YamlConfiguration yaml, Logger logger) {
         Map<ClanRole, RoleInfo> roles = new EnumMap<>(ClanRole.class);
         for (ClanRole role : ClanRole.values()) {
@@ -77,9 +92,17 @@ public final class RoleRegistry {
             if (role == ClanRole.LEADER) {
                 perms = EnumSet.allOf(RolePermission.class);
             } else if (s != null) {
+                Set<RolePermission> denied = EnumSet.noneOf(RolePermission.class);
                 for (String name : s.getStringList("permissions")) {
-                    RolePermission.parse(name).ifPresentOrElse(perms::add,
+                    // "-PERM" = this role never gets it by default
+                    boolean minus = name.trim().startsWith("-");
+                    String n = minus ? name.trim().substring(1) : name;
+                    RolePermission.parse(n).ifPresentOrElse(minus ? denied::add : perms::add,
                             () -> logger.warning("[" + FILE + "] Unknown permission '" + name + "' for " + role.key()));
+                }
+                // permissions added after roles.yml was written: the role's default unless the file names them
+                for (RolePermission add : ADDED_DEFAULTS.getOrDefault(role, Set.of())) {
+                    if (!denied.contains(add) && !mentions(s.getStringList("permissions"), add)) perms.add(add);
                 }
             }
             // the vault was open to every member before; roles.yml files written earlier do not list it (B69)

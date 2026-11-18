@@ -18,7 +18,15 @@ public enum RolePermission {
     /** Team Permissions menu: change what lower roles may do (B69). */
     MANAGE_PERMISSIONS,
     /** Open the clan vault; every role had it before 1.5 (B69). */
-    USE_VAULT;
+    USE_VAULT,
+    /** /clan sethome, /clan delhome (19/11/2026). */
+    SET_HOME,
+    /** /clan home (19/11/2026). */
+    USE_HOME,
+    /** GenCore: place a cube core (claim a cube) for the clan (19/11/2026). */
+    PLACE_CORE,
+    /** GenCore: break / give up a cube core of the clan (19/11/2026). */
+    BREAK_CORE;
 
     public static Optional<RolePermission> parse(String name) {
         if (name == null) return Optional.empty();

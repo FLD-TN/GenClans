@@ -2040,7 +2040,7 @@ home-deleted:
 home-none:
   chat:
     enabled: true
-    text: '&#FF6B6BBang chưa có home, Minh Chủ hoặc Phó Bang đặt bằng &e/clan sethome'
+    text: '&#FF6B6BBang chưa có home, người có quyền đặt home dùng &e/clan sethome'
   actionbar:
     enabled: false
     text: ''
@@ -2048,7 +2048,15 @@ home-none:
 home-no-permission:
   chat:
     enabled: true
-    text: '&#FF6B6BChỉ Minh Chủ và Phó Bang mới đặt / xoá được home bang'
+    text: '&#FF6B6BBạn chưa được bang hội cho quyền đặt / xoá home bang'
+  actionbar:
+    enabled: false
+    text: ''
+
+home-no-use-permission:
+  chat:
+    enabled: true
+    text: '&#FF6B6BBạn chưa được bang hội cho quyền về home bang'
   actionbar:
     enabled: false
     text: ''

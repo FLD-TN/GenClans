@@ -59,7 +59,7 @@ public final class ClanHome {
             fail(p, "error-not-in-clan");
             return;
         }
-        if (!Managers.manages(clan, p.getUniqueId())) {
+        if (!plugin.manager().can(clan, p.getUniqueId(), com.dex.genclans.clan.RolePermission.SET_HOME)) {
             fail(p, "home-no-permission");
             return;
         }
@@ -81,7 +81,7 @@ public final class ClanHome {
             fail(p, "error-not-in-clan");
             return;
         }
-        if (!Managers.manages(clan, p.getUniqueId())) {
+        if (!plugin.manager().can(clan, p.getUniqueId(), com.dex.genclans.clan.RolePermission.SET_HOME)) {
             fail(p, "home-no-permission");
             return;
         }
@@ -98,6 +98,10 @@ public final class ClanHome {
         ClanData clan = plugin.manager().of(p.getUniqueId());
         if (clan == null) {
             fail(p, "error-not-in-clan");
+            return;
+        }
+        if (!plugin.manager().can(clan, p.getUniqueId(), com.dex.genclans.clan.RolePermission.USE_HOME)) {
+            fail(p, "home-no-use-permission");
             return;
         }
         Location home = decode(clan.home());

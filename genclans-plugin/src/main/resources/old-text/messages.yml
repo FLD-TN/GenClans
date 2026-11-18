@@ -25,3 +25,9 @@ help:
 - '&e/clan info [mã|người] &7- Thông tin bang hội'
 - '&e/clan list &7/ &etop &7- Danh sách / bảng xếp hạng'
 - '&e/clan disband &7- Giải tán bang hội'
+home-none:
+  chat:
+    text: '&#FF6B6BBang chưa có home, Minh Chủ hoặc Phó Bang đặt bằng &e/clan sethome'
+home-no-permission:
+  chat:
+    text: '&#FF6B6BChỉ Minh Chủ và Phó Bang mới đặt / xoá được home bang'

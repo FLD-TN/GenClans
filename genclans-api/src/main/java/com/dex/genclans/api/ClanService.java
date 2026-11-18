@@ -23,6 +23,14 @@ public interface ClanService {
 
     Optional<ClanRole> roleOf(UUID player);
 
+    /**
+     * Whether the player's clan role (with the clan's own Team Permissions changes) holds a permission of roles.yml,
+     * e.g. {@code PLACE_CORE}. The leader holds every one; false without a clan or for an unknown name.
+     */
+    default boolean hasPermission(UUID player, String permission) {
+        return roleOf(player).map(r -> r == ClanRole.LEADER).orElse(false);
+    }
+
     /** Display name of a role from {@code roles.yml}, e.g. {@code Minh Chủ}. */
     String roleDisplay(ClanRole role);
 

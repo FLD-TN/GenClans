@@ -201,6 +201,11 @@ public final class GenClansPlugin extends JavaPlugin {
         kills.staffWindow(Math.max(600, settings.antiFarm().networkWindow()));
 
         service = new ClanServiceImpl(index, this::roles);
+        service.permissions((player, perm) -> {
+            com.dex.genclans.clan.ClanData c = manager.of(player);
+            var rp = com.dex.genclans.clan.RolePermission.parse(perm);
+            return c != null && rp.isPresent() && manager.can(c, player, rp.get());
+        });
         pointsApi = new ClanPointsImpl(() -> points, Bukkit::isPrimaryThread,
                 task -> Bukkit.getScheduler().runTask(this, task), getLogger());
         getServer().getServicesManager().register(ClanService.class, service, this, ServicePriority.Normal);
