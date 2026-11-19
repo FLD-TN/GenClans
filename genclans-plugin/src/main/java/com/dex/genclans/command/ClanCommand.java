@@ -25,7 +25,7 @@ public final class ClanCommand implements TabExecutor {
 
     static final List<String> SUBCOMMANDS = List.of("create", "disband", "invite", "uninvite", "accept", "deny",
             "invites", "leave", "kick", "setrole", "promote", "demote", "transfer", "rename", "description", "flag",
-            "pvp", "chat", "permissions", "settings", "icons", "ally", "nangcap", "kho", "sethome", "delhome", "home", "lichsu", "info", "list", "top", "help");
+            "pvp", "chat", "permissions", "settings", "icons", "ally", "nangcap", "kho", "sethome", "delhome", "home", "lichsu", "info", "list", "top", "help", "member", "manage", "logs", "payouts");
 
     private final GenClansPlugin plugin;
 
@@ -140,6 +140,15 @@ public final class ClanCommand implements TabExecutor {
             case "ally", "lienminh" -> ally(p, args);
             case "nangcap", "upgrade" -> plugin.genActions().upgradeSlots(p);
             case "kho", "vault" -> plugin.clanVault().open(p);
+            // tabs of the GenPvP main menu (/clan alone = members, /clan top = top already)
+            case "member", "members" -> plugin.guis().openMain(p);
+            case "manage" -> {
+                if (!com.dex.genclans.gencore.MainMenu.open(p, "team-manage")) plugin.guis().openSettings(p);
+            }
+            case "logs", "log" -> plugin.guis().openHistory(p);
+            case "payouts", "payout" -> {
+                if (!com.dex.genclans.gencore.MainMenu.open(p, "team-payouts")) plugin.guis().openMain(p);
+            }
             case "sethome" -> plugin.clanHome().set(p);
             case "delhome" -> plugin.clanHome().delete(p);
             case "home" -> plugin.clanHome().teleport(p);
