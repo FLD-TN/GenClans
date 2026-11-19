@@ -11,7 +11,7 @@ config-version: 1
 # Không sửa dòng này. Khi bản mới của plugin có text-version cao hơn, file này được chuyển vào
 # old-configs/ và thay bằng bản mới (để cập nhật chữ). Sửa xong muốn giữ thì đừng hạ số này.
 text-version: 6
-prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)  '
+prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8) '
 
 # ---------------------------------------------------------------- chung
 no-permission:
