@@ -80,6 +80,14 @@ vault:
     - '&8[&#7CFC9AChuột trái để mở&8]'
     - '&8[&#7FDBFFChuột phải để nâng cấp&8]'
 
+# mục Quản lý bang khi chưa có quyền OPEN_MANAGEMENT
+no-access:
+  material: BARRIER
+  name: '&cBạn chưa có quyền'
+  lore:
+    - '&fBang hội chưa cho bạn quyền'
+    - '&fmở mục quản lý bang.'
+
 no-clan:
   material: BARRIER
   name: '&cBạn chưa có bang hội'
@@ -493,15 +501,29 @@ permissions:
       description:
         - '&fCho &bthành viên &fđặt / xoá home'
         - '&fbang bằng &b"/clan sethome"&f.'
-    PLACE_CORE:
+    OPEN_MANAGEMENT:
+      slot: 39
+      material: REPEATER
+      name: 'Quản lý bang'
+      description:
+        - '&fCho &bthành viên &fmở mục'
+        - '&fcửa hàng bang và quyền bang.'
+    MANAGE_TURRETS:
       slot: 40
+      material: DISPENSER
+      name: 'Quản lý turret'
+      description:
+        - '&fCho &bthành viên &fnâng cấp / nhấc'
+        - '&fturret của thành viên khác.'
+    PLACE_CORE:
+      slot: 42
       material: BEACON
       name: 'Đặt lõi cube'
       description:
         - '&fCho &bthành viên &fđặt lõi để'
         - '&fchiếm cube cho bang.'
     BREAK_CORE:
-      slot: 42
+      slot: 43
       material: TNT
       name: 'Phá lõi cube'
       description:

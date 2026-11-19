@@ -3,9 +3,11 @@
 # Quyền có thể cấp cho PhoBang / ThanhVien:
 #   INVITE_MEMBERS, KICK_MEMBERS, RENAME_CLAN, SET_DESCRIPTION, EDIT_FLAG, MODIFY_FRIENDLY_FIRE, USE_CLAN_CHAT,
 #   MANAGE_PERMISSIONS (menu Team Permissions), USE_VAULT (luôn có sẵn),
-#   SET_HOME (đặt / xoá home bang), USE_HOME (về home bang), PLACE_CORE (đặt lõi cube), BREAK_CORE (phá / bỏ lõi cube)
-# Không ghi SET_HOME / USE_HOME / PLACE_CORE / BREAK_CORE thì dùng mặc định: Phó Bang có cả 4, Thành Viên có USE_HOME và
-# PLACE_CORE. Ghi '-TÊN_QUYỀN' (vd '-PLACE_CORE') để role đó mặc định không có.
+#   SET_HOME (đặt / xoá home bang), USE_HOME (về home bang), PLACE_CORE (đặt lõi cube), BREAK_CORE (phá / bỏ lõi cube),
+#   OPEN_MANAGEMENT (mở mục Quản lý bang: cửa hàng bang + quyền bang), MANAGE_TURRETS (nâng cấp / nhấc turret của thành
+#   viên khác; turret mình đặt thì luôn được)
+# Không ghi các quyền trên thì dùng mặc định: Phó Bang có cả 6, Thành Viên có USE_HOME và PLACE_CORE.
+# Ghi '-TÊN_QUYỀN' (vd '-PLACE_CORE') để role đó mặc định không có.
 # Đây là mặc định; mỗi clan tự bật/tắt trong menu Team Permissions (cần GenCore).
 # Minh Chủ luôn có toàn quyền. Đổi role, chuyển Minh Chủ và giải tán luôn chỉ Minh Chủ làm được.
 # PhoBang có KICK_MEMBERS chỉ kick được Thành Viên.
@@ -35,6 +37,8 @@ roles:
       - USE_HOME
       - PLACE_CORE
       - BREAK_CORE
+      - OPEN_MANAGEMENT
+      - MANAGE_TURRETS
     description:
       - '&#FFFFFFMời và kick Thành Viên,'
       - '&#FFFFFFchỉnh mô tả, flag, PvP trong bang.'

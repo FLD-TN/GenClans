@@ -26,7 +26,11 @@ public enum RolePermission {
     /** GenCore: place a cube core (claim a cube) for the clan (19/11/2026). */
     PLACE_CORE,
     /** GenCore: break / give up a cube core of the clan (19/11/2026). */
-    BREAK_CORE;
+    BREAK_CORE,
+    /** Open the Team Management tab (team shop + Team Permissions), like Pika (19/11/2026). */
+    OPEN_MANAGEMENT,
+    /** GenCore: upgrade / pick up turrets other members placed (own turrets always) (19/11/2026). */
+    MANAGE_TURRETS;
 
     public static Optional<RolePermission> parse(String name) {
         if (name == null) return Optional.empty();

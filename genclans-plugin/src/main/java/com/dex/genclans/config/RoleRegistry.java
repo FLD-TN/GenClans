@@ -62,7 +62,7 @@ public final class RoleRegistry {
     /** Permissions of 19/11/2026 and the roles that get them when roles.yml does not name them. */
     private static final Map<ClanRole, Set<RolePermission>> ADDED_DEFAULTS = Map.of(
             ClanRole.VICE, Set.of(RolePermission.SET_HOME, RolePermission.USE_HOME, RolePermission.PLACE_CORE,
-                    RolePermission.BREAK_CORE),
+                    RolePermission.BREAK_CORE, RolePermission.OPEN_MANAGEMENT, RolePermission.MANAGE_TURRETS),
             ClanRole.MEMBER, Set.of(RolePermission.USE_HOME, RolePermission.PLACE_CORE));
 
     private static boolean mentions(List<String> names, RolePermission perm) {

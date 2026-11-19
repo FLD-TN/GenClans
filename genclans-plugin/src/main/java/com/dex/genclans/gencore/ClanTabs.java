@@ -517,6 +517,10 @@ public final class ClanTabs {
                 pane.slot(com.dex.gencore.gui.Layout.virtual(up.slot('N')), noClan(), null);
                 return;
             }
+            if (!plugin.manager().can(c, me, com.dex.genclans.clan.RolePermission.OPEN_MANAGEMENT)) {
+                pane.slot(com.dex.gencore.gui.Layout.virtual(up.slot('N')), ClanTabs.this.icon("no-access", Material.BARRIER), null);
+                return;
+            }
             if (sub == 0) renderShop(viewer, c, pane);
             else renderPermissions(viewer, c, page, pane);
         }
