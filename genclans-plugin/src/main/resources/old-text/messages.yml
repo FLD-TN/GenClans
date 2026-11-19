@@ -31,3 +31,9 @@ home-none:
 home-no-permission:
   chat:
     text: '&#FF6B6BChỉ Minh Chủ và Phó Bang mới đặt / xoá được home bang'
+home-not-own-cube:
+  chat:
+    text: '&#FF6B6BChỉ đặt được home trong cube của bang mình'
+home-invalid:
+  chat:
+    text: '&#FF6B6BHome bang không còn nằm trong cube của bang, hãy đặt lại bằng &e/clan sethome'

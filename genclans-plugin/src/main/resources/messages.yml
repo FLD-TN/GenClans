@@ -2064,7 +2064,7 @@ home-no-use-permission:
 home-not-own-cube:
   chat:
     enabled: true
-    text: '&#FF6B6BChỉ đặt được home trong cube của bang mình'
+    text: '&#FF6B6BChỉ đặt được home trong Cube của bang mình'
   actionbar:
     enabled: false
     text: ''
@@ -2072,7 +2072,7 @@ home-not-own-cube:
 home-invalid:
   chat:
     enabled: true
-    text: '&#FF6B6BHome bang không còn nằm trong cube của bang, hãy đặt lại bằng &e/clan sethome'
+    text: '&#FF6B6BHome bang không còn nằm trong Cube của bang, hãy đặt lại bằng &e/clan sethome'
   actionbar:
     enabled: false
     text: ''
