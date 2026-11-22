@@ -8,3 +8,5 @@ invite-item:
   - ''
   - '&#FFD24C▸ &eChuột trái để chấp nhận'
   - '&#FF7575▸ &cChuột phải để từ chối'
+sort-active-prefix: '&#55FFFF⬩ '
+sort-inactive-prefix: '&#FFFFFF⬩ '

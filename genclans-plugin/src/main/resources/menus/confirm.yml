@@ -50,8 +50,8 @@ info:
     name: '&#FFB86BNâng slot thành viên'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7⬩ Slot: &f%old% &7> &a%new%'
-      - '&7⬩ Giá: &a%price%$'
+      - '&7&l◦&7 Slot: &f%old% &7> &a%new%'
+      - '&7&l◦&7 Giá: &a%price%$'
   create:
     material: WHITE_BANNER
     name: '%clan%'

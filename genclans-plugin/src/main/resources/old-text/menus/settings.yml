@@ -1,0 +1,13 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+pvp-on-enabled: '&#00FF00⬩ Bật'
+pvp-on-disabled: '&#AAAAAA⬩ Bật'
+pvp-off-enabled: '&#AAAAAA⬩ Tắt'
+pvp-off-disabled: '&#FF4127⬩ Tắt'
+chat-on-enabled: '&#00FF00⬩ Bật'
+chat-on-disabled: '&#AAAAAA⬩ Bật'
+chat-off-enabled: '&#AAAAAA⬩ Tắt'
+chat-off-disabled: '&#FF4127⬩ Tắt'
+sound-on-enabled: '&#00FF00⬩ Bật'
+sound-on-disabled: '&#AAAAAA⬩ Bật'
+sound-off-enabled: '&#AAAAAA⬩ Tắt'
+sound-off-disabled: '&#FF4127⬩ Tắt'

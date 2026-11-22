@@ -1,0 +1,7 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+info:
+  member-upgrade:
+    lore:
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Slot: &f%old% &7> &a%new%'
+    - '&7⬩ Giá: &a%price%$'

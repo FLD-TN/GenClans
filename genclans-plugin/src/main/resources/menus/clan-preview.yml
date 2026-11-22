@@ -83,7 +83,7 @@ sort-labels:
   online: 'Online'
   score: 'Danh Vọng'
 
-sort-active-prefix: '&#55FFFF⬩ '
-sort-inactive-prefix: '&#FFFFFF⬩ '
+sort-active-prefix: '&#55FFFF&l◦&#55FFFF '
+sort-inactive-prefix: '&#FFFFFF&l◦&#FFFFFF '
 empty-description: 'Chưa có mô tả.'
 unlimited: 'Không giới hạn'

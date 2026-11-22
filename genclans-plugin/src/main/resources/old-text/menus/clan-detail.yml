@@ -15,6 +15,14 @@ items:
     - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    lore~2:
+    - '&#BFC7D5Đồng minh không đánh nhau'
+    - '&#BFC7D5và không phá đồ của nhau'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   U:
     lore:
     - '&#BFC7D5Thêm 1 chỗ cho thành viên'
@@ -27,6 +35,17 @@ items:
     - '&7⬩ Chỉ Minh Chủ được nâng'
     - ''
     - '&#FFD24C▸ &eChuột trái để nâng'
+    lore~2:
+    - '&#BFC7D5Thêm 1 chỗ cho thành viên'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Slot hiện tại: &f%slots%&7/&f%max_slots%'
+    - '&7⬩ Giá nâng: &a%price%'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7⬩ Chỉ Minh Chủ được nâng'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng&8]'
 member-item:
   lore-leader:
   - ''
@@ -37,3 +56,7 @@ member-item:
   lore-kick:
   - ''
   - '&#FFD24C▸ &eShift + chuột phải: &#FF5555Kick'
+sort-active-prefix: '&#55FFFF⬩ '
+sort-inactive-prefix: '&#FFFFFF⬩ '
+view-active-prefix: '&#FFD600⬩ '
+view-inactive-prefix: '&#FFFFFF⬩ '

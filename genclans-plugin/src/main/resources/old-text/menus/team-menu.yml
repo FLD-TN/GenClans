@@ -21,6 +21,20 @@ vault:
   - ''
   - '&#FFD24C▸ &eLeft Click to open'
   - '&#FFD24C▸ &eRight Click to upgrade'
+  lore~2:
+  - '&7/clan kho'
+  - ''
+  - '&fCất đồ giá trị để mọi'
+  - '&fthành viên bang hội'
+  - '&fđều lấy được.'
+  - ''
+  - ' &fMua thêm &#00D19Ehàng kho'
+  - ' &fvới giá &#FFA800%price% Xu &fmỗi hàng.'
+  - ''
+  - '&#00D19E⬩ &fSố hàng kho: &#00D19E%rows%/%max%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để mở&8]'
+  - '&8[&#7FDBFFChuột phải để nâng cấp&8]'
 no-clan:
   name: '&cYou are not in a team'
   lore:
@@ -40,6 +54,17 @@ tabs:
     - '&#FF6C6C⬩ &fOpen & upgrade team vault'
     - ''
     - '&#FFD24C▸ &eClick to view members'
+    lore~2:
+    - ''
+    - '&fQuản lý thành viên, vai trò, đóng góp'
+    - '&fvà ban lãnh đạo của bang hội.'
+    - ''
+    - '&#FF6C6CGồm có:'
+    - '&#FF6C6C⬩ &fXem danh sách thành viên'
+    - '&#FF6C6C⬩ &fXem điểm đóng góp'
+    - '&#FF6C6C⬩ &fMở & nâng cấp kho bang'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem thành viên&8]'
   manage:
     title-shop: Team Shop
     title-permissions: Team Permissions
@@ -56,6 +81,18 @@ tabs:
     - '&#53D4FF⬩ &fToggle core settings'
     - ''
     - '&#FFD24C▸ &eClick to view'
+    lore~2:
+    - ''
+    - '&fNâng cấp bang hội để mạnh hơn nữa!'
+    - '&fChỉnh quyền nội bộ và'
+    - '&fcác tuỳ chọn quản lý bang.'
+    - ''
+    - '&#53D4FFGồm có:'
+    - '&#53D4FF⬩ &fNâng cấp bang hội'
+    - '&#53D4FF⬩ &fQuản lý quyền bang hội'
+    - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
   logs:
     title: Team Logs
     name: '&#DB9BFFTeam Logs'
@@ -70,6 +107,17 @@ tabs:
     - '&#DB9BFF⬩ &fContributions & payouts'
     - ''
     - '&#FFD24C▸ &eClick to open logs'
+    lore~2:
+    - ''
+    - '&fTheo dõi hoạt động của bang hội.'
+    - '&fXem sự kiện và thay đổi gần đây.'
+    - ''
+    - '&#DB9BFFGồm có:'
+    - '&#DB9BFF⬩ &fHoạt động gần đây'
+    - '&#DB9BFF⬩ &fVào / rời & đổi vai trò'
+    - '&#DB9BFF⬩ &fĐóng góp & giải thưởng'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở nhật ký&8]'
 overview:
   name: '&#55D8FFTeam Overview &#B6B2B5&o(%clan%)'
   lore:
@@ -91,6 +139,25 @@ overview:
   - '&#6BDEFF⬩ &fOnline: &#8ED13A%online%&f/%members%'
   - '&#6BDEFF⬩ &fOffline: &#FF7575%offline%'
   - '&#6BDEFF⬩ &fCapacity: %members%/%slots%'
+  lore~2:
+  - ''
+  - '&#FADD5DBan lãnh đạo'
+  - '&#FADD5D⬩ &fMinh Chủ: %leader%'
+  - '&#FADD5D⬩ &fPhó Bang: %vices%'
+  - ''
+  - '&#7BC812Thành tích'
+  - '&#7BC812⬩ &fHạ gục: &#8ED13A%kills%'
+  - '&#7BC812⬩ &fBị hạ: &#FF7575%deaths%'
+  - ''
+  - '&#B4F85ABảng xếp hạng'
+  - '&#B4F85A⬩ &fHạng: &#E04848#%position%'
+  - '&#B4F85A⬩ &fCúp: &#EFC060%trophies%'
+  - '&#B4F85A⬩ &fĐiểm: &#FF6EC7%points%'
+  - ''
+  - '&#6BDEFFThành viên'
+  - '&#6BDEFF⬩ &fOnline: &#8ED13A%online%&f/%members%'
+  - '&#6BDEFF⬩ &fOffline: &#FF7575%offline%'
+  - '&#6BDEFF⬩ &fSức chứa: %members%/%slots%'
 member:
   lore:
   - ''
@@ -101,6 +168,12 @@ member:
   lore-manage:
   - ''
   - '&#FFD24C▸ &eShift Click to manage this player'
+  lore~2:
+  - ''
+  - '&#53C7C6⬩ &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(KDR %kd%)'
+  - '&#53C7C6⬩ &fĐiểm đóng góp: &#FF6EC7%points%'
+  - '&#53C7C6⬩ &fChuỗi hạ gục: &e%streak%'
+  - '&#53C7C6⬩ &fChuỗi cao nhất: &#8ED13A%highest%'
 manage:
   lore:
   - ''
@@ -133,6 +206,11 @@ manage:
     name: '&#FF7575Back'
     lore:
     - '&7Back to Team Members'
+  lore~2:
+  - ''
+  - '&#53C7C6⬩ &fVai trò: %role%'
+  - '&#53C7C6⬩ &fKDR: %kd%'
+  - '&#53C7C6⬩ &fĐiểm đóng góp: &#FF6EC7%points%'
 back-to-top:
   name: '&#FF7575Back'
   lore:
@@ -194,6 +272,12 @@ invite-from:
   - ''
   - '&#FFD24C▸ &eLeft Click to join'
   - '&#FF7575▸ Right Click to deny'
+  lore~2:
+  - ''
+  - '&#FADD5D⬩ &fNgười mời: %inviter%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để vào bang&8]'
+  - '&8[&#FF8A8AChuột phải để từ chối&8]'
 sub-tabs:
   shop:
     name: '&#FFC94ATeam Shop'
@@ -206,6 +290,15 @@ sub-tabs:
     - '&#FFC94A⬩ &fTeam Member Slots'
     - ''
     - '&#FFD24C▸ &eClick to view shop'
+    lore~2:
+    - ''
+    - '&fNâng cấp bang hội để mở'
+    - '&fthêm tính năng, mạnh hơn nữa.'
+    - ''
+    - '&#FFC94AGồm có:'
+    - '&#FFC94A⬩ &fThêm chỗ thành viên'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem shop&8]'
   management:
     name: '&#53D4FFTeam Managment'
     lore:
@@ -218,6 +311,16 @@ sub-tabs:
     - '&#53D4FF⬩ &fToggle core settings'
     - ''
     - '&#FFD24C▸ &eClick to configure settings'
+    lore~2:
+    - ''
+    - '&fChỉnh quyền nội bộ và'
+    - '&fcác tuỳ chọn quản lý bang.'
+    - ''
+    - '&#53D4FFGồm có:'
+    - '&#53D4FF⬩ &fQuản lý quyền bang hội'
+    - '&#53D4FF⬩ &fBật / tắt các cài đặt chính'
+    - ''
+    - '&8[&#7CFC9AChuột trái để chỉnh cài đặt&8]'
 information:
   name: '&#FFA800Information'
   lore:
@@ -259,6 +362,18 @@ slots:
   - '&#FF5555✘ Cannot Afford!'
   lore-max:
   - '&#8ED13A✔ Max slots reached!'
+  lore~2:
+  - ''
+  - '&fTăng giới hạn thành viên'
+  - '&fcủa bang thêm +1'
+  - ''
+  - '&#FFCC4DThông tin:'
+  - '&#FFCC4D⬩ &fTối đa mua thêm: &e%extra%'
+  - ''
+  - '&#FFCC4DChi phí:'
+  - '&#FFCC4D⬩ &fGiá: &a%price%'
+  - '&#FFCC4D⬩ &fSố dư: &a%balance%'
+  - ''
 permissions:
   item:
     lore-bottom:
@@ -382,3 +497,17 @@ logs:
       name: Alliances
     team:
       name: Team Changes
+home:
+  lore:
+  - '&7/clan home'
+  - ''
+  - '&fNơi cả bang dịch chuyển về'
+  - '&fbằng &e/clan home&f.'
+  - ''
+  - '&#43D843⬩ &fHome: &e%home%'
+  - ''
+  - '&7Minh Chủ / Phó Bang đặt bằng'
+  - '&e/clan sethome &7trong cube của bang.'
+  - ''
+  - '&8[&#7CFC9AChuột trái để về home&8]'
+  - '&8[&#7FDBFFChuột phải để đặt home tại đây&8]'

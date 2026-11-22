@@ -3,11 +3,24 @@ ally-item:
   lore-manage:
   - ''
   - '&#FF7575▸ &cShift + chuột phải để huỷ liên minh'
+  lore:
+  - '&#BFC7D5Bang đồng minh'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Minh Chủ: &f%leader%'
+  - '&7⬩ Thành viên: &f%members%&7/&f%max_members%'
 request-item:
   lore-manage:
   - ''
   - '&#FFD24C▸ &eChuột trái để đồng ý'
   - '&#FF7575▸ &cChuột phải để từ chối'
+  lore:
+  - '&#BFC7D5Muốn liên minh với bang của bạn'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Minh Chủ: &f%leader%'
+  - '&7⬩ Thành viên: &f%members%&7/&f%max_members%'
+  - '&7⬩ Hết hạn sau: &e%expiry%'
 items:
   F:
     lore:
@@ -20,3 +33,12 @@ items:
     - '&#BFC7D5bằng lệnh &f/clan ally <mã bang>'
     - ''
     - '&#FFD24C▸ &eChuột trái để nhập lệnh'
+  I:
+    lore:
+    - '&#BFC7D5Đồng minh không đánh nhau được,'
+    - '&#BFC7D5không phá đồ của nhau và'
+    - '&#BFC7D5chat chung bằng &f/ac'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
+    - '&7⬩ Lời mời đang chờ: &f%requests%'

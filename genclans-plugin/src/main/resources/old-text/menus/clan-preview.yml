@@ -1,0 +1,3 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+sort-active-prefix: '&#55FFFF⬩ '
+sort-inactive-prefix: '&#FFFFFF⬩ '
