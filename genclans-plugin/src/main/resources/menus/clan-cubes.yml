@@ -1,0 +1,58 @@
+# GenClans - menus/clan-cubes.yml: các cube của bang (chỉ Minh Chủ), mở bằng chuột phải vào Lõi cube bang hội trong /clan
+# Layout: X = mỗi cube, I = thông tin, P / N = trang, B = quay lại, . = ô trống
+# Bấm vào một cube: đứng yên như /clan home rồi dịch chuyển tới chỗ trống trải nhất bên trong cube (16x16) đó.
+
+# Không sửa dòng này (xem giải thích trong menus/clan-detail.yml)
+text-version: 2
+
+title: 'Cube của bang (%count%)'
+rows: 5
+
+layout:
+  - '.........'
+  - '.XXXXXXX.'
+  - '.XXXXXXX.'
+  - '.........'
+  - 'B..PIN...'
+
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: '&e'
+
+# Một cube. %n% số thứ tự, %x% %y% %z% vị trí lõi, %min_x% %min_y% %min_z% / %max_x% %max_y% %max_z% góc của cube
+cube-item:
+  material: SEA_LANTERN
+  name: '&#E02A2ACube #%n%'
+  lore:
+    - '&#BFC7D5Cube của bang'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7&l◦&7 Lõi tại: &e%x% %y% %z%'
+    - '&7&l◦&7 Từ: &f%min_x% %min_y% %min_z%'
+    - '&7&l◦&7 Đến: &f%max_x% %max_y% %max_z%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để dịch chuyển&8]'
+
+items:
+  I:
+    material: BOOK
+    name: '&#E02A2ACube của bang'
+    lore:
+      - '&#BFC7D5Các cube bang đang chiếm.'
+      - '&#BFC7D5Dịch chuyển tới chỗ trống'
+      - '&#BFC7D5bên trong cube để không bị kẹt.'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7&l◦&7 Số cube: &f%count%'
+  P:
+    material: ARROW
+    name: '&#FFD166Trang trước'
+    lore: []
+  N:
+    material: ARROW
+    name: '&#FFD166Trang sau'
+    lore: []
+  B:
+    material: BARRIER
+    name: '&#FF8A8AQuay lại'
+    lore: []

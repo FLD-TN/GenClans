@@ -123,13 +123,25 @@ public final class ClanHome {
             fail(p, "home-cooldown", "seconds", (wait + 999) / 1000);
             return;
         }
+        warmup(p, "home-warmup", "home-cancelled", () -> go(p, clan));
+    }
+
+    /**
+     * Stand still {@code home.warmup-seconds} (moving, being hit or getting into combat cancels), then {@code then}
+     * runs. Shared by /clan home and the cube teleport of the Minh Chủ. {@code ph} go to the warmup message.
+     */
+    public void warmup(Player p, String warmupKey, String cancelledKey, Runnable then, Object... ph) {
         cancel(p.getUniqueId());
         int warmup = plugin.genSettings().homeWarmup();
         if (warmup <= 0) {
-            go(p, clan);
+            then.run();
             return;
         }
-        send(p, "home-warmup", "seconds", warmup);
+        Object[] all = new Object[ph.length + 2];
+        all[0] = "seconds";
+        all[1] = warmup;
+        System.arraycopy(ph, 0, all, 2, ph.length);
+        send(p, warmupKey, all);
         Location start = p.getLocation().clone();
         double health = p.getHealth();
         int[] left = {warmup * 2};
@@ -142,12 +154,12 @@ public final class ClanHome {
             boolean moved = l.getWorld() != start.getWorld() || l.distanceSquared(start) > 0.36;
             if (moved || p.getHealth() < health || inCombat(p)) {
                 cancel(p.getUniqueId());
-                fail(p, "home-cancelled");
+                fail(p, cancelledKey);
                 return;
             }
             if (--left[0] <= 0) {
                 cancel(p.getUniqueId());
-                go(p, clan);
+                then.run();
             }
         }, 10L, 10L));
     }

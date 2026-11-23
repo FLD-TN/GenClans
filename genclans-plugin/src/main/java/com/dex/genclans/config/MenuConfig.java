@@ -18,7 +18,7 @@ public final class MenuConfig {
     /** Bundled menu files (§8.4). */
     public static final List<String> MENUS = List.of(
             "clan-detail", "clan-list", "clan-preview", "invites", "leaderboard", "settings", "flag-maker", "confirm",
-            "clan-icons", "clan-history", "clan-allies");
+            "clan-icons", "clan-history", "clan-allies", "clan-cubes");
 
     private final Map<String, YamlConfiguration> menus;
 

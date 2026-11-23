@@ -2132,3 +2132,54 @@ home-teleported:
   actionbar:
     enabled: false
     text: ''
+
+# ---------------------------------------------------------------- cube của bang (Minh Chủ, menu clan-cubes)
+cube-not-leader:
+  chat:
+    enabled: true
+    text: '&#FF6B6BChỉ Minh Chủ mới xem và dịch chuyển tới cube của bang'
+  actionbar:
+    enabled: false
+    text: ''
+cube-in-combat:
+  chat:
+    enabled: true
+    text: '&#FF6B6BĐang giao chiến, không dịch chuyển được'
+  actionbar:
+    enabled: false
+    text: ''
+cube-warmup:
+  chat:
+    enabled: true
+    text: '&#FFD166(!) Đứng yên &f%seconds% giây &#FFD166để tới Cube #%n%'
+  actionbar:
+    enabled: false
+    text: ''
+cube-cancelled:
+  chat:
+    enabled: true
+    text: '&#FF6B6BĐã huỷ dịch chuyển vì bạn di chuyển hoặc bị đánh'
+  actionbar:
+    enabled: false
+    text: ''
+cube-lost:
+  chat:
+    enabled: true
+    text: '&#FF6B6BCube này không còn là của bang'
+  actionbar:
+    enabled: false
+    text: ''
+cube-no-spot:
+  chat:
+    enabled: true
+    text: '&#FF6B6BKhông tìm được chỗ trống trong Cube này để dịch chuyển'
+  actionbar:
+    enabled: false
+    text: ''
+cube-teleported:
+  chat:
+    enabled: true
+    text: '&#7CFC9AĐã tới Cube #%n% &7(%x% %y% %z%)'
+  actionbar:
+    enabled: false
+    text: ''

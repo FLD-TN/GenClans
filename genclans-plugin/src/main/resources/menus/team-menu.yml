@@ -289,13 +289,9 @@ cores:
     - '&fGenerators của bạn.'
     - ''
     - '&8[&#7CFC9AChuột trái để mở shop&8]'
-  # thêm cho Minh Chủ: chuột phải xem danh sách cube của bang (hiện trong chat)
+  # thêm cho Minh Chủ: chuột phải mở menu các cube của bang (menus/clan-cubes.yml, dịch chuyển tới từng cube)
   lore-leader:
     - '&8[&#7FDBFFChuột phải để xem các cube&8]'
-  # %count% / %n% %x% %y% %z% %world% (vị trí lõi cube)
-  list-header: '&#E02A2ACube của bang &7(%count%)'
-  list-line: '&7%n%. &fLõi tại &e%x% %y% %z% &7(%world%)'
-  list-none: '&7Bang chưa chiếm cube nào'
 
 # Đồng minh (ô A): ai trong bang cũng mở được menu đồng minh, quản lý cần quyền MANAGE_ALLIES. %count% %max% %requests%
 ally:

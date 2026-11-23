@@ -179,22 +179,6 @@ public final class ClanTabs {
         return Icons.of(cfg, path, fallback, ph);
     }
 
-    /** The Minh Chủ's list of the clan's cubes (core positions), oldest claim first. */
-    private void listCubes(Player p, ClanData c) {
-        List<com.dex.gencore.util.BlockPos> cores = GenMenuApi.clanCores(c.uuid());
-        if (cores.isEmpty()) {
-            p.sendMessage(Text.color(cfg.str("cores.list-none", "&7Bang chưa chiếm cube nào")));
-            return;
-        }
-        p.sendMessage(Text.color(Text.fill(cfg.str("cores.list-header", "&#E02A2ACube của bang &7(%count%)"),
-                "count", cores.size())));
-        int n = 1;
-        for (com.dex.gencore.util.BlockPos b : cores) {
-            p.sendMessage(Text.color(Text.fill(cfg.str("cores.list-line", "&7%n%. &fLõi tại &e%x% %y% %z% &7(%world%)"),
-                    "n", n++, "x", b.x(), "y", b.y(), "z", b.z(), "world", b.world())));
-        }
-    }
-
     private static void closed(Player p, Runnable r) {
         p.closeInventory();
         r.run();
@@ -383,7 +367,7 @@ public final class ClanTabs {
                     if (click == ClickType.LEFT) closed(viewer, () -> new com.dex.genclans.gui.AllyMenu(plugin, viewer).open());
                 });
             }
-            // cores: left click = shop for everyone; the Minh Chủ also lists the clan's cubes with a right click
+            // cores: left click = shop for everyone; the Minh Chủ also opens the clan's cubes (teleport) with a right click
             boolean leader = me.equals(c.leader());
             ItemStack cores = ClanTabs.this.icon("cores", Material.SEA_LANTERN);
             if (leader) {
@@ -393,7 +377,7 @@ public final class ClanTabs {
             }
             pane.slot(at("members", 'C'), cores, click -> {
                 if (click == ClickType.LEFT) pane.openTab(cfg.str("cores.tab", "shop:utility+turrets"));
-                else if (click == ClickType.RIGHT && leader) closed(viewer, () -> listCubes(viewer, c));
+                else if (click == ClickType.RIGHT && leader) closed(viewer, () -> new CubeMenu(plugin, viewer).open());
             });
             String home = c.home();
             String[] h = home.split(";");
