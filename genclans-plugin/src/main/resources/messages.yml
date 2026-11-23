@@ -1644,7 +1644,7 @@ help:
   - '&e/clan chat [tin] &7hoặc &e/cc [tin] &7hoặc &e!tin &7- Chat bang hội'
   - '&e/clan settings &7- Cài đặt bang hội'
   - '&e/clan ally [mã bang] &7- Liên minh (accept / deny / remove <mã>)'
-  - '&e/ac <tin nhắn> &7- Chat với bang và đồng minh'
+  - '&e/clan ally chan &7- Bật / tắt chat đồng minh (bang và các đồng minh)'
   - '&e/clan nangcap &7- Nâng slot thành viên (Minh Chủ)'
   - '&e/clan kho &7- Kho chung của bang'
   - '&e/clan home &7- Dịch chuyển về home bang hội'
@@ -1828,7 +1828,7 @@ list-empty:
 ally-error-no-permission:
   chat:
     enabled: true
-    text: '&#FF6B6BChỉ Minh Chủ và Phó Bang quản lý liên minh'
+    text: '&#FF6B6BBạn chưa được bang cho quyền quản lý đồng minh'
   actionbar:
     enabled: false
     text: ''
@@ -1944,6 +1944,22 @@ ally-chat-none:
   actionbar:
     enabled: false
     text: ''
+
+ally-chat-mode-on:
+  chat:
+    enabled: true
+    text: '&#4DA6FFĐã bật chat đồng minh. Gõ &e/clan ally chan &#4DA6FFlần nữa để tắt.'
+  actionbar:
+    enabled: true
+    text: '&#4DA6FFChat đồng minh: BẬT'
+
+ally-chat-mode-off:
+  chat:
+    enabled: true
+    text: '&#FFFFFFĐã tắt chat đồng minh.'
+  actionbar:
+    enabled: true
+    text: '&#FFFFFFChat đồng minh: TẮT'
 
 slots-not-leader:
   chat:

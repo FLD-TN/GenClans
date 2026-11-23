@@ -42,3 +42,11 @@ items:
     - '&#FFD166Thông tin:'
     - '&7⬩ Đồng minh: &f%count%&7/&f%max%'
     - '&7⬩ Lời mời đang chờ: &f%requests%'
+    lore~2:
+    - '&#BFC7D5Đồng minh không đánh nhau được,'
+    - '&#BFC7D5không phá đồ của nhau và'
+    - '&#BFC7D5chat chung bằng &f/ac'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7&l◦&7 Đồng minh: &f%count%&7/&f%max%'
+    - '&7&l◦&7 Lời mời đang chờ: &f%requests%'

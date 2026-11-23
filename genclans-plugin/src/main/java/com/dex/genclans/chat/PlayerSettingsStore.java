@@ -43,26 +43,32 @@ public final class PlayerSettingsStore {
     /** Toggles clan chat mode; returns the new state. */
     public boolean toggleChatMode(UUID player) {
         PlayerSettings s = get(player);
-        PlayerSettings n = new PlayerSettings(s.chatSound(), s.memberSound(), !s.chatMode());
+        PlayerSettings n = new PlayerSettings(s.chatSound(), s.memberSound(), !s.chatMode(), false);
         put(player, n);
         return n.chatMode();
     }
 
     public void setChatMode(UUID player, boolean on) {
         PlayerSettings s = get(player);
-        if (s.chatMode() != on) put(player, new PlayerSettings(s.chatSound(), s.memberSound(), on));
+        if (s.chatMode() != on) put(player, new PlayerSettings(s.chatSound(), s.memberSound(), on, on ? false : s.allyMode()));
+    }
+
+    /** Alliance chat mode on / off (clan chat mode goes off when it turns on). */
+    public void setAllyMode(UUID player, boolean on) {
+        PlayerSettings s = get(player);
+        if (s.allyMode() != on) put(player, new PlayerSettings(s.chatSound(), s.memberSound(), on ? false : s.chatMode(), on));
     }
 
     public boolean toggleChatSound(UUID player) {
         PlayerSettings s = get(player);
-        PlayerSettings n = new PlayerSettings(!s.chatSound(), s.memberSound(), s.chatMode());
+        PlayerSettings n = new PlayerSettings(!s.chatSound(), s.memberSound(), s.chatMode(), s.allyMode());
         put(player, n);
         return n.chatSound();
     }
 
     public boolean toggleMemberSound(UUID player) {
         PlayerSettings s = get(player);
-        PlayerSettings n = new PlayerSettings(s.chatSound(), !s.memberSound(), s.chatMode());
+        PlayerSettings n = new PlayerSettings(s.chatSound(), !s.memberSound(), s.chatMode(), s.allyMode());
         put(player, n);
         return n.memberSound();
     }

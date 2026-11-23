@@ -6,14 +6,14 @@ group: team
 
 # Vị trí trong các tab Team (7 chữ / hàng, 5 hàng = vùng nội dung menu tổng)
 layouts:
-  # O tổng quan, M thành viên, V kho clan, C lõi, B beacon, S shield
+  # O tổng quan, M thành viên, V kho clan, A đồng minh, C lõi, B home, S shield
   members:
     layout:
       - '...O...'
       - '.......'
       - '.MMMMM.'
       - '.......'
-      - '.V.CBS.'
+      - '.VACBS.'
   # Quản lý 1 thành viên: H đầu, P lên chức, D xuống chức, T nhường chủ, K đuổi
   manage:
     layout:
@@ -289,6 +289,30 @@ cores:
     - '&fGenerators của bạn.'
     - ''
     - '&8[&#7CFC9AChuột trái để mở shop&8]'
+  # thêm cho Minh Chủ: chuột phải xem danh sách cube của bang (hiện trong chat)
+  lore-leader:
+    - '&8[&#7FDBFFChuột phải để xem các cube&8]'
+  # %count% / %n% %x% %y% %z% %world% (vị trí lõi cube)
+  list-header: '&#E02A2ACube của bang &7(%count%)'
+  list-line: '&7%n%. &fLõi tại &e%x% %y% %z% &7(%world%)'
+  list-none: '&7Bang chưa chiếm cube nào'
+
+# Đồng minh (ô A): ai trong bang cũng mở được menu đồng minh, quản lý cần quyền MANAGE_ALLIES. %count% %max% %requests%
+ally:
+  material: BLUE_BANNER
+  name: '&#4DA6FFĐồng minh'
+  lore:
+    - '&7/clan ally'
+    - ''
+    - '&fLiên minh với bang khác:'
+    - '&fkhông đánh nhau, không phá'
+    - '&fđồ của nhau và chat chung'
+    - '&fbằng &e/clan ally chan&f.'
+    - ''
+    - '&#4DA6FF&l◦&#4DA6FF &fĐồng minh: &#4DA6FF%count%/%max%'
+    - '&#4DA6FF&l◦&#4DA6FF &fLời mời đang chờ: &#4DA6FF%requests%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Chưa có clan: ô 5 tạo clan, ô 21-25 lời mời
 create:
@@ -361,7 +385,7 @@ information:
     - '&7▪ &#FCFB6A/clan lichsu &f- Xem nhật ký bang.'
     - '&7▪ &#FCFB6A/clan pvp &f- Bật / tắt đánh đồng đội.'
     - '&7▪ &#FCFB6A/cc <tin nhắn> &f- Chat bang hội.'
-    - '&7▪ &#FCFB6A/ac <tin nhắn> &f- Chat đồng minh.'
+    - '&7▪ &#FCFB6A/clan ally chan &f- Bật / tắt chat đồng minh.'
     - '&7▪ &#FCFB6A/shield &f- Mở khiên chống raid.'
 
 # Ô 32 (Team Shop): +1 thành viên. %extra% %price% %balance%
@@ -466,13 +490,13 @@ permissions:
       description:
         - '&fCho &bthành viên &fđuổi người khác'
         - '&fkhỏi bang bằng &b"/clan kick"&f.'
-    USE_CLAN_CHAT:
+    MANAGE_ALLIES:
       slot: 30
-      material: OAK_SIGN
-      name: 'Chat bang hội'
+      material: BLUE_BANNER
+      name: 'Quản lý đồng minh'
       description:
-        - '&fCho &bthành viên &fnói chuyện'
-        - '&ftrong chat bang bằng &b"/cc"&f.'
+        - '&fCho &bthành viên &fmời, đồng ý,'
+        - '&ftừ chối và huỷ đồng minh.'
     USE_VAULT:
       slot: 32
       material: VAULT

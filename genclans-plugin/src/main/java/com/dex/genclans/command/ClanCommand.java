@@ -157,11 +157,12 @@ public final class ClanCommand implements TabExecutor {
         return true;
     }
 
-    static final List<String> ALLY_ACTIONS = List.of("accept", "deny", "remove");
+    static final List<String> ALLY_ACTIONS = List.of("accept", "deny", "remove", "chan");
 
     /**
      * {@code /clan ally} opens the alliance menu, {@code /clan ally <mã>} sends a request,
-     * {@code /clan ally accept|deny [mã]} answers one, {@code /clan ally remove <mã>} ends an alliance.
+     * {@code /clan ally accept|deny [mã]} answers one, {@code /clan ally remove <mã>} ends an alliance,
+     * {@code /clan ally chan} switches the alliance chat mode on / off.
      */
     private void ally(Player p, String[] args) {
         if (plugin.manager().of(p.getUniqueId()) == null) {
@@ -176,6 +177,7 @@ public final class ClanCommand implements TabExecutor {
         String action = args[1].toLowerCase(Locale.ROOT);
         String key = args.length > 2 ? args[2] : null;
         switch (action) {
+            case "chan", "chat" -> plugin.genActions().toggleAllyMode(p);
             case "accept" -> plugin.genActions().accept(p, key);
             case "deny" -> plugin.genActions().deny(p, key);
             case "remove", "huy" -> {

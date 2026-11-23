@@ -36,10 +36,12 @@ public final class GenActions {
         plugin.messages().send(p, key, ph);
     }
 
-    /** Online Minh Chủ / Phó Bang of a clan. */
+    /** Online members who may manage the alliances of a clan (MANAGE_ALLIES; the Minh Chủ always). */
     private List<Player> managers(ClanData clan) {
         List<Player> out = new ArrayList<>();
-        for (Player p : Names.online(clan)) if (Managers.manages(clan, p.getUniqueId())) out.add(p);
+        for (Player p : Names.online(clan)) {
+            if (plugin.manager().can(clan, p.getUniqueId(), com.dex.genclans.clan.RolePermission.MANAGE_ALLIES)) out.add(p);
+        }
         return out;
     }
 
@@ -126,7 +128,7 @@ public final class GenActions {
             send(p, "error-not-in-clan");
             return;
         }
-        if (!Managers.manages(own, p.getUniqueId())) {
+        if (!plugin.manager().can(own, p.getUniqueId(), com.dex.genclans.clan.RolePermission.MANAGE_ALLIES)) {
             failed(p, AllyService.Result.NO_PERMISSION, other);
             return;
         }
@@ -148,7 +150,27 @@ public final class GenActions {
                 });
     }
 
-    /** {@code /ac <tin nhắn>}: the clan and its allies. */
+    /**
+     * {@code /clan ally chan}: every line typed goes to the alliance chat (the clan and its allies) until it is run
+     * again; clan chat mode goes off. Replaces {@code /ac} (owner 23/11/2026).
+     */
+    public void toggleAllyMode(Player p) {
+        ClanData clan = plugin.manager().of(p.getUniqueId());
+        if (clan == null) {
+            send(p, "error-not-in-clan");
+            return;
+        }
+        boolean on = !plugin.playerSettings().get(p.getUniqueId()).allyMode();
+        if (on && clan.allies().isEmpty()) {
+            send(p, "ally-chat-none");
+            plugin.sounds().play(p, "error");
+            return;
+        }
+        plugin.playerSettings().setAllyMode(p.getUniqueId(), on);
+        send(p, on ? "ally-chat-mode-on" : "ally-chat-mode-off");
+    }
+
+    /** Alliance chat: the clan and its allies (ally chat mode). */
     public void allyChat(Player sender, String raw) {
         String message = raw == null ? "" : raw.trim();
         if (message.isEmpty()) return;

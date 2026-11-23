@@ -1,0 +1,21 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+roles:
+  PhoBang:
+    permissions:
+    - INVITE_MEMBERS
+    - KICK_MEMBERS
+    - SET_DESCRIPTION
+    - EDIT_FLAG
+    - MODIFY_FRIENDLY_FIRE
+    - USE_CLAN_CHAT
+    - SET_HOME
+    - USE_HOME
+    - PLACE_CORE
+    - BREAK_CORE
+    - OPEN_MANAGEMENT
+    - MANAGE_TURRETS
+  ThanhVien:
+    permissions:
+    - USE_CLAN_CHAT
+    - USE_HOME
+    - PLACE_CORE

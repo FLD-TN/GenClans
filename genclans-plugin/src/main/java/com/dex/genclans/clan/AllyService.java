@@ -48,13 +48,13 @@ public final class AllyService {
 
     private ClanData managedClan(UUID actor) {
         ClanData clan = manager.of(actor);
-        return clan != null && Managers.manages(clan, actor) ? clan : null;
+        return clan != null && manager.can(clan, actor, RolePermission.MANAGE_ALLIES) ? clan : null;
     }
 
     private Result check(UUID actor) {
         ClanData clan = manager.of(actor);
         if (clan == null) return Result.NOT_IN_CLAN;
-        return Managers.manages(clan, actor) ? Result.OK : Result.NO_PERMISSION;
+        return manager.can(clan, actor, RolePermission.MANAGE_ALLIES) ? Result.OK : Result.NO_PERMISSION;
     }
 
     private boolean full(ClanData clan) {

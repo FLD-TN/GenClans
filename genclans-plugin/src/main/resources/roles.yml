@@ -1,11 +1,12 @@
 # GenClans — roles.yml (§4A)
 # Khoá role (MinhChu, PhoBang, ThanhVien) cố định, dùng trong lệnh và cho plugin khác.
 # Quyền có thể cấp cho PhoBang / ThanhVien:
-#   INVITE_MEMBERS, KICK_MEMBERS, RENAME_CLAN, SET_DESCRIPTION, EDIT_FLAG, MODIFY_FRIENDLY_FIRE, USE_CLAN_CHAT,
+#   INVITE_MEMBERS, KICK_MEMBERS, RENAME_CLAN, SET_DESCRIPTION, EDIT_FLAG, MODIFY_FRIENDLY_FIRE,
 #   MANAGE_PERMISSIONS (menu Team Permissions), USE_VAULT (luôn có sẵn),
 #   SET_HOME (đặt / xoá home bang), USE_HOME (về home bang), PLACE_CORE (đặt lõi cube), BREAK_CORE (phá / bỏ lõi cube),
 #   OPEN_MANAGEMENT (mở mục Quản lý bang: cửa hàng bang + quyền bang), MANAGE_TURRETS (nâng cấp / nhấc turret của thành
-#   viên khác; turret mình đặt thì luôn được)
+#   viên khác; turret mình đặt thì luôn được), MANAGE_ALLIES (mời / đồng ý / từ chối / huỷ đồng minh)
+# Chat bang hội không cần quyền: mọi thành viên đều chat được (USE_CLAN_CHAT cũ không còn dùng).
 # Không ghi các quyền trên thì dùng mặc định: Phó Bang có cả 6, Thành Viên có USE_HOME và PLACE_CORE.
 # Ghi '-TÊN_QUYỀN' (vd '-PLACE_CORE') để role đó mặc định không có.
 # Đây là mặc định; mỗi clan tự bật/tắt trong menu Team Permissions (cần GenCore).
@@ -32,13 +33,13 @@ roles:
       - SET_DESCRIPTION
       - EDIT_FLAG
       - MODIFY_FRIENDLY_FIRE
-      - USE_CLAN_CHAT
       - SET_HOME
       - USE_HOME
       - PLACE_CORE
       - BREAK_CORE
       - OPEN_MANAGEMENT
       - MANAGE_TURRETS
+      - MANAGE_ALLIES
     description:
       - '&#FFFFFFMời và kick Thành Viên,'
       - '&#FFFFFFchỉnh mô tả, flag, PvP trong bang.'
@@ -47,7 +48,6 @@ roles:
     color: '&a'
     gui-color: '&#7CFC7C'
     permissions:
-      - USE_CLAN_CHAT
       - USE_HOME
       - PLACE_CORE
     description:

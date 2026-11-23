@@ -15,7 +15,7 @@ import java.util.UUID;
 
 /**
  * {@code menus/clan-allies.yml} (GenClans 0.1.0): the clan's allies, or the alliance requests waiting for an answer.
- * Minh Chủ / Phó Bang: shift + right click an ally ends the alliance, left / right click a request accepts / denies.
+ * With MANAGE_ALLIES: shift + right click an ally ends the alliance, left / right click a request accepts / denies.
  */
 public final class AllyMenu extends PagedMenu {
 
@@ -49,7 +49,8 @@ public final class AllyMenu extends PagedMenu {
     protected void draw() {
         ClanData clan = clan();
         if (clan == null) return;
-        boolean manages = Managers.manages(clan, viewer.getUniqueId());
+        // everyone sees the menu; MANAGE_ALLIES (the Minh Chủ always) answers requests and ends alliances
+        boolean manages = plugin.manager().can(clan, viewer.getUniqueId(), com.dex.genclans.clan.RolePermission.MANAGE_ALLIES);
         fillEmpty();
         List<UUID> ids = requests ? plugin.allies().incoming(clan.uuid()) : new ArrayList<>(clan.allies());
         List<ClanSnapshot> shown = new ArrayList<>();

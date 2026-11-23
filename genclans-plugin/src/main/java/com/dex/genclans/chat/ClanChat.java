@@ -4,7 +4,6 @@ import com.dex.genclans.GenClansPlugin;
 import com.dex.genclans.api.ClanRole;
 import com.dex.genclans.api.event.ClanChatEvent;
 import com.dex.genclans.clan.ClanData;
-import com.dex.genclans.clan.RolePermission;
 import com.dex.genclans.config.RoleRegistry;
 import com.dex.genclans.text.Text;
 import com.dex.genclans.util.Names;
@@ -51,10 +50,6 @@ public final class ClanChat {
         }
         if (!sender.hasPermission("genclans.chat")) {
             plugin.messages().send(sender, "no-permission");
-            return;
-        }
-        if (!plugin.manager().can(clan, sender.getUniqueId(), RolePermission.USE_CLAN_CHAT)) {
-            plugin.messages().send(sender, "error-no-permission");
             return;
         }
         ClanChatEvent event = new ClanChatEvent(plugin.index().get(clan.uuid()), sender.getUniqueId(), message);

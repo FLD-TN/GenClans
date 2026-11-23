@@ -62,7 +62,8 @@ public final class RoleRegistry {
     /** Permissions of 19/11/2026 and the roles that get them when roles.yml does not name them. */
     private static final Map<ClanRole, Set<RolePermission>> ADDED_DEFAULTS = Map.of(
             ClanRole.VICE, Set.of(RolePermission.SET_HOME, RolePermission.USE_HOME, RolePermission.PLACE_CORE,
-                    RolePermission.BREAK_CORE, RolePermission.OPEN_MANAGEMENT, RolePermission.MANAGE_TURRETS),
+                    RolePermission.BREAK_CORE, RolePermission.OPEN_MANAGEMENT, RolePermission.MANAGE_TURRETS,
+                    RolePermission.MANAGE_ALLIES),
             ClanRole.MEMBER, Set.of(RolePermission.USE_HOME, RolePermission.PLACE_CORE));
 
     private static boolean mentions(List<String> names, RolePermission perm) {
@@ -98,7 +99,12 @@ public final class RoleRegistry {
                     boolean minus = name.trim().startsWith("-");
                     String n = minus ? name.trim().substring(1) : name;
                     RolePermission.parse(n).ifPresentOrElse(minus ? denied::add : perms::add,
-                            () -> logger.warning("[" + FILE + "] Unknown permission '" + name + "' for " + role.key()));
+                            () -> {
+                                // USE_CLAN_CHAT is gone (23/11/2026, clan chat open to all): an old file still naming it is fine
+                                if (!n.trim().equalsIgnoreCase("USE_CLAN_CHAT")) {
+                                    logger.warning("[" + FILE + "] Unknown permission '" + name + "' for " + role.key());
+                                }
+                            });
                 }
                 // permissions added after roles.yml was written: the role's default unless the file names them
                 for (RolePermission add : ADDED_DEFAULTS.getOrDefault(role, Set.of())) {

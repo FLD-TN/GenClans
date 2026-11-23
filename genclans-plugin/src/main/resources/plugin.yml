@@ -14,10 +14,6 @@ commands:
   cc:
     description: Chat bang hội
     usage: /cc [tin nhắn]
-  ac:
-    description: Chat liên minh (bang hội và đồng minh)
-    usage: /ac <tin nhắn>
-    aliases: [allychat]
   clanadmin:
     description: Quản trị bang hội
     usage: /clanadmin help

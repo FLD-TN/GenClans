@@ -341,6 +341,26 @@ information:
   - '&7▪ &#FCFB6A/cc <message> &f- Team chat.'
   - '&7▪ &#FCFB6A/ac <message> &f- Ally chat.'
   - '&7▪ &#FCFB6A/shield &f- Open the raid shield.'
+  lore~2:
+  - ''
+  - '&fMua các nâng cấp và quyền lợi'
+  - '&fhữu ích cho bang hội!'
+  - ''
+  - '&7▪ &#FCFB6A/clan info <bang> &f- Xem thông tin bang.'
+  - '&7▪ &#FCFB6A/clan ally <bang> &f- Đồng minh với bang khác.'
+  - '&7▪ &#FCFB6A/clan leave &f- Rời bang hiện tại.'
+  - '&7▪ &#FCFB6A/clan settings &f- Chỉnh cài đặt bang.'
+  - '&7▪ &#FCFB6A/clan invite <tên> &f- Mời người vào bang.'
+  - '&7▪ &#FCFB6A/clan kick <tên> &f- Đuổi người khỏi bang.'
+  - '&7▪ &#FCFB6A/clan list &f- Xem mọi bang hội.'
+  - '&7▪ &#FCFB6A/clan kho &f- Mở kho bang.'
+  - '&7▪ &#FCFB6A/clan home &f- Về home bang.'
+  - '&7▪ &#FCFB6A/clan sethome &f- Đặt home bang.'
+  - '&7▪ &#FCFB6A/clan lichsu &f- Xem nhật ký bang.'
+  - '&7▪ &#FCFB6A/clan pvp &f- Bật / tắt đánh đồng đội.'
+  - '&7▪ &#FCFB6A/cc <tin nhắn> &f- Chat bang hội.'
+  - '&7▪ &#FCFB6A/ac <tin nhắn> &f- Chat đồng minh.'
+  - '&7▪ &#FCFB6A/shield &f- Mở khiên chống raid.'
 slots:
   name: '&f+1 &#FFCC4DTeam Member Slot'
   confirm-item: '&#FFCC4D+1 Team Member Slot'
@@ -511,3 +531,11 @@ home:
   - ''
   - '&8[&#7CFC9AChuột trái để về home&8]'
   - '&8[&#7FDBFFChuột phải để đặt home tại đây&8]'
+layouts:
+  members:
+    layout:
+    - '...O...'
+    - '.......'
+    - .MMMMM.
+    - '.......'
+    - .V.CBS.

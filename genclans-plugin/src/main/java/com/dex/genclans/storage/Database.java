@@ -72,8 +72,9 @@ public final class Database {
     public record MemberRow(UUID player, UUID clan, ClanRole role, long joinedAt, long contribution, long lastSeen) {}
 
     /** Per-player toggles (§4B, P4). */
-    public record PlayerSettings(boolean chatSound, boolean memberSound, boolean chatMode) {
-        public static final PlayerSettings DEFAULT = new PlayerSettings(true, true, false);
+    /** chatMode = clan chat mode, allyMode = alliance chat mode (one at most; chat_mode column 1 / 2). */
+    public record PlayerSettings(boolean chatSound, boolean memberSound, boolean chatMode, boolean allyMode) {
+        public static final PlayerSettings DEFAULT = new PlayerSettings(true, true, false, false);
     }
 
     /** One {@code points_log} row (§5.5). */
@@ -994,7 +995,8 @@ public final class Database {
                 ps.setString(1, player.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     if (!rs.next()) return PlayerSettings.DEFAULT;
-                    return new PlayerSettings(rs.getInt(1) != 0, rs.getInt(2) != 0, rs.getInt(3) != 0);
+                    int mode = rs.getInt(3);
+                    return new PlayerSettings(rs.getInt(1) != 0, rs.getInt(2) != 0, mode == 1, mode == 2);
                 }
             }
         });
@@ -1009,7 +1011,7 @@ public final class Database {
                 ps.setString(1, player.toString());
                 ps.setInt(2, s.chatSound() ? 1 : 0);
                 ps.setInt(3, s.memberSound() ? 1 : 0);
-                ps.setInt(4, s.chatMode() ? 1 : 0);
+                ps.setInt(4, s.allyMode() ? 2 : s.chatMode() ? 1 : 0);
                 ps.executeUpdate();
             }
             return null;

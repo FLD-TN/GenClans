@@ -1,3 +1,5 @@
 # Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
 vault:
   title: Kho clan | %clan%
+ally:
+  chat-format: '&#7FDBFFLiên minh &8| %clan% %role_color%%player%&8: &f%message%'

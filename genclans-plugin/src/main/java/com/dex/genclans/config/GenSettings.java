@@ -30,7 +30,7 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
         boolean pvp = YamlFiles.bool(y, "ally.pvp", false);
         String shortcut = YamlFiles.string(y, "ally.chat-shortcut", "@");
         String format = YamlFiles.string(y, "ally.chat-format",
-                "&#7FDBFFLiên minh &8| %clan% %role_color%%player%&8: &f%message%");
+                "&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%");
         Map<Integer, Double> prices = new TreeMap<>();
         // the server's file first, else the bundled defaults (getConfigurationSection alone would return an empty
         // section created from the defaults, without their keys)

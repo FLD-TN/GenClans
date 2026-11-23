@@ -32,14 +32,13 @@ public final class ChatListener implements Listener {
         UUID id = player.getUniqueId();
         if (plugin.index().of(id) == null) return;
         String text = Text.plain(event.message());
-        String allyShortcut = plugin.genSettings().allyChatShortcut();
-        if (!allyShortcut.isEmpty() && text.startsWith(allyShortcut) && text.length() > allyShortcut.length()) {
-            String allyMessage = text.substring(allyShortcut.length());
-            if (allyMessage.isBlank()) return;
+        // alliance chat mode (/clan ally chan, owner 23/11/2026; no more /ac or '@' for one line)
+        if (plugin.playerSettings().get(id).allyMode()) {
+            if (text.isBlank()) return;
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 Player p = Bukkit.getPlayer(id);
-                if (p != null) plugin.genActions().allyChat(p, allyMessage);
+                if (p != null) plugin.genActions().allyChat(p, text);
             });
             return;
         }

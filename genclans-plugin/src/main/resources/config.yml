@@ -102,10 +102,8 @@ ally:
   request-seconds: 300
   # true = thành viên 2 bang đồng minh vẫn đánh nhau được
   pvp: false
-  # Gõ ký tự này ở đầu tin nhắn để chat liên minh ('' = tắt). Lệnh: /ac <tin nhắn>
-  chat-shortcut: '@'
-  # %clan% %role_color% %role% %player% %message%
-  chat-format: '&#7FDBFFLiên minh &8| %clan% %role_color%%player%&8: &f%message%'
+  # Chat đồng minh: /clan ally chan bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
+  chat-format: '&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'
 
 # Slot thành viên: bang mới có default-max-members (perks.yml) slot.
 # Minh Chủ mua thêm bằng /clan nangcap hoặc nút trong /clan. <số slot>: <giá để lên số slot đó>

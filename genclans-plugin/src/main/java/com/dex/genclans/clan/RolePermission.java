@@ -14,7 +14,6 @@ public enum RolePermission {
     SET_DESCRIPTION,
     EDIT_FLAG,
     MODIFY_FRIENDLY_FIRE,
-    USE_CLAN_CHAT,
     /** Team Permissions menu: change what lower roles may do (B69). */
     MANAGE_PERMISSIONS,
     /** Open the clan vault; every role had it before 1.5 (B69). */
@@ -30,7 +29,12 @@ public enum RolePermission {
     /** Open the Team Management tab (team shop + Team Permissions), like Pika (19/11/2026). */
     OPEN_MANAGEMENT,
     /** GenCore: upgrade / pick up turrets other members placed (own turrets always) (19/11/2026). */
-    MANAGE_TURRETS;
+    MANAGE_TURRETS,
+    /**
+     * Alliances: send / accept / deny requests, end an alliance (owner 23/11/2026). It took the place of
+     * USE_CLAN_CHAT: clan chat is open to every member now.
+     */
+    MANAGE_ALLIES;
 
     public static Optional<RolePermission> parse(String name) {
         if (name == null) return Optional.empty();
