@@ -33,3 +33,15 @@ items.Z.lore:
   - '%warnings%'
 items.L.lore-member:
   - '&#FFFFFFBấm để rời bang hội'
+items.Z.name: '&#FFC94DDanh Vọng'
+score.source-positive: '&#AAAAAA- &#FFFFFF%display% &#00FF00+%points% Danh Vọng'
+score.source-negative: '&#AAAAAA- &#FFFFFF%display% &#FF4127%points% Danh Vọng'
+items.Z.lore~2:
+  - '&#FFFFFFDanh Vọng dùng để xếp top'
+  - '&#FFFFFFbang hội cuối mùa.'
+  - ''
+  - '&#FFC94DCách có Danh Vọng'
+  - '&#FFC94D&l◦&#FFC94D &fMỗi lần chốt payout, điểm'
+  - '&f  đổi thành Danh Vọng'
+  - '&f  (1 điểm = 1 Danh Vọng)'
+  - '&#FFC94D&l◦&#FFC94D &fKhông kiếm được cách khác'

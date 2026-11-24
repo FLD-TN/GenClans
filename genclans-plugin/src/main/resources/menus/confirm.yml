@@ -64,7 +64,7 @@ info:
     material: TNT
     name: '&#FF4127Giải tán %clan%'
     lore:
-      - '&#FF5555&l(!)&r&#FF5555 Toàn bộ thành viên và Danh Vọng'
+      - '&#FF5555&l(!)&r&#FF5555 Toàn bộ thành viên và điểm'
       - '&#FF5555&l(!)&r&#FF5555 của bang hội sẽ mất vĩnh viễn!'
   kick:
     material: PLAYER_HEAD

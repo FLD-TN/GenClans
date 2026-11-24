@@ -88,7 +88,7 @@ items:
       - ''
       - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%leader%</gradient>'
       - '&#AAAAAAThành viên: %members_color%%members%/%max_members%'
-      - '&#AAAAAADanh Vọng: &#FFC94D%score% &#AAAAAA(hạng &#FFD600#%rank%&#AAAAAA)'
+      - '&#AAAAAATổng điểm mùa: &#FFC94D%score% &#AAAAAA(hạng &#FFD600#%rank%&#AAAAAA)'
       - '&#AAAAAAPvP trong bang: %pvp%'
   A:
     material: FEATHER
@@ -161,7 +161,7 @@ sort-labels:
   role: 'Vai trò'
   name: 'Tên'
   online: 'Online'
-  score: 'Danh Vọng'
+  score: 'Tổng điểm mùa'
 
 view-labels:
   members: 'Thành viên'

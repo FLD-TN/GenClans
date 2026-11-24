@@ -88,17 +88,17 @@ items:
       - '%roles%'
   Z:
     material: BREWING_STAND
-    name: '&#FFC94DDanh Vọng'
+    name: '&#FFC94DTổng điểm mùa'
     # %sources% = các nguồn Danh Vọng trong points.yml, %kill_event% = sự kiện kill đang chạy, %warnings% = cảnh báo
     lore:
-      - '&#FFFFFFDanh Vọng dùng để xếp top'
+      - '&#FFFFFFCộng điểm mọi đợt payout'
+      - '&#FFFFFFtrong mùa, dùng để xếp top'
       - '&#FFFFFFbang hội cuối mùa.'
       - ''
-      - '&#FFC94DCách có Danh Vọng'
-      - '&#FFC94D&l◦&#FFC94D &fMỗi lần chốt payout, điểm'
-      - '&f  đổi thành Danh Vọng'
-      - '&f  (1 điểm = 1 Danh Vọng)'
-      - '&#FFC94D&l◦&#FFC94D &fKhông kiếm được cách khác'
+      - '&#FFC94DCách tính'
+      - '&#FFC94D&l◦&#FFC94D &fMỗi lần chốt, điểm tính lại từ 0'
+      - '&#FFC94D&l◦&#FFC94D &fĐiểm đã chốt vẫn nằm trong'
+      - '&f  tổng điểm mùa'
   B:
     material: BARRIER
     name: '&#FF4127Quay lại'
@@ -149,8 +149,8 @@ role-lines:
 # Lore của Z, sinh từ points.yml. %display% %points% %cap% %today% %every%
 # Nguồn có 'lore:' riêng trong points.yml thì dùng dòng đó (hỗ trợ %points% và %points_<id>%), 'lore: ''''' = ẩn.
 score:
-  source-positive: '&#AAAAAA- &#FFFFFF%display% &#00FF00+%points% Danh Vọng'
-  source-negative: '&#AAAAAA- &#FFFFFF%display% &#FF4127%points% Danh Vọng'
+  source-positive: '&#AAAAAA- &#FFFFFF%display% &#00FF00+%points% điểm'
+  source-negative: '&#AAAAAA- &#FFFFFF%display% &#FF4127%points% điểm'
   source-zero: '&#AAAAAA- &#FFFFFF%display% &#00FF00tuỳ hoạt động'
   # Thêm dưới nguồn có clan-daily-cap
   cap-lines:

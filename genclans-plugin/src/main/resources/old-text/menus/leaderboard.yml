@@ -8,3 +8,12 @@ clan-item.lore:
   - '&#FFFFFF%description%'
   - ''
   - '&#FFFFFFBấm để xem bang hội này'
+clan-item.lore~2:
+  - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%owner%</gradient>'
+  - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
+  - '&#AAAAAADanh Vọng: &#FFC94D%score%'
+  - ''
+  - '&#AAAAAAMô tả:'
+  - '&#FFFFFF%description%'
+  - ''
+  - '&8[&#FFFFFFChuột trái để xem bang hội này&8]'

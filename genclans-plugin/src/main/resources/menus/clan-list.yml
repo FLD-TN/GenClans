@@ -27,7 +27,7 @@ clan-item:
   lore:
     - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%leader%</gradient>'
     - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
-    - '&#AAAAAADanh Vọng: &#FFC94D%score% &#AAAAAA(hạng &#FFD600#%rank%&#AAAAAA)'
+    - '&#AAAAAATổng điểm mùa: &#FFC94D%score% &#AAAAAA(hạng &#FFD600#%rank%&#AAAAAA)'
     - ''
     - '&#AAAAAAMô tả:'
     - '&#FFFFFF%description%'
@@ -80,6 +80,6 @@ sort-active-prefix: '&#55FFFF&l◦&#55FFFF '
 sort-inactive-prefix: '&#FFFFFF&l◦&#FFFFFF '
 
 sort-labels:
-  score: 'Danh Vọng'
+  score: 'Tổng điểm mùa'
   size: 'Số thành viên'
   name: 'Tên'

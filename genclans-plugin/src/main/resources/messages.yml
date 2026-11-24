@@ -1466,7 +1466,7 @@ friendly-fire-blocked-ask:
 kill-blocked-same-ip:
   chat:
     enabled: true
-    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính Danh Vọng: hai bạn dùng chung mạng (IP).'
+    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính điểm: hai bạn dùng chung mạng (IP).'
   actionbar:
     enabled: false
     text: ''
@@ -1474,7 +1474,7 @@ kill-blocked-same-ip:
 kill-blocked-network:
   chat:
     enabled: true
-    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính Danh Vọng: bạn vừa hạ một tài khoản khác cùng mạng với người này.'
+    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính điểm: bạn vừa hạ một tài khoản khác cùng mạng với người này.'
   actionbar:
     enabled: false
     text: ''
@@ -1482,7 +1482,7 @@ kill-blocked-network:
 kill-blocked-pair:
   chat:
     enabled: true
-    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính Danh Vọng: bạn đã hạ người này &#FFFFFF%max% &#FF5555lần trong &#FFFFFF%window%&#FF5555.'
+    text: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính điểm: bạn đã hạ người này &#FFFFFF%max% &#FF5555lần trong &#FFFFFF%window%&#FF5555.'
   actionbar:
     enabled: false
     text: ''
@@ -1490,7 +1490,7 @@ kill-blocked-pair:
 kill-blocked-clan-cap:
   chat:
     enabled: true
-    text: '&#FF5555Hạ gục không được tính Danh Vọng: bang hội đã đạt tối đa &#FFFFFF%cap% &#FF5555Danh Vọng từ hạ gục hôm nay.'
+    text: '&#FF5555Hạ gục không được tính điểm: bang hội đã đạt tối đa &#FFFFFF%cap% &#FF5555Danh Vọng từ hạ gục hôm nay.'
   actionbar:
     enabled: false
     text: ''
@@ -1803,7 +1803,7 @@ info:
   - ' &#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%leader%</gradient>'
   - ' &#AAAAAAPhó Bang: &#5CD6FF%vice%'
   - ' &#AAAAAAThành viên: &#55FF55%members%/%max_members% &7(&a%online% online&7)'
-  - ' &#AAAAAADanh Vọng: &#FFC94D%points% &7(hạng &#FFD600#%rank%&7)'
+  - ' &#AAAAAATổng điểm mùa: &#FFC94D%points% &7(hạng &#FFD600#%rank%&7)'
   - ' &#AAAAAAPvP trong bang: %pvp%'
   - ' &#AAAAAAThành lập: &#FFFFFF%created%'
   - ' &#AAAAAAMô tả: &#FFFFFF%description%'
@@ -1813,13 +1813,13 @@ list-header:
   - '&#FFC700&lDANH SÁCH BANG HỘI &7(%count%) &7- trang %page%/%pages%'
 
 list-entry:
-  - ' &7%index%. %clan% &#55FF55%members%/%max_members% &#AAAAAAthành viên, &#FFC94D%points% Danh Vọng'
+  - ' &7%index%. %clan% &#55FF55%members%/%max_members% &#AAAAAAthành viên, &#FFC94D%points% điểm'
 
 top-header:
   - '&#FFC700&lBẢNG XẾP HẠNG BANG HỘI'
 
 top-entry:
-  - ' &#FFD600#%rank% %clan% &7- &#FFC94D%points% Danh Vọng &7(Minh Chủ <gradient:#FFD600:#FF8C00>%leader%</gradient>&7)'
+  - ' &#FFD600#%rank% %clan% &7- &#FFC94D%points% điểm &7(Minh Chủ <gradient:#FFD600:#FF8C00>%leader%</gradient>&7)'
 
 list-empty:
   - ' &7Chưa có bang hội nào.'

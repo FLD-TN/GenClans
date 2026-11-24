@@ -45,7 +45,7 @@ clan-item:
   lore:
     - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%owner%</gradient>'
     - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
-    - '&#AAAAAADanh Vọng: &#FFC94D%score%'
+    - '&#AAAAAATổng điểm mùa: &#FFC94D%score%'
     - ''
     - '&#AAAAAAMô tả:'
     - '&#FFFFFF%description%'

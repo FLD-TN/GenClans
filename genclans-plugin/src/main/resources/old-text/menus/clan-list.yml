@@ -12,3 +12,13 @@ clan-item.lore:
   - '&#FFFFFFBấm để xem bang hội'
 items.A.lore:
   - '&#FFFFFFBấm để tạo bang hội'
+clan-item.lore~2:
+  - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%leader%</gradient>'
+  - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
+  - '&#AAAAAADanh Vọng: &#FFC94D%score% &#AAAAAA(hạng &#FFD600#%rank%&#AAAAAA)'
+  - ''
+  - '&#AAAAAAMô tả:'
+  - '&#FFFFFF%description%'
+  - ''
+  - '&8[&#FFFFFFChuột trái để xem bang hội&8]'
+sort-labels.score: 'Danh Vọng'
