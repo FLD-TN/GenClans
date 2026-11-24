@@ -215,7 +215,50 @@ public final class ClanTabs {
     private String vices(ClanData c) {
         List<String> vices = new ArrayList<>();
         for (UUID v : c.withRole(ClanRole.VICE)) vices.add(Names.of(v));
-        return vices.isEmpty() ? cfg.str("none", "Không có") : String.join(", ", vices);
+        return vices.isEmpty() ? "&7" + cfg.str("none", "Không có") : String.join(", ", vices);
+    }
+
+    /** Lines starting with %center% get spaces in front so they sit in the middle of the widest other line. */
+    static List<String> centered(List<String> lore) {
+        int widest = 0;
+        for (String l : lore) if (!l.startsWith("%center%")) widest = Math.max(widest, width(l));
+        List<String> out = new ArrayList<>(lore.size());
+        for (String l : lore) {
+            if (!l.startsWith("%center%")) {
+                out.add(l);
+                continue;
+            }
+            String body = l.substring("%center%".length());
+            int pad = Math.max(0, (widest - width(body)) / 2 / 4);
+            out.add(" ".repeat(pad) + body);
+        }
+        return out;
+    }
+
+    /** Pixel width of a line in the Minecraft font (colour codes not counted, bold +1 per letter). */
+    static int width(String line) {
+        String s = line.replaceAll("(?i)&#[0-9a-f]{6}|&x(&[0-9a-f]){6}|§x(§[0-9a-f]){6}", "");
+        int w = 0;
+        boolean bold = false;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if ((ch == '&' || ch == '§') && i + 1 < s.length()) {
+                char k = Character.toLowerCase(s.charAt(++i));
+                if (k == 'l') bold = true;
+                else if ("0123456789abcdefr".indexOf(k) >= 0) bold = false;
+                continue;
+            }
+            int cw = switch (ch) {
+                case 'i', '!', '.', ',', ':', ';', '|', '\'' -> 2;
+                case 'l', '`' -> 3;
+                case 't', 'I', '[', ']', ' ' -> 4;
+                case 'f', 'k', '<', '>', '(', ')', '{', '}', '*', '"' -> 5;
+                case '@', '~' -> 7;
+                default -> 6;
+            };
+            w += cw + (bold && ch != ' ' ? 1 : 0);
+        }
+        return w;
     }
 
     /** {points, place} of the Weekly Top (GenEvents), else the GenClans points and rank. */
@@ -406,13 +449,14 @@ public final class ClanTabs {
                 deaths += stat(m.player(), "deaths");
             }
             long[] s = standing(c);
-            return head(c.leader(), Text.fill(cfg.str("overview.name", "&#55D8FFTổng quan bang hội &#B6B2B5(%clan%)"),
-                    "clan", c.name().plain()), Text.fill(cfg.list("overview.lore"),
-                    "clan", c.name().plain(), "leader", Names.of(c.leader()), "vices", vices(c),
+            return head(c.leader(), Text.fill(cfg.str("overview.name", "&#55D8FFTổng quan bang hội"),
+                    "clan", c.name().ampersand(), "clan_plain", c.name().plain()), centered(Text.fill(cfg.list("overview.lore"),
+                    "clan", c.name().ampersand(), "clan_plain", c.name().plain(), "leader", Names.of(c.leader()),
+                    "vices", vices(c),
                     "kills", Numbers.grouped(kills), "deaths", Numbers.grouped(deaths),
                     "position", s[1] <= 0 ? "-" : Numbers.grouped(s[1]), "points", Numbers.grouped(s[0]),
                     "trophies", Numbers.grouped(profileLong(c.uuid(), "trophies")),
-                    "online", online, "offline", c.size() - online, "members", c.size(), "slots", c.maxMembers()));
+                    "online", online, "offline", c.size() - online, "members", c.size(), "slots", c.maxMembers())));
         }
 
         private void renderManage(Player viewer, ClanData c, UUID target, Pane pane) {

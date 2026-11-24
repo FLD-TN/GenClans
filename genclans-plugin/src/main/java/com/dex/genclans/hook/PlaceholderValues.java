@@ -230,6 +230,6 @@ public final class PlaceholderValues {
 
     private static String tagText(ClanSnapshot clan) {
         return com.dex.genclans.text.Text.LEGACY_SECTION.serialize(com.dex.genclans.text.Text.LEGACY_AMPERSAND
-                .deserialize(com.dex.genclans.gencore.TeamTag.of(clan.uuid(), clan.plainName()))) + "§r";
+                .deserialize(com.dex.genclans.gencore.TeamTag.of(clan.uuid(), clan.plainName(), clan.nameAmpersand()))) + "§r";
     }
 }
