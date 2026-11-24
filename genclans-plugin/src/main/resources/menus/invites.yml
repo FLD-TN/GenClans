@@ -28,8 +28,8 @@ invite-item:
     - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
     - '&#AAAAAADanh Vọng: &#FFC94D%score%'
     - ''
-    - '&#55FF55Chuột trái để chấp nhận'
-    - '&#FF5555Chuột phải để từ chối'
+    - '&8[&#55FF55Chuột trái để chấp nhận&8]'
+    - '&8[&#FF5555Chuột phải để từ chối&8]'
 unlimited: 'Không giới hạn'
 
 items:

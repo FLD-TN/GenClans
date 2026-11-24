@@ -32,7 +32,7 @@ clan-item:
     - '&#AAAAAAMô tả:'
     - '&#FFFFFF%description%'
     - ''
-    - '&#FFFFFFBấm để xem bang hội'
+    - '&8[&#FFFFFFChuột trái để xem bang hội&8]'
 empty-description: 'Chưa có mô tả.'
 unlimited: 'Không giới hạn'
 
@@ -51,7 +51,7 @@ items:
     material: NAME_TAG
     name: '&#55FF55Tạo bang hội'
     lore:
-      - '&#FFFFFFBấm để tạo bang hội'
+      - '&8[&#FFFFFFChuột trái để tạo bang hội&8]'
   P:
     material: ARROW
     name: '&#FFD600Trang trước'

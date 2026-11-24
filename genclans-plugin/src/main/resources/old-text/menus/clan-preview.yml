@@ -4,3 +4,6 @@ sort-inactive-prefix: '&#FFFFFF⬩ '
 member-item.lore:
   - '&#AAAAAAVai trò: %role%'
   - '&#AAAAAADanh Vọng đóng góp: &#FFC94D%score%'
+items.J.lore-can-join:
+  - '&#FFFFFFBạn được mời vào bang hội này.'
+  - '&#FFFFFFBấm để tham gia.'

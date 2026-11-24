@@ -5,3 +5,23 @@ info:
     - '&#FFD166Thông tin:'
     - '&7⬩ Slot: &f%old% &7> &a%new%'
     - '&7⬩ Giá: &a%price%$'
+action-labels.ally-remove: 'Huỷ liên minh'
+info.ally-remove.name: '&#FF8A8AHuỷ liên minh với %clan%'
+info.create.lore:
+  - '&#AAAAAAMã bang hội: &b%key%'
+  - ''
+  - '&#FFFFFFĐây là tên bang hội sẽ hiện ở mọi nơi.'
+  - '&#55FF55Bấm xác nhận để tạo bang hội'
+info.shop-buy.lore:
+  - '&#AAAAAAGiá: &#C77DFF%price% Minh Huy'
+  - '&#AAAAAASố dư sau khi mua: &#C77DFF%after%'
+  - ''
+  - '&#FFFFFFVật phẩm vào Kho bang hội.'
+  - '&#55FF55Bấm xác nhận để mua'
+info.shop-buy-icon.lore:
+  - '&#AAAAAAGiá: &#C77DFF%price% Minh Huy'
+  - '&#AAAAAASố dư sau khi mua: &#C77DFF%after%'
+  - ''
+  - '&#FFFFFFTrang bị tại Cài đặt'
+  - '&#FFFFFF> Icon bang hội.'
+  - '&#55FF55Bấm xác nhận để mua'

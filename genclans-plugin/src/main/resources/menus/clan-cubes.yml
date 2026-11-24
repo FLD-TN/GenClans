@@ -27,7 +27,7 @@ cube-item:
     - '&#BFC7D5Cube của bang'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l◦&7 Lõi tại: &e%x% %y% %z%'
+    - '&7&l◦&7 Lõi Cube tại: &e%x% %y% %z%'
     - '&7&l◦&7 Từ: &f%min_x% %min_y% %min_z%'
     - '&7&l◦&7 Đến: &f%max_x% %max_y% %max_z%'
     - ''
@@ -38,12 +38,12 @@ items:
     material: BOOK
     name: '&#E02A2ACube của bang'
     lore:
-      - '&#BFC7D5Các cube bang đang chiếm.'
+      - '&#BFC7D5Các Cube bang đang chiếm.'
       - '&#BFC7D5Dịch chuyển tới chỗ trống'
-      - '&#BFC7D5bên trong cube để không bị kẹt.'
+      - '&#BFC7D5bên trong Cube để không bị kẹt.'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7&l◦&7 Số cube: &f%count%'
+      - '&7&l◦&7 Số Cube: &f%count%'
   P:
     material: ARROW
     name: '&#FFD166Trang trước'

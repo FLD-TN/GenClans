@@ -50,3 +50,5 @@ items:
     - '&#FFD166Thông tin:'
     - '&7&l◦&7 Đồng minh: &f%count%&7/&f%max%'
     - '&7&l◦&7 Lời mời đang chờ: &f%requests%'
+title: 'Liên minh | %view%'
+items.I.name: '&#7FDBFFLiên minh'

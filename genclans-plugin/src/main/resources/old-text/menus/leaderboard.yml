@@ -1,0 +1,10 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+clan-item.lore:
+  - '&#AAAAAAMinh Chủ: <gradient:#FFD600:#FF8C00>%owner%</gradient>'
+  - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
+  - '&#AAAAAADanh Vọng: &#FFC94D%score%'
+  - ''
+  - '&#AAAAAAMô tả:'
+  - '&#FFFFFF%description%'
+  - ''
+  - '&#FFFFFFBấm để xem bang hội này'

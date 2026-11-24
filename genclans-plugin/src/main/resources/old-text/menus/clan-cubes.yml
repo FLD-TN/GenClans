@@ -1,0 +1,17 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+cube-item.lore:
+  - '&#BFC7D5Cube của bang'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7&l◦&7 Lõi tại: &e%x% %y% %z%'
+  - '&7&l◦&7 Từ: &f%min_x% %min_y% %min_z%'
+  - '&7&l◦&7 Đến: &f%max_x% %max_y% %max_z%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để dịch chuyển&8]'
+items.I.lore:
+  - '&#BFC7D5Các cube bang đang chiếm.'
+  - '&#BFC7D5Dịch chuyển tới chỗ trống'
+  - '&#BFC7D5bên trong cube để không bị kẹt.'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7&l◦&7 Số cube: &f%count%'

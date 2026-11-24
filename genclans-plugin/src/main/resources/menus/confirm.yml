@@ -33,7 +33,7 @@ action-labels:
   leave: 'Rời bang hội'
   transfer-leader: 'Chuyển Minh Chủ'
   swap-vice: 'Đổi Phó Bang'
-  ally-remove: 'Huỷ liên minh'
+  ally-remove: 'Huỷ đồng minh'
   member-upgrade: 'Nâng slot thành viên'
 
 # Ô I theo từng hành động. Placeholder: %clan% %key% %player% %old% %limit% %excess% %size%
@@ -41,7 +41,7 @@ action-labels:
 info:
   ally-remove:
     material: TOTEM_OF_UNDYING
-    name: '&#FF8A8AHuỷ liên minh với %clan%'
+    name: '&#FF8A8AHuỷ đồng minh với %clan%'
     lore:
       - '&#BFC7D5Hai bang sẽ đánh nhau được'
       - '&#BFC7D5và phá đồ của nhau như bình thường'
@@ -59,7 +59,7 @@ info:
       - '&#AAAAAAMã bang hội: &b%key%'
       - ''
       - '&#FFFFFFĐây là tên bang hội sẽ hiện ở mọi nơi.'
-      - '&#55FF55Bấm xác nhận để tạo bang hội'
+      - '&8[&#55FF55Chuột trái vào ô xác nhận để tạo bang hội&8]'
   disband:
     material: TNT
     name: '&#FF4127Giải tán %clan%'
@@ -101,7 +101,7 @@ info:
       - '&#AAAAAASố dư sau khi mua: &#C77DFF%after%'
       - ''
       - '&#FFFFFFVật phẩm vào Kho bang hội.'
-      - '&#55FF55Bấm xác nhận để mua'
+      - '&8[&#55FF55Chuột trái vào ô xác nhận để mua&8]'
   shop-buy-icon:
     name: '%item%'
     lore:
@@ -110,7 +110,7 @@ info:
       - ''
       - '&#FFFFFFTrang bị tại Cài đặt'
       - '&#FFFFFF> Icon bang hội.'
-      - '&#55FF55Bấm xác nhận để mua'
+      - '&8[&#55FF55Chuột trái vào ô xác nhận để mua&8]'
   shop-remove:
     name: '&#FF4127Xoá mục #%id%'
     lore:

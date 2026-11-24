@@ -64,3 +64,19 @@ member-item.lore:
   - '&#AAAAAAVai trò: %role%'
   - '&#AAAAAADanh Vọng đóng góp: &#FFC94D%score%'
   - '&#AAAAAAOnline lần cuối: %last_seen%'
+member-item.lore-leader~2:
+  - ''
+  - '&#AAAAAAChuột trái: &#5CD6FFLên Phó Bang'
+  - '&#AAAAAAChuột phải: &#7CFC7CVề Thành Viên'
+  - '&#AAAAAAShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
+  - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
+empty-slot.lore:
+  - '&#AAAAAABấm để mời người chơi'
+pending-item.lore-cancel:
+  - ''
+  - '&#FF5555Bấm để huỷ lời mời'
+items.Y.name: '&#7FDBFFLiên minh'
+items.K.lore~2:
+  - '&#BFC7D5Rương chung của cả clan'
+  - ''
+  - '&8[&#7CFC9AChuột trái để mở&8]'

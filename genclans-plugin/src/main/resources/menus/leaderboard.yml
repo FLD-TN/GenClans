@@ -50,6 +50,6 @@ clan-item:
     - '&#AAAAAAMô tả:'
     - '&#FFFFFF%description%'
     - ''
-    - '&#FFFFFFBấm để xem bang hội này'
+    - '&8[&#FFFFFFChuột trái để xem bang hội này&8]'
 empty-description: 'Chưa có mô tả.'
 unlimited: 'Không giới hạn'

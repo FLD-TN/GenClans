@@ -10,3 +10,11 @@ invite-item:
   - '&#FF7575▸ &cChuột phải để từ chối'
 sort-active-prefix: '&#55FFFF⬩ '
 sort-inactive-prefix: '&#FFFFFF⬩ '
+invite-item.lore~2:
+  - '&#AAAAAANgười mời: &#FFFFFF%player%'
+  - '&#AAAAAAHết hạn sau: &#FFFFFF%expiry%'
+  - '&#AAAAAAThành viên: &#55FF55%members%/%max_members%'
+  - '&#AAAAAADanh Vọng: &#FFC94D%score%'
+  - ''
+  - '&#55FF55Chuột trái để chấp nhận'
+  - '&#FF5555Chuột phải để từ chối'

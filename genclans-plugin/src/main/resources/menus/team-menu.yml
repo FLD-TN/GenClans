@@ -59,9 +59,9 @@ vault:
   start-rows: 1
   row-price-xu: 35
   # tên món trong hộp xác nhận
-  confirm-item: '&#00D19EHàng kho bang'
+  confirm-item: '&#00D19EHàng Kho bang hội'
   # %rows%
-  bought: '&#7CFC9A✔ Kho clan giờ có %rows% hàng'
+  bought: '&#7CFC9A✔ Kho bang hội giờ có %rows% hàng'
   # Ô 39 (Team Members). %rows% %max% %price%
   material: CHEST
   name: '&#00D19EKho bang hội'
@@ -107,7 +107,7 @@ tabs:
       - ''
       - '&#FF6C6CGồm có:'
       - '&#FF6C6C&l◦&#FF6C6C &fXem danh sách thành viên'
-      - '&#FF6C6C&l◦&#FF6C6C &fMở & nâng cấp kho bang'
+      - '&#FF6C6C&l◦&#FF6C6C &fMở & nâng cấp Kho bang hội'
       - ''
       - '&8[&#7CFC9AChuột trái để xem thành viên&8]'
   manage:
@@ -242,7 +242,7 @@ shield:
     - '&7/shield'
     - ''
     - '&fBật khiên chống raid để'
-    - '&fbảo vệ mọi cube đã chiếm'
+    - '&fbảo vệ mọi Cube đã chiếm'
     - '&ftrong một khoảng thời gian.'
     - ''
     - '&7▪ &fTrạng thái: %status%'
@@ -265,7 +265,7 @@ home:
     - '&#43D843&l◦&#43D843 &fHome: &e%home%'
     - ''
     - '&7Minh Chủ / Phó Bang đặt bằng'
-    - '&e/clan sethome &7trong cube của bang.'
+    - '&e/clan sethome &7trong Cube của bang.'
     - ''
     - '&8[&#7CFC9AChuột trái để về home&8]'
     - '&8[&#7FDBFFChuột phải để đặt home tại đây&8]'
@@ -274,24 +274,24 @@ home:
 cores:
   tab: 'shop:utility+turrets'
   material: SEA_LANTERN
-  name: '&#E02A2ALõi cube bang hội'
+  name: '&#E02A2ALõi Cube bang hội'
   lore:
     - '&7/genshop'
     - ''
-    - '&fChiếm 1 cube (16x16x16)'
+    - '&fChiếm 1 Cube (16x16x16)'
     - '&fcho bang hội, để'
     - '&fđặt Generators và xây'
     - '&fbase của bạn!'
     - ''
-    - '&fHãy bảo vệ lõi cube'
-    - '&fvì kẻ địch phá được lõi sẽ'
+    - '&fHãy bảo vệ Lõi Cube'
+    - '&fvì kẻ địch phá được Lõi Cube sẽ'
     - '&fraid base, mở rương và lấy'
     - '&fGenerators của bạn.'
     - ''
     - '&8[&#7CFC9AChuột trái để mở shop&8]'
   # thêm cho Minh Chủ: chuột phải mở menu các cube của bang (menus/clan-cubes.yml, dịch chuyển tới từng cube)
   lore-leader:
-    - '&8[&#7FDBFFChuột phải để xem các cube&8]'
+    - '&8[&#7FDBFFChuột phải để xem các Cube&8]'
 
 # Đồng minh (ô A): ai trong bang cũng mở được menu đồng minh, quản lý cần quyền MANAGE_ALLIES. %count% %max% %requests%
 ally:
@@ -375,7 +375,7 @@ information:
     - '&7▪ &#FCFB6A/clan invite <tên> &f- Mời người vào bang.'
     - '&7▪ &#FCFB6A/clan kick <tên> &f- Đuổi người khỏi bang.'
     - '&7▪ &#FCFB6A/clan list &f- Xem mọi bang hội.'
-    - '&7▪ &#FCFB6A/clan kho &f- Mở kho bang.'
+    - '&7▪ &#FCFB6A/clan kho &f- Mở Kho bang hội.'
     - '&7▪ &#FCFB6A/clan home &f- Về home bang.'
     - '&7▪ &#FCFB6A/clan sethome &f- Đặt home bang.'
     - '&7▪ &#FCFB6A/clan lichsu &f- Xem nhật ký bang.'
@@ -538,17 +538,17 @@ permissions:
     PLACE_CORE:
       slot: 42
       material: BEACON
-      name: 'Đặt lõi cube'
+      name: 'Đặt Lõi Cube'
       description:
-        - '&fCho &bthành viên &fđặt lõi để'
-        - '&fchiếm cube cho bang.'
+        - '&fCho &bthành viên &fđặt Lõi Cube để'
+        - '&fchiếm Cube cho bang.'
     BREAK_CORE:
       slot: 43
       material: TNT
-      name: 'Phá lõi cube'
+      name: 'Phá Lõi Cube'
       description:
-        - '&fCho &bthành viên &fphá lõi để'
-        - '&fbỏ chiếm cube của bang.'
+        - '&fCho &bthành viên &fphá Lõi Cube để'
+        - '&fbỏ chiếm Cube của bang.'
 
 # Menu của một quyền (Pika: 4 hàng, tiêu đề = tên quyền). Mỗi role: head (ô head) + thuốc nhuộm (ô toggle).
 # Pika có 5 role ở ô 11-15 / 20-24; server 3 role nên đặt giữa: 12-14 / 21-23. Ô 31 Go Back.

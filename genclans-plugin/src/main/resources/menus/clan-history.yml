@@ -49,7 +49,7 @@ tab-item:
   lore:
     - '%state%'
 tab-selected: '&#55FF55Đang xem'
-tab-other: '&#AAAAAABấm để lọc'
+tab-other: '&8[&#AAAAAAChuột trái để lọc&8]'
 
 # 1.4.3: dòng U dưới các tab. Ô dưới tab đang xem dùng tab-marker-selected (xanh lime), các ô khác dùng tab-marker.
 # Bấm vào ô này cũng mở tab phía trên nó.
@@ -234,7 +234,7 @@ types:
     lore:
       - '&#AAAAAA%detail%'
   ALLY_ADD:
-    name: '&#7FDBFFLiên minh mới'
+    name: '&#7FDBFFĐồng minh mới'
     lore:
       - '&#AAAAAAVới bang: &#FFFFFF%detail%'
       - '&#AAAAAANgười đồng ý: &#FFFFFF%actor%'

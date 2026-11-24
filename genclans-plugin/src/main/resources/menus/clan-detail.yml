@@ -33,8 +33,8 @@ member-item:
   # Thêm vào lore khi người xem là Minh Chủ
   lore-leader:
     - ''
-    - '&#AAAAAAChuột trái: &#5CD6FFLên Phó Bang'
-    - '&#AAAAAAChuột phải: &#7CFC7CVề Thành Viên'
+    - '&8[&#AAAAAAChuột trái để lên Phó Bang&8]'
+    - '&8[&#AAAAAAChuột phải để về Thành Viên&8]'
     - '&#AAAAAAShift + chuột trái: &#FF5C5CChuyển Minh Chủ'
     - '&#AAAAAAShift + chuột phải: &#FF5555Kick'
   # Thêm vào lore khi người xem có quyền kick người này (không phải Minh Chủ)
@@ -55,7 +55,7 @@ empty-slot:
   material: GRAY_STAINED_GLASS_PANE
   name: '&#FFAA00Mời người chơi'
   lore:
-    - '&#AAAAAABấm để mời người chơi'
+    - '&8[&#AAAAAAChuột trái để mời người chơi&8]'
 
 # Lời mời đã gửi (chế độ xem Lời mời đang chờ). %player% %inviter% %expiry%
 pending-item:
@@ -66,7 +66,7 @@ pending-item:
     - '&#AAAAAAHết hạn sau: &#FFFFFF%expiry%'
   lore-cancel:
     - ''
-    - '&#FF5555Bấm để huỷ lời mời'
+    - '&8[&#FF5555Chuột trái để huỷ lời mời&8]'
 
 items:
   L:
@@ -97,7 +97,7 @@ items:
       - '&#FFFFFFCác tuỳ chọn của bang hội'
   Y:
     material: TOTEM_OF_UNDYING
-    name: '&#7FDBFFLiên minh'
+    name: '&#7FDBFFĐồng minh'
     lore:
       - '&#BFC7D5Đồng minh không đánh nhau'
       - '&#BFC7D5và không phá đồ của nhau'
@@ -110,7 +110,7 @@ items:
     material: BARREL
     name: '&#C8A27AKho bang hội'
     lore:
-      - '&#BFC7D5Rương chung của cả clan'
+      - '&#BFC7D5Kho đồ chung của bang hội'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   U:

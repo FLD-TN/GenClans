@@ -47,7 +47,7 @@ items:
     name-cannot-join: '&#FF4127Không thể vào bang hội'
     lore-can-join:
       - '&#FFFFFFBạn được mời vào bang hội này.'
-      - '&#FFFFFFBấm để tham gia.'
+      - '&8[&#FFFFFFChuột trái để tham gia&8]'
     lore-invite-only:
       - '&#AAAAAAChỉ vào được khi được mời.'
     lore-already-in-clan:

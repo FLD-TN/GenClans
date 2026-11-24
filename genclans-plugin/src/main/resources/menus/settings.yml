@@ -112,7 +112,7 @@ items:
       - '&#FF5555&l(!)&r&#FF5555 Minh Chủ không thể rời bang!'
       - '&#FF5555&l(!)&r&#FF5555 Hãy chuyển Minh Chủ hoặc giải tán.'
     lore-member:
-      - '&#FFFFFFBấm để rời bang hội'
+      - '&8[&#FFFFFFChuột trái để rời bang hội&8]'
   D:
     material: TNT_MINECART
     name: '&#FF4127Giải tán bang hội'

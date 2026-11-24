@@ -31,3 +31,5 @@ items.Z.lore:
   - '%kill_event%'
   - ''
   - '%warnings%'
+items.L.lore-member:
+  - '&#FFFFFFBấm để rời bang hội'

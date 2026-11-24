@@ -1643,10 +1643,10 @@ help:
   - '&e/clan pvp &7- Bật / tắt PvP trong bang'
   - '&e/clan chat [tin] &7hoặc &e/cc [tin] &7hoặc &e!tin &7- Chat bang hội'
   - '&e/clan settings &7- Cài đặt bang hội'
-  - '&e/clan ally [mã bang] &7- Liên minh (accept / deny / remove <mã>)'
+  - '&e/clan ally [mã bang] &7- Đồng minh (accept / deny / remove <mã>)'
   - '&e/clan ally chan &7- Bật / tắt chat đồng minh (bang và các đồng minh)'
   - '&e/clan nangcap &7- Nâng slot thành viên (Minh Chủ)'
-  - '&e/clan kho &7- Kho chung của bang'
+  - '&e/clan kho &7- Kho bang hội'
   - '&e/clan home &7- Dịch chuyển về home bang hội'
   - '&e/clan sethome &7/ &edelhome &7- Đặt / xoá home bang (Minh Chủ, Phó Bang)'
   - '&e/clan icons &7- Chọn icon bang hội'
@@ -2137,7 +2137,7 @@ home-teleported:
 cube-not-leader:
   chat:
     enabled: true
-    text: '&#FF6B6BChỉ Minh Chủ mới xem và dịch chuyển tới cube của bang'
+    text: '&#FF6B6BChỉ Minh Chủ mới xem và dịch chuyển tới Cube của bang'
   actionbar:
     enabled: false
     text: ''
