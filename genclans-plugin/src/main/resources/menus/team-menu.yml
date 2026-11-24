@@ -149,11 +149,11 @@ tabs:
 # Ô 5: head chủ clan. %clan% %leader% %vices% %kills% %deaths% %position% %trophies% %points% %online% %offline%
 # %members% %slots%  (Position / Points = Weekly Top của GenEvents; Trophies = số lần vào top payout)
 overview:
-  name: '&#55D8FFTổng quan bang hội'
   # %clan% tên (màu của bang), %clan_plain% tên không màu, %leader% / %vices% Minh Chủ / Phó Bang.
-  # Dòng bắt đầu bằng %center% được canh giữa theo dòng dài nhất của lore.
+  # Tên / dòng lore bắt đầu bằng %center% được canh giữa theo dòng dài nhất của lore.
+  name: '%center%&8[%clan%&8]'
   lore:
-    - '%center%&8[%clan%&8]'
+    - '&#55D8FFTổng quan bang hội'
     - '&#B6B2B5&l◦&#B6B2B5 &fMã bang hội: &#B6B2B5%clan_plain%'
     - ''
     - '&#FADD5DBan lãnh đạo'

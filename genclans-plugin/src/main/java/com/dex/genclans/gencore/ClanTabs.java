@@ -449,14 +449,22 @@ public final class ClanTabs {
                 deaths += stat(m.player(), "deaths");
             }
             long[] s = standing(c);
-            return head(c.leader(), Text.fill(cfg.str("overview.name", "&#55D8FFTổng quan bang hội"),
-                    "clan", c.name().ampersand(), "clan_plain", c.name().plain()), centered(Text.fill(cfg.list("overview.lore"),
+            List<String> lore = centered(Text.fill(cfg.list("overview.lore"),
                     "clan", c.name().ampersand(), "clan_plain", c.name().plain(), "leader", Names.of(c.leader()),
                     "vices", vices(c),
                     "kills", Numbers.grouped(kills), "deaths", Numbers.grouped(deaths),
                     "position", s[1] <= 0 ? "-" : Numbers.grouped(s[1]), "points", Numbers.grouped(s[0]),
                     "trophies", Numbers.grouped(profileLong(c.uuid(), "trophies")),
-                    "online", online, "offline", c.size() - online, "members", c.size(), "slots", c.maxMembers())));
+                    "online", online, "offline", c.size() - online, "members", c.size(), "slots", c.maxMembers()));
+            String name = Text.fill(cfg.str("overview.name", "%center%&8[%clan%&8]"),
+                    "clan", c.name().ampersand(), "clan_plain", c.name().plain());
+            if (name.startsWith("%center%")) {
+                int widest = 0;
+                for (String l : lore) widest = Math.max(widest, width(l));
+                String body = name.substring("%center%".length());
+                name = " ".repeat(Math.max(0, (widest - width(body)) / 2 / 4)) + body;
+            }
+            return head(c.leader(), name, lore);
         }
 
         private void renderManage(Player viewer, ClanData c, UUID target, Pane pane) {
