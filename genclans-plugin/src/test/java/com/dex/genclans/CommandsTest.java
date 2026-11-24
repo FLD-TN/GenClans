@@ -295,9 +295,9 @@ class CommandsTest {
         s.clan.onCommand(s.console, s.command, "clan", new String[]{"info", "\"Beta", "Team\""});
         assertTrue(FakeServer.CONSOLE.contains(" Beta Team (mã bang hội BetaTeam)"));
         s.clan.onCommand(s.console, s.command, "clan", new String[]{"list"});
-        assertTrue(FakeServer.CONSOLE.contains(" 1. Beta Team 2/3 thành viên, 0 Danh Vọng"), FakeServer.CONSOLE.toString());
+        assertTrue(FakeServer.CONSOLE.contains(" 1. Beta Team 2/3 thành viên, 0 điểm"), FakeServer.CONSOLE.toString());
         s.clan.onCommand(s.console, s.command, "clan", new String[]{"top"});
-        assertTrue(FakeServer.CONSOLE.stream().anyMatch(m -> m.startsWith(" #1 Beta Team - 0 Danh Vọng")), FakeServer.CONSOLE.toString());
+        assertTrue(FakeServer.CONSOLE.stream().anyMatch(m -> m.startsWith(" #1 Beta Team - 0 điểm")), FakeServer.CONSOLE.toString());
         s.clan(a, "list");
         assertInstanceOf(com.dex.genclans.gui.ClanListMenu.class, a.menu);
         s.clan(a, "top");

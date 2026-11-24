@@ -304,12 +304,12 @@ class GuiTest {
                 s.points.config(), null, af, "10 phút", alpha.uuid(), s.points::clanToday);
         List<String> text = lines.sources().stream().map(m -> Text.plain(Text.parse(m.value()))).toList();
         assertEquals(List.of(
-                "- Hạ gục người chơi +10 Danh Vọng",
+                "- Hạ gục người chơi +10 điểm",
                 "   Tối đa 500 mỗi ngày cho cả bang",
                 "   (reset 0h) Hôm nay: 230/500",
                 "- Bị hạ gục không bị trừ Danh Vọng",
                 "- KOTH top 1 / 2 / 3 +50 / +30 / +15",
-                "- Thắng Clan War +100 Danh Vọng",
+                "- Thắng Clan War +100 điểm",
                 "- Hoàn thành nhiệm vụ tuỳ nhiệm vụ",
                 "- Đánh boss tuỳ boss"), text);
         assertEquals(List.of("(!) Giết cùng một người quá 3 lần", "(!) trong 10 phút sẽ không được tính!"),
