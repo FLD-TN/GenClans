@@ -59,4 +59,13 @@ public interface ClanService {
 
     /** 1-based rank of a clan by points, 0 if the clan does not exist. */
     int rank(UUID clanUuid);
+
+    /**
+     * Puts an item into the clan's Kho bang hội (GenEvents outpost rewards). <b>Main thread only.</b> Returns what
+     * did not fit: {@code null} when all of it was stored, the item itself when the vault cannot take it right now
+     * (unknown clan, vault being read, older GenClans).
+     */
+    default org.bukkit.inventory.ItemStack depositVault(UUID clanUuid, org.bukkit.inventory.ItemStack item) {
+        return item;
+    }
 }

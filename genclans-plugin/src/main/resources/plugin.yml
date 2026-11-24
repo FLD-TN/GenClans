@@ -10,7 +10,7 @@ commands:
   clan:
     description: Bang hội
     usage: /clan help
-    aliases: [clans, c]
+    aliases: [clans, c, banghoi]
   cc:
     description: Chat bang hội
     usage: /cc [tin nhắn]

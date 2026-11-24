@@ -43,6 +43,20 @@ public final class ClanServiceImpl implements ClanService {
         return clan == null ? Optional.empty() : Optional.ofNullable(clan.roleOf(player));
     }
 
+    private volatile java.util.function.BiFunction<UUID, org.bukkit.inventory.ItemStack, org.bukkit.inventory.ItemStack> vault;
+
+    /** Set by the plugin: puts items into a clan's vault ({@link #depositVault}). */
+    public void vault(java.util.function.BiFunction<UUID, org.bukkit.inventory.ItemStack, org.bukkit.inventory.ItemStack> deposit) {
+        this.vault = deposit;
+    }
+
+    @Override
+    public org.bukkit.inventory.ItemStack depositVault(UUID clanUuid, org.bukkit.inventory.ItemStack item) {
+        var v = vault;
+        if (v == null || clanUuid == null || item == null) return item;
+        return v.apply(clanUuid, item);
+    }
+
     private volatile java.util.function.BiPredicate<UUID, String> permissions;
 
     /** Set by the plugin: the clan permission check (roles.yml + Team Permissions). */

@@ -126,6 +126,43 @@ public final class ClanVault implements Listener {
         }));
     }
 
+    /**
+     * Puts an item into a clan's vault (GenEvents outpost rewards, main thread). The vault is read now when nobody has
+     * it open and stays loaded like an opened one (saved at once, dropped by {@link #saveAll} when nobody looks).
+     * Returns what did not fit; the whole item when the vault is being read for a member right now (try later).
+     */
+    public ItemStack deposit(UUID clan, ItemStack item) {
+        if (item == null || item.getType().isAir()) return null;
+        ClanData data = plugin.manager().clan(clan);
+        if (data == null || loading.contains(clan)) return item;
+        Holder h = open.get(clan);
+        if (h == null) {
+            byte[] raw;
+            try {
+                raw = plugin.database().call(c -> query(c, clan));
+            } catch (Exception ex) {
+                plugin.getLogger().severe("Could not read the vault of " + clan + ": " + ex.getMessage());
+                return item;
+            }
+            ItemStack[] items = null;
+            if (raw != null) {
+                // unreadable data: never overwrite it with a new vault
+                items = decode(clan, raw);
+                if (items == null) return item;
+            }
+            h = new Holder(clan);
+            h.inventory = Bukkit.createInventory(h, rows(clan) * 9,
+                    Text.parse(Text.legacyToMini(plugin.genSettings().vaultTitle()).replace("%clan%", data.name().mini())));
+            if (items != null) {
+                for (int i = 0; i < items.length && i < h.inventory.getSize(); i++) h.inventory.setItem(i, items[i]);
+            }
+            open.put(clan, h);
+        }
+        var left = h.inventory.addItem(item.clone()).values();
+        save(h);
+        return left.isEmpty() ? null : left.iterator().next();
+    }
+
     /** GenCore's combat tag (no vault while fighting), when GenCore is installed. */
     private boolean inCombat(Player p) {
         if (!Bukkit.getPluginManager().isPluginEnabled("GenCore")) return false;

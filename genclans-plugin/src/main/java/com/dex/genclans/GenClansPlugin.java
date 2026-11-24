@@ -224,6 +224,7 @@ public final class GenClansPlugin extends JavaPlugin {
         clanVault = new com.dex.genclans.vault.ClanVault(this);
         getServer().getPluginManager().registerEvents(clanVault, this);
         getServer().getScheduler().runTaskTimer(this, clanVault::saveAll, 1200L, 1200L);
+        service.vault(clanVault::deposit);
         command("clan", new ClanCommand(this));
         command("cc", new ClanChatCommand(this));
         command("clanadmin", adminCommand);
