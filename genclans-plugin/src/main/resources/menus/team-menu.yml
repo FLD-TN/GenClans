@@ -153,7 +153,6 @@ overview:
   # Tên / dòng lore bắt đầu bằng %center% được canh giữa theo dòng dài nhất của lore.
   name: '%center%&8[%clan%&8]'
   lore:
-    - '&#55D8FFTổng quan bang hội'
     - '&#B6B2B5&l◦&#B6B2B5 &fMã bang hội: &#B6B2B5%clan_plain%'
     - ''
     - '&#FADD5DBan lãnh đạo'
