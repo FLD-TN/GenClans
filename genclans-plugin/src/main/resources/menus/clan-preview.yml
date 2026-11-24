@@ -27,7 +27,6 @@ member-item:
   name-other: '&#FF5555%player%'
   lore:
     - '&#AAAAAAVai trò: %role%'
-    - '&#AAAAAADanh Vọng đóng góp: &#FFC94D%score%'
 
 items:
   I:

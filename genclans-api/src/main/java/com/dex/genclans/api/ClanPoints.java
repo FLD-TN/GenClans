@@ -27,6 +27,14 @@ public interface ClanPoints {
     PointResult awardClan(UUID clanUuid, String source, long amount);
 
     /**
+     * Sets a clan's points (GenPvP Danh Vọng) to {@code value}: no rules, no message, logged as {@code source}. GenEvents
+     * calls it at each payout with the Weekly Top points turned into Danh Vọng.
+     */
+    default PointResult setClan(UUID clanUuid, long value, String source) {
+        return PointResult.NO_CLAN;
+    }
+
+    /**
      * Starts a kill event (§5.4) with a profile from {@code points.yml} ({@code kill-events}). Only one event runs
      * at a time and it is not kept across restarts.
      *

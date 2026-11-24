@@ -88,6 +88,12 @@ public final class ClanPointsImpl implements ClanPoints {
     }
 
     @Override
+    public PointResult setClan(UUID clanUuid, long value, String source) {
+        if (clanUuid == null) return PointResult.NO_CLAN;
+        return run(() -> points.get().setClan(clanUuid, value, source == null ? "payout" : source, BY_API));
+    }
+
+    @Override
     public boolean startKillEvent(String profile, Duration duration) {
         KillEventControl k = killEvents;
         if (k == null || profile == null || duration == null || duration.isNegative() || duration.isZero()) return false;

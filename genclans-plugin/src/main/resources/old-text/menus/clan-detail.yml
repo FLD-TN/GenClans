@@ -60,3 +60,7 @@ sort-active-prefix: '&#55FFFF⬩ '
 sort-inactive-prefix: '&#FFFFFF⬩ '
 view-active-prefix: '&#FFD600⬩ '
 view-inactive-prefix: '&#FFFFFF⬩ '
+member-item.lore:
+  - '&#AAAAAAVai trò: %role%'
+  - '&#AAAAAADanh Vọng đóng góp: &#FFC94D%score%'
+  - '&#AAAAAAOnline lần cuối: %last_seen%'

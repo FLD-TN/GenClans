@@ -98,8 +98,8 @@ class IconTest {
     @Test
     void leaderChoosesInTheIconMenu() {
         // 1.3.0: icons are equipped in Cài đặt > Icon bang hội; the default ones are there without buying
-        s.clan(a, "settings");
-        a.click('I');
+        // GenPvP: the button left Cài đặt (no icons on the server), /clan icons still opens the menu
+        s.clan(a, "icons");
         assertEquals("Icon bang hội", FakeServer.TITLES.get(a.menu));
         a.clickSlot(slot(a, 1), ClickType.LEFT);
         assertEquals("blank_gold", rong.icon());

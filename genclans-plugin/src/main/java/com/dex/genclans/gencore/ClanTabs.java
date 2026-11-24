@@ -455,6 +455,7 @@ public final class ClanTabs {
                     "kills", Numbers.grouped(kills), "deaths", Numbers.grouped(deaths),
                     "position", s[1] <= 0 ? "-" : Numbers.grouped(s[1]), "points", Numbers.grouped(s[0]),
                     "trophies", Numbers.grouped(profileLong(c.uuid(), "trophies")),
+                    "renown", Numbers.grouped(c.points()),
                     "online", online, "offline", c.size() - online, "members", c.size(), "slots", c.maxMembers()));
             String name = Text.fill(cfg.str("overview.name", "%center%&8[%clan%&8]"),
                     "clan", c.name().ampersand(), "clan_plain", c.name().plain());

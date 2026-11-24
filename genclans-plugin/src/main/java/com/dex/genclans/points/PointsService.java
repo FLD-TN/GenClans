@@ -88,8 +88,23 @@ public final class PointsService {
 
     // ------------------------------------------------------------------ awards with the source's rules
 
+    /**
+     * GenPvP (owner 24/11/2026): Danh Vọng is no longer earned from sources (kills, events, API); it only comes from
+     * the Weekly Top points GenEvents turns into Danh Vọng at each payout ({@link #set}).
+     */
+    private boolean earning = true;
+
+    public void earning(boolean on) {
+        this.earning = on;
+    }
+
+    public boolean earning() {
+        return earning;
+    }
+
     /** Awards a source to the player's clan (contribution counted); {@code amount} overrides the source's points. */
     public PointResult award(UUID player, String sourceId, Long amount, String by, boolean silent) {
+        if (!earning) return result(Status.SOURCE_DISABLED, null);
         PointSource src = config.source(sourceId);
         if (src == null) return PointResult.UNKNOWN_SOURCE;
         if (!src.enabled()) return result(Status.SOURCE_DISABLED, null);
@@ -101,6 +116,7 @@ public final class PointsService {
 
     /** Awards a source to a whole clan (no contribution, no player cooldown / cap). */
     public PointResult awardClan(UUID clanUuid, String sourceId, Long amount, String by, boolean silent) {
+        if (!earning) return result(Status.SOURCE_DISABLED, null);
         PointSource src = config.source(sourceId);
         if (src == null) return PointResult.UNKNOWN_SOURCE;
         if (!src.enabled()) return result(Status.SOURCE_DISABLED, null);
@@ -116,6 +132,7 @@ public final class PointsService {
      * keeps the cap counts its kills like normal kills.
      */
     public PointResult awardKillEvent(UUID player, PointsConfig.KillEventProfile profile, boolean kill) {
+        if (!earning) return result(Status.SOURCE_DISABLED, null);
         ClanData clan = manager.of(player);
         if (clan == null) return PointResult.NO_CLAN;
         PointSource base = config.source("kill");
@@ -234,6 +251,12 @@ public final class PointsService {
             events.call(new ClanPointsAwardedEvent(snap, null, source, delta, clan.points()));
         }
         return new PointResult(Status.SUCCESS, delta, clan.points());
+    }
+
+    /** {@link #set} by clan id (API: GenEvents turning Weekly Top points into Danh Vọng). */
+    public PointResult setClan(UUID clanUuid, long value, String source, String by) {
+        ClanData clan = manager.clan(clanUuid);
+        return clan == null ? PointResult.NO_CLAN : set(clan, value, source, by);
     }
 
     // ------------------------------------------------------------------ RAM cleanup

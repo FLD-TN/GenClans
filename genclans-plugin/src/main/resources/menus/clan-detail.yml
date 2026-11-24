@@ -29,7 +29,6 @@ member-item:
   name: '%status_color%%player% %you_tag%'
   lore:
     - '&#AAAAAAVai trò: %role%'
-    - '&#AAAAAADanh Vọng đóng góp: &#FFC94D%score%'
     - '&#AAAAAAOnline lần cuối: %last_seen%'
   # Thêm vào lore khi người xem là Minh Chủ
   lore-leader:

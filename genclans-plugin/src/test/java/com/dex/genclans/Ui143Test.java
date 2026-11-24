@@ -50,7 +50,8 @@ class Ui143Test {
         s.clan(alice, "settings");
         assertEquals(List.of(0), MenuAccess.slots(alice.menu, 'R'), "rename");
         assertEquals(List.of(1), MenuAccess.slots(alice.menu, 'F'), "flag");
-        assertEquals(List.of(2), MenuAccess.slots(alice.menu, 'I'), "icon");
+        // GenPvP 24/11/2026: no clan icons on the server, the icon button is gone
+        assertEquals(List.of(), MenuAccess.slots(alice.menu, 'I'), "icon");
         assertEquals(List.of(5), MenuAccess.slots(alice.menu, 'V'));
         assertEquals(List.of(6), MenuAccess.slots(alice.menu, 'C'));
         assertEquals(List.of(7), MenuAccess.slots(alice.menu, 'S'));

@@ -102,12 +102,11 @@ tabs:
     name: '&#FF6C6CThành viên bang hội'
     lore:
       - ''
-      - '&fQuản lý thành viên, vai trò, đóng góp'
+      - '&fQuản lý thành viên, vai trò'
       - '&fvà ban lãnh đạo của bang hội.'
       - ''
       - '&#FF6C6CGồm có:'
       - '&#FF6C6C&l◦&#FF6C6C &fXem danh sách thành viên'
-      - '&#FF6C6C&l◦&#FF6C6C &fXem điểm đóng góp'
       - '&#FF6C6C&l◦&#FF6C6C &fMở & nâng cấp kho bang'
       - ''
       - '&8[&#7CFC9AChuột trái để xem thành viên&8]'
@@ -141,7 +140,7 @@ tabs:
       - '&#DB9BFFGồm có:'
       - '&#DB9BFF&l◦&#DB9BFF &fHoạt động gần đây'
       - '&#DB9BFF&l◦&#DB9BFF &fVào / rời & đổi vai trò'
-      - '&#DB9BFF&l◦&#DB9BFF &fĐóng góp & giải thưởng'
+      - '&#DB9BFF&l◦&#DB9BFF &fGiải thưởng bang hội'
       - ''
       - '&8[&#7CFC9AChuột trái để mở nhật ký&8]'
 
@@ -165,8 +164,8 @@ overview:
     - ''
     - '&#B4F85ABảng xếp hạng'
     - '&#B4F85A&l◦&#B4F85A &fHạng: &#E04848#%position%'
-    - '&#B4F85A&l◦&#B4F85A &fCúp: &#EFC060%trophies%'
     - '&#B4F85A&l◦&#B4F85A &fĐiểm: &#FF6EC7%points%'
+    - '&#B4F85A&l◦&#B4F85A &fDanh Vọng: &#FFC94D%renown%'
     - ''
     - '&#6BDEFFThành viên'
     - '&#6BDEFF&l◦&#6BDEFF &fOnline: &#8ED13A%online%&f/%members%'
@@ -180,7 +179,6 @@ member:
   lore:
     - ''
     - '&#53C7C6&l◦&#53C7C6 &fK/D: &#8ED13A%kills%&f/&#FF7575%deaths% &7(KDR %kd%)'
-    - '&#53C7C6&l◦&#53C7C6 &fĐiểm đóng góp: &#FF6EC7%points%'
     - '&#53C7C6&l◦&#53C7C6 &fChuỗi hạ gục: &e%streak%'
     - '&#53C7C6&l◦&#53C7C6 &fChuỗi cao nhất: &#8ED13A%highest%'
   lore-manage:
@@ -195,7 +193,6 @@ manage:
     - ''
     - '&#53C7C6&l◦&#53C7C6 &fVai trò: %role%'
     - '&#53C7C6&l◦&#53C7C6 &fKDR: %kd%'
-    - '&#53C7C6&l◦&#53C7C6 &fĐiểm đóng góp: &#FF6EC7%points%'
   promote:
     material: LIME_DYE
     name: '&#8ED13AThăng lên Phó Bang'

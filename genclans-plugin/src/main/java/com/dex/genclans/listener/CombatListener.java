@@ -153,6 +153,8 @@ public final class CombatListener implements Listener {
         if (killer == null || killer.equals(victim)) return;
         // duels (GenEvents) give no points
         if (victim.hasMetadata("genpvp-duel")) return;
+        // GenPvP: kills give no Danh Vọng (it only comes from payouts), so no kill checks / messages either
+        if (plugin.points() != null && !plugin.points().earning()) return;
         plugin.kills().handle(new KillProcessor.Kill(
                 killer.getUniqueId(), ip(killer), killer.hasPermission("genclans.antialt.bypass"),
                 victim.getUniqueId(), ip(victim), victim.hasPermission("genclans.antialt.bypass")));

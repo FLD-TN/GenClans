@@ -181,6 +181,8 @@ public final class GenClansPlugin extends JavaPlugin {
 
         points = new PointsService(manager, database, events, System::currentTimeMillis, pointsConfig,
                 new PointsAnnouncer(this));
+        // GenPvP: Danh Vọng only comes from payouts (GenEvents), never from kills / sources
+        points.earning(false);
         try {
             points.daily().load();
         } catch (SQLException ex) {

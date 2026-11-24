@@ -9,7 +9,7 @@ title: 'Cài đặt bang hội'
 rows: 3
 
 layout:
-  - 'RFI..VCSM'
+  - 'RF...VCSM'
   - '.........'
   - 'OZ..B..LD'
 
@@ -39,7 +39,6 @@ items:
     lore:
       - '&#FFFFFFCho phép thành viên đánh'
       - '&#FFFFFFvà hạ gục lẫn nhau.'
-      - '&#AAAAAA(Hạ gục nhau không tính Danh Vọng)'
       - ''
       - '%pvp_enabled%'
       - '%pvp_disabled%'
@@ -92,14 +91,14 @@ items:
     name: '&#FFC94DDanh Vọng'
     # %sources% = các nguồn Danh Vọng trong points.yml, %kill_event% = sự kiện kill đang chạy, %warnings% = cảnh báo
     lore:
-      - '&#FFFFFFDanh Vọng dùng để xếp hạng'
-      - '&#FFFFFFcác bang hội.'
+      - '&#FFFFFFDanh Vọng dùng để xếp top'
+      - '&#FFFFFFbang hội cuối mùa.'
       - ''
-      - '&#FFC94DCách kiếm Danh Vọng'
-      - '%sources%'
-      - '%kill_event%'
-      - ''
-      - '%warnings%'
+      - '&#FFC94DCách có Danh Vọng'
+      - '&#FFC94D&l◦&#FFC94D &fMỗi lần chốt payout, điểm'
+      - '&f  đổi thành Danh Vọng'
+      - '&f  (1 điểm = 1 Danh Vọng)'
+      - '&#FFC94D&l◦&#FFC94D &fKhông kiếm được cách khác'
   B:
     material: BARRIER
     name: '&#FF4127Quay lại'
