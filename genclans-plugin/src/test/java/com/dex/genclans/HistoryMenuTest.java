@@ -138,7 +138,7 @@ class HistoryMenuTest {
         s.clan(alice, "lichsu");
         loaded(alice);
         List<Integer> marks = MenuAccess.slots(alice.menu, 'U');
-        assertEquals(7, marks.size());
+        assertEquals(5, marks.size()); // 5 filters, shifted 2 slots right (owner 26/11/2026)
         assertEquals(Material.LIME_STAINED_GLASS_PANE, MenuAccess.item(alice.menu, marks.get(0)).getType());
         alice.clickSlot(MenuAccess.slots(alice.menu, 'T').get(2), ClickType.LEFT);
         loaded(alice);

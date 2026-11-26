@@ -4,14 +4,14 @@
 # P / N = trang, I = số trang, B = quay lại, . = ô trống
 
 # Không sửa dòng này (xem giải thích trong menus/clan-detail.yml)
-text-version: 5
+text-version: 6
 
 title: 'Lịch sử | %clan%'
 rows: 6
 
 layout:
-  - '.TTTTTTT.'
-  - '.UUUUUUU.'
+  - '...TTTTT.'
+  - '...UUUUU.'
   - '.XXXXXXX.'
   - '.XXXXXXX.'
   - '.XXXXXXX.'
