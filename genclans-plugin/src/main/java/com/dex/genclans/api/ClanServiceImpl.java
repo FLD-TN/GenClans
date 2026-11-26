@@ -57,6 +57,43 @@ public final class ClanServiceImpl implements ClanService {
         return v.apply(clanUuid, item);
     }
 
+    private volatile com.dex.genclans.history.ClanHistory.Recorder history = com.dex.genclans.history.ClanHistory.Recorder.NONE;
+
+    /** Set by the plugin: where reward / points entries of other plugins go. */
+    public void history(com.dex.genclans.history.ClanHistory.Recorder history) {
+        this.history = history == null ? com.dex.genclans.history.ClanHistory.Recorder.NONE : history;
+    }
+
+    @Override
+    public org.bukkit.inventory.ItemStack depositVault(UUID clanUuid, org.bukkit.inventory.ItemStack item, String source) {
+        int before = item == null ? 0 : item.getAmount();
+        org.bukkit.inventory.ItemStack template = item == null ? null : item.clone();
+        org.bukkit.inventory.ItemStack rest = depositVault(clanUuid, item);
+        int stored = before - (rest == null ? 0 : rest.getAmount());
+        if (stored > 0 && template != null) {
+            history.record(clanUuid, com.dex.genclans.history.HistoryType.VAULT_REWARD, null, "", null, stored,
+                    com.dex.genclans.item.ItemNames.mini(template) + com.dex.genclans.history.HistoryType.SEPARATOR
+                            + (source == null ? "" : source));
+        }
+        return rest;
+    }
+
+    @Override
+    public void logReward(UUID clanUuid, UUID receiver, org.bukkit.inventory.ItemStack item, String source) {
+        if (clanUuid == null || item == null || item.getAmount() <= 0) return;
+        history.record(clanUuid, com.dex.genclans.history.HistoryType.REWARD_RECEIVE, receiver, null, null,
+                item.getAmount(), com.dex.genclans.item.ItemNames.mini(item) + com.dex.genclans.history.HistoryType.SEPARATOR
+                        + (source == null ? "" : source));
+    }
+
+    @Override
+    public void logPoints(UUID clanUuid, UUID actor, long amount, String reason) {
+        if (clanUuid == null || amount == 0) return;
+        history.record(clanUuid, amount > 0 ? com.dex.genclans.history.HistoryType.POINTS_ADD
+                        : com.dex.genclans.history.HistoryType.POINTS_TAKE, actor, actor == null ? "" : null, null,
+                Math.abs(amount), reason == null ? "" : reason);
+    }
+
     private volatile java.util.function.BiPredicate<UUID, String> permissions;
 
     /** Set by the plugin: the clan permission check (roles.yml + Team Permissions). */

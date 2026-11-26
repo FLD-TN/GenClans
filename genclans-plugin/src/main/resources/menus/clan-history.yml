@@ -4,7 +4,7 @@
 # P / N = trang, I = số trang, B = quay lại, . = ô trống
 
 # Không sửa dòng này (xem giải thích trong menus/clan-detail.yml)
-text-version: 4
+text-version: 5
 
 title: 'Lịch sử | %clan%'
 rows: 6
@@ -21,7 +21,7 @@ filler:
   material: GRAY_STAINED_GLASS_PANE
   name: '&e'
 
-# Tab lọc. Nhóm: MEMBERS, MINHHUY, SHOP, VAULT, BOOST, CLAN
+# Tab lọc. Nhóm: MEMBERS, MINHHUY, SHOP, VAULT, BOOST, CLAN, POINTS (GenClans hiện: Thành viên, Bang hội, Kho, Điểm bang)
 tab-all:
   name: '&#FFFFFFTất cả'
   material: BOOK
@@ -36,7 +36,7 @@ tabs:
     name: '&#55FF55Cửa hàng'
     material: EMERALD
   VAULT:
-    name: '&#C77DFFKho'
+    name: '&#C77DFFKho bang hội'
     material: BARREL
   BOOST:
     name: '&#55FFFFBoost'
@@ -44,6 +44,9 @@ tabs:
   CLAN:
     name: '&#FFAA00Bang hội'
     material: WHITE_BANNER
+  POINTS:
+    name: '&#FF6EC7Điểm bang'
+    material: NETHER_STAR
 tab-item:
   name: '%tab%'
   lore:
@@ -100,6 +103,8 @@ none: '&#AAAAAAKhông có'
 pvp-on: '&#FF5555bật'
 pvp-off: '&#55FF55tắt'
 leader-by-staff: '&#FF55FF(do quản trị viên chuyển)'
+# Điểm bang do một người góp (lên level, hạ boss...). Không có người góp thì dòng %by_line% được bỏ đi
+points-by: '&#AAAAAANgười góp: &#FFFFFF%name%'
 
 types:
   CREATE:
@@ -183,10 +188,38 @@ types:
       - '&#AAAAAAGiá: &#C77DFF%amount% Minh Huy'
       - '&#AAAAAANgười mua: &#FFFFFF%actor%'
   VAULT_WITHDRAW:
-    name: '&#C77DFFRút khỏi kho'
+    name: '&#FF8A8ARút khỏi kho'
     lore:
-      - '&#AAAAAAVật phẩm: &#FFFFFF%detail%'
+      - '&#AAAAAAVật phẩm: &#FFFFFFx%amount% %item%'
       - '&#AAAAAANgười rút: &#FFFFFF%actor%'
+  VAULT_DEPOSIT:
+    name: '&#7CFC9ACất vào kho'
+    lore:
+      - '&#AAAAAAVật phẩm: &#FFFFFFx%amount% %item%'
+      - '&#AAAAAANgười cất: &#FFFFFF%actor%'
+  VAULT_REWARD:
+    name: '&#FFD166Kho nhận phần thưởng'
+    lore:
+      - '&#AAAAAAVật phẩm: &#FFFFFFx%amount% %item%'
+      - '&#AAAAAATừ: &#FFFFFF%source%'
+  REWARD_RECEIVE:
+    name: '&#FFD166Nhận phần thưởng'
+    lore:
+      - '&#AAAAAAVật phẩm: &#FFFFFFx%amount% %item%'
+      - '&#AAAAAATừ: &#FFFFFF%source%'
+      - '&#AAAAAANgười nhận: &#FFFFFF%actor%'
+  POINTS_ADD:
+    name: '&#FF6EC7Cộng điểm bang'
+    lore:
+      - '&#7CFC9A+%amount% điểm'
+      - '&#AAAAAALý do: &#FFFFFF%reason%'
+      - '%by_line%'
+  POINTS_TAKE:
+    name: '&#FF5555Trừ điểm bang'
+    lore:
+      - '&#FF5555-%amount% điểm'
+      - '&#AAAAAALý do: &#FFFFFF%reason%'
+      - '%by_line%'
   VAULT_USE:
     name: '&#C77DFFDùng từ kho'
     lore:

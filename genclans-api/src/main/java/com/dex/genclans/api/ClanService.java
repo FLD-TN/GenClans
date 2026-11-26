@@ -68,4 +68,23 @@ public interface ClanService {
     default org.bukkit.inventory.ItemStack depositVault(UUID clanUuid, org.bukkit.inventory.ItemStack item) {
         return item;
     }
+
+    /**
+     * {@link #depositVault(UUID, org.bukkit.inventory.ItemStack)} that also writes what was stored in the clan's history
+     * (Lịch sử > Kho). {@code source}: where it came from, legacy colours ("Cứ Điểm &amp;lLIFESPRING"). Main thread only.
+     */
+    default org.bukkit.inventory.ItemStack depositVault(UUID clanUuid, org.bukkit.inventory.ItemStack item, String source) {
+        return depositVault(clanUuid, item);
+    }
+
+    /** History: {@code receiver} (a member) got {@code item} as a reward from {@code source}. Main thread only. */
+    default void logReward(UUID clanUuid, UUID receiver, org.bukkit.inventory.ItemStack item, String source) {
+    }
+
+    /**
+     * History: clan points added (negative = removed). {@code actor} = the player who earned them ({@code null} = the
+     * clan / staff), {@code reason} in legacy colours ("Giữ Cứ Điểm &amp;lIRONWALL"). Main thread only.
+     */
+    default void logPoints(UUID clanUuid, UUID actor, long amount, String reason) {
+    }
 }

@@ -135,8 +135,9 @@ public final class ClanHistoryMenu extends LayoutMenu {
     private void drawTabs() {
         List<HistoryType.Group> tabs = new ArrayList<>();
         tabs.add(null);
-        // GenClans: no Minh Huy, shop, storage or boosts
-        tabs.addAll(List.of(HistoryType.Group.MEMBERS, HistoryType.Group.CLAN));
+        // GenClans: no Minh Huy, shop or boosts; Kho bang hội and clan points are logged (owner 26/11/2026)
+        tabs.addAll(List.of(HistoryType.Group.MEMBERS, HistoryType.Group.CLAN, HistoryType.Group.VAULT,
+                HistoryType.Group.POINTS));
         List<Integer> slots = slots('T');
         for (int i = 0; i < slots.size() && i < tabs.size(); i++) {
             HistoryType.Group g = tabs.get(i);

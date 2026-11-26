@@ -114,6 +114,14 @@ public final class HistoryFormat {
                             "old_multiplier", tenths(old),
                             "duration", Durations.format(seconds, messages)));
                 }
+                case VAULT_WITHDRAW, VAULT_DEPOSIT, VAULT_REWARD, REWARD_RECEIVE -> ph.addAll(List.of(
+                        "item", new Text.Mini(part(parts, 0)),
+                        "source", new Text.Mini(Text.legacyToMini(part(parts, 1)))));
+                case POINTS_ADD, POINTS_TAKE -> ph.addAll(List.of(
+                        "reason", new Text.Mini(Text.legacyToMini(row.detail() == null ? "" : row.detail())),
+                        // only when a player earned them (level, boss...): the line is left out otherwise
+                        "by_line", row.actor() == null ? new Text.Mini("") : new Text.Mini(Text.fill(Text.legacyToMini(
+                                text("points-by", "&#AAAAAANgười góp: &#FFFFFF%name%")), "name", row.actorName()))));
                 default -> {
                     // detail (reason, item name) and amount are enough
                 }
@@ -125,7 +133,12 @@ public final class HistoryFormat {
         List<String> lore = new ArrayList<>();
         List<String> lines = menu == null ? List.of() : menu.getStringList("types." + key + ".lore");
         if (lines.isEmpty() && menu != null) lines = menu.getStringList("types.UNKNOWN.lore");
-        for (String line : lines) lore.add(Text.fill(Text.legacyToMini(line), placeholders));
+        for (String line : lines) {
+            String filled = Text.fill(Text.legacyToMini(line), placeholders);
+            // a line holding only an empty optional placeholder (%by_line%) is left out
+            if (line.trim().equals("%by_line%") && filled.trim().isEmpty()) continue;
+            lore.add(filled);
+        }
         if (menu != null) {
             for (String line : menu.getStringList("entry-item.lore-footer")) lore.add(Text.fill(Text.legacyToMini(line), placeholders));
         }

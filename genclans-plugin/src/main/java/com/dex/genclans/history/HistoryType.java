@@ -43,8 +43,18 @@ public enum HistoryType {
     MINHHUY_RESET(Group.MINHHUY),
     /** Bought in the shop. amount = price, detail = item name. */
     SHOP_BUY(Group.SHOP),
-    /** Taken out of the storage. detail = item name. */
+    /** Taken out of the storage by actor (GenClans: one row per item per opening). amount = quantity, detail = item (MiniMessage). */
     VAULT_WITHDRAW(Group.VAULT),
+    /** GenClans: put into the storage by actor (one row per item per opening). amount = quantity, detail = item (MiniMessage). */
+    VAULT_DEPOSIT(Group.VAULT),
+    /** GenClans: a reward went into the storage (GenEvents Cứ Điểm). amount = quantity, detail = item, SEPARATOR, source (legacy). */
+    VAULT_REWARD(Group.VAULT),
+    /** GenClans: a reward went into actor's inventory (Minh Chủ, Cứ Điểm). amount = quantity, detail = item, SEPARATOR, source. */
+    REWARD_RECEIVE(Group.VAULT),
+    /** GenClans: clan points added (GenEvents). amount = points, detail = reason (legacy), actor = player who earned them. */
+    POINTS_ADD(Group.POINTS),
+    /** GenClans: clan points removed. amount = points (positive), detail = reason. */
+    POINTS_TAKE(Group.POINTS),
     /** Used from the storage (clan boost). detail = item name. */
     VAULT_USE(Group.VAULT),
     /** Given to the storage by staff. amount = quantity, detail = item name. */
@@ -75,7 +85,7 @@ public enum HistoryType {
     public static final String SEPARATOR = "\u001F";
 
     /** The filters of the history menu. */
-    public enum Group { MEMBERS, MINHHUY, SHOP, VAULT, BOOST, CLAN }
+    public enum Group { MEMBERS, MINHHUY, SHOP, VAULT, BOOST, CLAN, POINTS }
 
     private final Group group;
 

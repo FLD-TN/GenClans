@@ -119,6 +119,7 @@ public final class GenClansPlugin extends JavaPlugin {
     private InviteManager invites;
     private NoticeService notices;
     private ClanServiceImpl service;
+    private com.dex.genclans.vault.VaultLog vaultLog;
     private ChatPrompt prompts;
     private PlayerSettingsStore playerSettings;
     private ClanChat clanChat;
@@ -225,6 +226,9 @@ public final class GenClansPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(clanVault, this);
         getServer().getScheduler().runTaskTimer(this, clanVault::saveAll, 1200L, 1200L);
         service.vault(clanVault::deposit);
+        service.history(manager.history());
+        vaultLog = new com.dex.genclans.vault.VaultLog(this);
+        getServer().getPluginManager().registerEvents(vaultLog, this);
         command("clan", new ClanCommand(this));
         command("cc", new ClanChatCommand(this));
         command("clanadmin", adminCommand);
@@ -341,6 +345,8 @@ public final class GenClansPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         if (clanHome != null) clanHome.shutdown();
+        // vault log rows of players still in a vault, while the database queue still runs
+        if (vaultLog != null) vaultLog.shutdown();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) p.closeInventory();
         }
