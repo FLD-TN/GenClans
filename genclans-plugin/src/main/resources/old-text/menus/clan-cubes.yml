@@ -15,3 +15,12 @@ items.I.lore:
   - ''
   - '&#FFD166Thông tin:'
   - '&7&l◦&7 Số cube: &f%count%'
+cube-item.lore~2:
+  - '&#BFC7D5Cube của bang'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7&l◦&7 Lõi Cube tại: &e%x% %y% %z%'
+  - '&7&l◦&7 Từ: &f%min_x% %min_y% %min_z%'
+  - '&7&l◦&7 Đến: &f%max_x% %max_y% %max_z%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để dịch chuyển&8]'

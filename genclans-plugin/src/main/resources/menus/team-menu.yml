@@ -274,7 +274,7 @@ home:
 cores:
   tab: 'shop:utility+turrets'
   material: SEA_LANTERN
-  name: '&#E02A2ALõi Cube bang hội'
+  name: '&#E02A2ALõi Core bang hội'
   lore:
     - '&7/genshop'
     - ''
@@ -283,8 +283,8 @@ cores:
     - '&fđặt Generators và xây'
     - '&fcăn cứ của bạn!'
     - ''
-    - '&fHãy bảo vệ Lõi Cube'
-    - '&fvì kẻ địch phá được Lõi Cube sẽ'
+    - '&fHãy bảo vệ Lõi Core'
+    - '&fvì kẻ địch phá được Lõi Core sẽ'
     - '&fraid căn cứ, mở rương và lấy'
     - '&fGenerators của bạn.'
     - ''
@@ -538,16 +538,16 @@ permissions:
     PLACE_CORE:
       slot: 42
       material: BEACON
-      name: 'Đặt Lõi Cube'
+      name: 'Đặt Lõi Core'
       description:
-        - '&fCho &bthành viên &fđặt Lõi Cube để'
+        - '&fCho &bthành viên &fđặt Lõi Core để'
         - '&fchiếm Cube cho bang.'
     BREAK_CORE:
       slot: 43
       material: TNT
-      name: 'Phá Lõi Cube'
+      name: 'Phá Lõi Core'
       description:
-        - '&fCho &bthành viên &fphá Lõi Cube để'
+        - '&fCho &bthành viên &fphá Lõi Core để'
         - '&fbỏ chiếm Cube của bang.'
 
 # Menu của một quyền (Pika: 4 hàng, tiêu đề = tên quyền). Mỗi role: head (ô head) + thuốc nhuộm (ô toggle).
