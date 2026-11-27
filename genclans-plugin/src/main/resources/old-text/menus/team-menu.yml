@@ -784,8 +784,8 @@ overview.lore~7:
   - '&#6BDEFF&l◦&#6BDEFF &fOnline: &#8ED13A%online%&f/%members%'
   - '&#6BDEFF&l◦&#6BDEFF &fOffline: &#FF7575%offline%'
   - '&#6BDEFF&l◦&#6BDEFF &fSức chứa: %members%/%slots%'
-cores.name~3: '&#E02A2ALõi Cube bang hội'
-cores.lore~5:
+cores.name~4: '&#E02A2ALõi Core bang hội'
+cores.lore~6:
   - '&7/genshop'
   - ''
   - '&fChiếm 1 Cube (16x16x16)'
@@ -793,17 +793,17 @@ cores.lore~5:
   - '&fđặt Generators và xây'
   - '&fcăn cứ của bạn!'
   - ''
-  - '&fHãy bảo vệ Lõi Cube'
-  - '&fvì kẻ địch phá được Lõi Cube sẽ'
+  - '&fHãy bảo vệ Lõi Core'
+  - '&fvì kẻ địch phá được Lõi Core sẽ'
   - '&fraid căn cứ, mở rương và lấy'
   - '&fGenerators của bạn.'
   - ''
   - '&8[&#7CFC9AChuột trái để mở shop&8]'
-permissions.list.PLACE_CORE.name~2: 'Đặt Lõi Cube'
-permissions.list.PLACE_CORE.description~2:
-  - '&fCho &bthành viên &fđặt Lõi Cube để'
+permissions.list.PLACE_CORE.name~3: 'Đặt Lõi Core'
+permissions.list.PLACE_CORE.description~3:
+  - '&fCho &bthành viên &fđặt Lõi Core để'
   - '&fchiếm Cube cho bang.'
-permissions.list.BREAK_CORE.name~2: 'Phá Lõi Cube'
-permissions.list.BREAK_CORE.description~2:
-  - '&fCho &bthành viên &fphá Lõi Cube để'
+permissions.list.BREAK_CORE.name~3: 'Phá Lõi Core'
+permissions.list.BREAK_CORE.description~3:
+  - '&fCho &bthành viên &fphá Lõi Core để'
   - '&fbỏ chiếm Cube của bang.'
