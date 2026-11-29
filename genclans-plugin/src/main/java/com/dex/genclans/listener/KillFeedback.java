@@ -49,10 +49,9 @@ public final class KillFeedback implements KillProcessor.Feedback, AutoCloseable
         Player p = Bukkit.getPlayer(killer);
         if (p == null) return;
         String key = switch (verdict) {
-            // owner 29/11/2026: never tell the killer about the IP / network checks (players would learn how
+            // owner 29/11/2026: never tell the killer about the IP / network / pair-limit checks (players would learn how
             // to get around them); staff still get anti-alt-case1/2 and antialt.log keeps every block
-            case SAME_IP, NETWORK -> null;
-            case PAIR_LIMIT -> "kill-blocked-pair";
+            case SAME_IP, NETWORK, PAIR_LIMIT -> null;
             case ALLOW -> null;
         };
         if (key == null) return;
