@@ -96,6 +96,9 @@ backup:
 # ---------------------------------------------------------------- GenPvP
 # Liên minh giữa các bang hội
 ally:
+  # Tạm đóng liên minh (chủ server 30/11/2026): false = không có lệnh /clan ally, nút / menu đồng minh, chat đồng minh;
+  # liên minh đã có không còn tác dụng (vẫn lưu, bật lại true là có lại)
+  enabled: false
   # Số đồng minh tối đa của 1 bang
   max: 5
   # Lời mời liên minh hết hạn sau (giây)

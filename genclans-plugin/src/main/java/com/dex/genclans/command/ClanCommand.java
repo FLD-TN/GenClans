@@ -165,6 +165,10 @@ public final class ClanCommand implements TabExecutor {
      * {@code /clan ally chan} switches the alliance chat mode on / off.
      */
     private void ally(Player p, String[] args) {
+        if (!com.dex.genclans.config.GenSettings.alliesOpen()) {
+            plugin.messages().send(p, "ally-disabled");
+            return;
+        }
         if (plugin.manager().of(p.getUniqueId()) == null) {
             actions().fail(p, Outcome.NOT_IN_CLAN);
             return;
@@ -237,7 +241,12 @@ public final class ClanCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1) return KeyArgs.filter(SUBCOMMANDS, args[0]);
+        if (args.length == 1) {
+            if (com.dex.genclans.config.GenSettings.alliesOpen()) return KeyArgs.filter(SUBCOMMANDS, args[0]);
+            List<String> subs = new ArrayList<>(SUBCOMMANDS);
+            subs.remove("ally");
+            return KeyArgs.filter(subs, args[0]);
+        }
         String sub = args[0].toLowerCase(Locale.ROOT);
         Player p = sender instanceof Player pl ? pl : null;
         ClanData clan = p == null ? null : plugin.manager().of(p.getUniqueId());
@@ -282,6 +291,7 @@ public final class ClanCommand implements TabExecutor {
                     yield KeyArgs.filter(all, args[1]);
                 }
                 case "ally", "lienminh" -> {
+                    if (!com.dex.genclans.config.GenSettings.alliesOpen()) yield List.of();
                     List<String> all = new ArrayList<>(ALLY_ACTIONS);
                     for (String k : KeyArgs.keys(plugin)) if (clan == null || !k.equalsIgnoreCase(clan.key())) all.add(k);
                     yield KeyArgs.filter(all, args[1]);
@@ -289,7 +299,8 @@ public final class ClanCommand implements TabExecutor {
                 default -> List.of();
             };
         }
-        if (args.length == 3 && (sub.equals("ally") || sub.equals("lienminh")) && clan != null) {
+        if (args.length == 3 && (sub.equals("ally") || sub.equals("lienminh")) && clan != null
+                && com.dex.genclans.config.GenSettings.alliesOpen()) {
             List<String> keys = new ArrayList<>();
             String action = args[1].toLowerCase(Locale.ROOT);
             java.util.Collection<java.util.UUID> ids = action.equals("remove") ? clan.allies()

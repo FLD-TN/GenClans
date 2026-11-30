@@ -180,6 +180,10 @@ public final class Messages {
     /** Sends each line of a list key without prefix. */
     public void sendList(CommandSender to, String key, Object... placeholders) {
         if (to == null) return;
-        for (String line : list(key)) to.sendMessage(render(line, placeholders));
+        for (String line : list(key)) {
+            // alliances closed (ally.enabled: false): no /clan ally lines in the help
+            if (!com.dex.genclans.config.GenSettings.alliesOpen() && line.contains("/clan ally")) continue;
+            to.sendMessage(render(line, placeholders));
+        }
     }
 }

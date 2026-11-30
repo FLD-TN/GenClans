@@ -1937,6 +1937,15 @@ ally-ended:
     enabled: false
     text: ''
 
+# Liên minh đang tạm đóng (config.yml ally.enabled: false)
+ally-disabled:
+  chat:
+    enabled: true
+    text: '&#FF6B6BTính năng đồng minh đang tạm đóng'
+  actionbar:
+    enabled: false
+    text: ''
+
 ally-chat-none:
   chat:
     enabled: true

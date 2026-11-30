@@ -107,10 +107,16 @@ public final class ClanTabs {
         plugin.clanVault().rowsResolver(t::vaultRows);
         t.loadPermissions();
         plugin.manager().permissionOverride(t::override);
+        // GenTutorial: no "open the menu" hint while the player types a clan name / invite in chat
+        t.promptCheck = u -> plugin.prompts().isOpen(u);
+        GenMenuApi.addChatPrompt(t.promptCheck);
         return t;
     }
 
+    private java.util.function.Predicate<java.util.UUID> promptCheck;
+
     public void unregister() {
+        if (promptCheck != null) GenMenuApi.removeChatPrompt(promptCheck);
         for (String id : IDS) GenMenuApi.unregisterTab(id);
         plugin.clanVault().rowsResolver(null);
         plugin.manager().permissionOverride(null);
@@ -403,7 +409,7 @@ public final class ClanTabs {
                 else if (click == ClickType.LEFT) closed(viewer, () -> plugin.clanVault().open(viewer));
             });
             // Đồng minh (owner 23/11/2026): everyone opens the ally menu, MANAGE_ALLIES manages it
-            if (lay("members").slot('A') >= 0) {
+            if (lay("members").slot('A') >= 0 && com.dex.genclans.config.GenSettings.alliesOpen()) {
                 pane.slot(at("members", 'A'), ClanTabs.this.icon("ally", Material.BLUE_BANNER,
                         "count", c.allies().size(), "max", plugin.genSettings().allyMax(),
                         "requests", plugin.allies().incoming(c.uuid()).size()), click -> {
@@ -626,6 +632,8 @@ public final class ClanTabs {
                 RolePermission perm = RolePermission.parse(key).orElse(null);
                 String path = "permissions.list." + key;
                 if (perm == null || cfg.integer(path + ".page", 1) - 1 != page) continue;
+                // alliances closed: no "Quản lý đồng minh" permission to set
+                if (perm == RolePermission.MANAGE_ALLIES && !com.dex.genclans.config.GenSettings.alliesOpen()) continue;
                 List<String> lore = new ArrayList<>(cfg.list("permissions.item.lore-top"));
                 lore.addAll(cfg.list(path + ".description"));
                 lore.addAll(cfg.list("permissions.item.lore-bottom"));

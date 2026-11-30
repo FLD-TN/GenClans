@@ -36,6 +36,8 @@ class AllyTest {
 
     @BeforeEach
     void setUp() {
+        // alliances are closed by default (ally.enabled: false, 30/11/2026): these tests open them
+        com.dex.genclans.config.GenSettings.forceAlliesOpen(true);
         s = new FakeServer(dir);
         alice = s.join("Alice");
         bob = s.join("Bob");
@@ -47,6 +49,7 @@ class AllyTest {
     @AfterEach
     void tearDown() {
         s.close();
+        com.dex.genclans.config.GenSettings.forceAlliesOpen(null);
     }
 
     private ClanData create(FakePlayer p, String name) {
@@ -73,6 +76,20 @@ class AllyTest {
         assertTrue(s.plugin.service().isFriendly(alice.id, bob.id));
         assertEquals(2, FakeServer.EVENTS.stream().filter(e -> e instanceof ClanAllyChangeEvent a && a.formed()).count());
         assertEquals(1, s.db.historyPage(alpha.uuid(), List.of(HistoryType.ALLY_ADD.key()), 0, 5).join().total());
+    }
+
+    @Test
+    void closedAlliances() {
+        s.clan(alice, "ally", "Beta");
+        s.clan(bob, "ally", "accept");
+        assertTrue(s.plugin.service().isAlly(alpha.uuid(), beta.uuid()));
+        com.dex.genclans.config.GenSettings.forceAlliesOpen(false);
+        // formed alliances count for nothing, the command is closed
+        assertFalse(s.plugin.service().isAlly(alpha.uuid(), beta.uuid()));
+        assertEquals(ClanRelation.NONE, s.plugin.service().relation(alice.id, bob.id));
+        s.clan(alice, "ally", "remove", "Beta");
+        assertTrue(alice.got("đang tạm đóng"), alice.messages.toString());
+        assertTrue(alpha.allies().contains(beta.uuid()));
     }
 
     @Test

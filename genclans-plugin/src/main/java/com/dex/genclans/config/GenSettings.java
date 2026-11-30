@@ -24,7 +24,27 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
                           String allyChatFormat, Map<Integer, Double> slotPrices, int vaultRows,
                           String vaultTitle, int homeWarmup, int homeCooldown, boolean homeOwnCube) {
 
+    /**
+     * {@code ally.enabled} (owner 30/11/2026: alliances closed for now): false = no ally commands, menus, chat or
+     * messages, and alliances already formed count for nothing (kept in the database for when they open again).
+     * Static so the API and listeners read it without the settings object.
+     */
+    private static volatile boolean alliesOpen = false;
+
+    /** Tests: forces alliances open / closed whatever config.yml says ({@code null} = config.yml). */
+    private static volatile Boolean forcedOpen;
+
+    public static boolean alliesOpen() {
+        Boolean f = forcedOpen;
+        return f != null ? f : alliesOpen;
+    }
+
+    public static void forceAlliesOpen(Boolean open) {
+        forcedOpen = open;
+    }
+
     public static GenSettings from(YamlConfiguration y) {
+        alliesOpen = YamlFiles.bool(y, "ally.enabled", false);
         int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
         int request = (int) Math.max(10, YamlFiles.integer(y, "ally.request-seconds", 300));
         boolean pvp = YamlFiles.bool(y, "ally.pvp", false);

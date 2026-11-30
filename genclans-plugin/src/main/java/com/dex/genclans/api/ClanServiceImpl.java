@@ -137,6 +137,7 @@ public final class ClanServiceImpl implements ClanService {
 
     /** Both players are in clans that are allies. */
     private boolean alliedPlayers(UUID a, UUID b) {
+        if (!com.dex.genclans.config.GenSettings.alliesOpen()) return false;
         ClanSnapshot ca = index.of(a);
         ClanSnapshot cb = index.of(b);
         return ca != null && cb != null && ca.allies().contains(cb.uuid());
@@ -145,6 +146,7 @@ public final class ClanServiceImpl implements ClanService {
     @Override
     public boolean isAlly(UUID clanA, UUID clanB) {
         if (clanA == null || clanB == null || clanA.equals(clanB)) return false;
+        if (!com.dex.genclans.config.GenSettings.alliesOpen()) return false;
         ClanSnapshot a = index.get(clanA);
         return a != null && a.allies().contains(clanB);
     }
