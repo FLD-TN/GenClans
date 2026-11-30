@@ -186,7 +186,7 @@ public final class ClanHome {
         pending.clear();
     }
 
-    static String encode(Location l) {
+    public static String encode(Location l) {
         return l.getWorld().getName() + ";" + fmt(l.getX()) + ";" + fmt(l.getY()) + ";" + fmt(l.getZ()) + ";"
                 + fmt(l.getYaw()) + ";" + fmt(l.getPitch());
     }
@@ -196,7 +196,7 @@ public final class ClanHome {
     }
 
     /** The stored home, {@code null} when none or its world is not loaded. */
-    static Location decode(String s) {
+    public static Location decode(String s) {
         if (s == null || s.isBlank()) return null;
         String[] a = s.split(";");
         if (a.length < 4) return null;

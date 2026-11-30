@@ -282,6 +282,8 @@ public final class GenClansPlugin extends JavaPlugin {
         try {
             clanTabs = com.dex.genclans.gencore.ClanTabs.register(this);
             getLogger().info("Hooked into GenCore: clan tabs added to the main menu");
+            // a clan with a Lõi Cube and no usable home gets one at its core (owner 30/11/2026)
+            getServer().getScheduler().runTaskTimer(this, () -> com.dex.genclans.gencore.AutoHome.check(this), 100L, 100L);
         } catch (Throwable t) {
             getLogger().log(Level.WARNING, "Could not add the clan tabs to GenCore's menu", t);
         }

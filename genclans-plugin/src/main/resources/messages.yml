@@ -2046,6 +2046,15 @@ ally-hit-blocked:
     text: '&#FF6B6B&f%player% &#FF6B6Blà đồng minh, không đánh được'
 
 # ---------------------------------------------------------------- home bang hội (/clan sethome, /clan home)
+# Home tự đặt khi bang có Lõi Cube mà chưa có home. %x% %y% %z%
+home-auto-set:
+  chat:
+    enabled: true
+    text: '&#7CFC9AĐã tự đặt home bang tại Lõi Cube &f%x% %y% %z%&#7CFC9A. Lạc đường thì gõ &e/clan home &#7CFC9Ađể về căn cứ'
+  actionbar:
+    enabled: false
+    text: ''
+
 home-set:
   chat:
     enabled: true
