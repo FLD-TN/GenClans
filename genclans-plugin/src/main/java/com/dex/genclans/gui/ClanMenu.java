@@ -72,7 +72,7 @@ public final class ClanMenu extends PagedMenu {
         placeStatic('L', click -> plugin.guis().openList(viewer));
         place('I', infoItem(snap), null);
         placeStatic('A', click -> plugin.guis().openSettings(viewer));
-        placeStatic('K', click -> plugin.clanVault().open(viewer));
+        if (com.dex.genclans.config.GenSettings.vaultOpen()) placeStatic('K', click -> plugin.clanVault().open(viewer));
         if (com.dex.genclans.config.GenSettings.alliesOpen()) {
             placeStatic('Y', click -> new AllyMenu(plugin, viewer).open(),
                     "count", clan.allies().size(), "max", plugin.genSettings().allyMax());

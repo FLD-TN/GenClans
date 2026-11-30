@@ -183,6 +183,7 @@ public final class Messages {
         for (String line : list(key)) {
             // alliances closed (ally.enabled: false): no /clan ally lines in the help
             if (!com.dex.genclans.config.GenSettings.alliesOpen() && line.contains("/clan ally")) continue;
+            if (!com.dex.genclans.config.GenSettings.vaultOpen() && line.contains("/clan kho")) continue;
             to.sendMessage(render(line, placeholders));
         }
     }

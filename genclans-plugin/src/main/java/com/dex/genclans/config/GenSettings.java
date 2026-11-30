@@ -31,6 +31,13 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
      */
     private static volatile boolean alliesOpen = false;
 
+    /** {@code vault.enabled} (owner 01/12/2026: clan vault closed): false = no /clan kho, no vault button. */
+    private static volatile boolean vaultOpen = false;
+
+    public static boolean vaultOpen() {
+        return vaultOpen;
+    }
+
     /** Tests: forces alliances open / closed whatever config.yml says ({@code null} = config.yml). */
     private static volatile Boolean forcedOpen;
 
@@ -45,6 +52,7 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
 
     public static GenSettings from(YamlConfiguration y) {
         alliesOpen = YamlFiles.bool(y, "ally.enabled", false);
+        vaultOpen = YamlFiles.bool(y, "vault.enabled", false);
         int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
         int request = (int) Math.max(10, YamlFiles.integer(y, "ally.request-seconds", 300));
         boolean pvp = YamlFiles.bool(y, "ally.pvp", false);

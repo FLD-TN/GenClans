@@ -7,13 +7,14 @@ group: team
 # Vị trí trong các tab Team (7 chữ / hàng, 5 hàng = vùng nội dung menu tổng)
 layouts:
   # O tổng quan, M thành viên, V kho clan, A đồng minh, C lõi, B home, S shield
+  # (01/12/2026: kho và đồng minh tạm đóng, 3 nút ở ô 39 / 41 / 43)
   members:
     layout:
       - '...O...'
       - '.......'
       - '.MMMMM.'
       - '.......'
-      - '.VACBS.'
+      - '.C.B.S.'
   # Quản lý 1 thành viên: H đầu, P lên chức, D xuống chức, T nhường chủ, K đuổi
   manage:
     layout:

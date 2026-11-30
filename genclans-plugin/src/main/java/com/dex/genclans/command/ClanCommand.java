@@ -242,9 +242,9 @@ public final class ClanCommand implements TabExecutor {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            if (com.dex.genclans.config.GenSettings.alliesOpen()) return KeyArgs.filter(SUBCOMMANDS, args[0]);
             List<String> subs = new ArrayList<>(SUBCOMMANDS);
-            subs.remove("ally");
+            if (!com.dex.genclans.config.GenSettings.alliesOpen()) subs.remove("ally");
+            if (!com.dex.genclans.config.GenSettings.vaultOpen()) subs.remove("kho");
             return KeyArgs.filter(subs, args[0]);
         }
         String sub = args[0].toLowerCase(Locale.ROOT);

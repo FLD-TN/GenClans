@@ -117,6 +117,9 @@ member-slots:
 
 # Kho chung của clan (/clan kho): số hàng (1-6) và tiêu đề (%clan% = tên clan)
 vault:
+  # Tạm đóng kho bang hội (chủ server 01/12/2026): false = không có /clan kho, nút kho, quyền kho. Quà Cứ Điểm không
+  # vào kho mà đưa Chủ Bang (túi đầy thì giữ lại, trả sau)
+  enabled: false
   rows: 6
   title: 'Kho bang | %clan%'
 

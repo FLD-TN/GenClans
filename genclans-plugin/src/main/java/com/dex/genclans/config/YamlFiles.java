@@ -40,13 +40,16 @@ public final class YamlFiles {
         if (old == null) return;
         YamlConfiguration o = readBundled(old, "old-text", logger);
         for (String k : o.getKeys(true)) {
-            if (o.isConfigurationSection(k) || !yaml.isSet(k)) continue;
-            Object now = yaml.get(k);
+            if (o.isConfigurationSection(k)) continue;
+            // "path~2", "path~3": more old texts of one path (it changed again after a release)
+            String path = k.replaceFirst("~\\d+$", "");
+            if (!yaml.isSet(path)) continue;
+            Object now = yaml.get(path);
             Object was = o.get(k);
             boolean same = now instanceof java.util.List<?> l && was instanceof java.util.List<?> w
                     ? l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList())
                     : String.valueOf(now).equals(String.valueOf(was));
-            if (same) yaml.set(k, null);
+            if (same) yaml.set(path, null);
         }
     }
 

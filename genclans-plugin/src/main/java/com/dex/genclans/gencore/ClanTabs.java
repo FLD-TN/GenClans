@@ -403,6 +403,7 @@ public final class ClanTabs {
                 return;
             }
             int rows = vaultRows(c.uuid());
+            if (com.dex.genclans.config.GenSettings.vaultOpen() && lay("members").slot('V') >= 0)
             pane.slot(at("members", 'V'), ClanTabs.this.icon("vault", Material.CHEST, "rows", rows, "max", maxRows(),
                     "price", Numbers.grouped(cfg.longValue("vault.row-price-xu", 250))), click -> {
                 if (click == ClickType.RIGHT) askRow(viewer, c, pane);
@@ -634,6 +635,7 @@ public final class ClanTabs {
                 if (perm == null || cfg.integer(path + ".page", 1) - 1 != page) continue;
                 // alliances closed: no "Quản lý đồng minh" permission to set
                 if (perm == RolePermission.MANAGE_ALLIES && !com.dex.genclans.config.GenSettings.alliesOpen()) continue;
+                if (perm == RolePermission.USE_VAULT && !com.dex.genclans.config.GenSettings.vaultOpen()) continue;
                 List<String> lore = new ArrayList<>(cfg.list("permissions.item.lore-top"));
                 lore.addAll(cfg.list(path + ".description"));
                 lore.addAll(cfg.list("permissions.item.lore-bottom"));

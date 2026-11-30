@@ -85,6 +85,10 @@ public final class ClanVault implements Listener {
 
     /** Opens the clan's vault for a member. */
     public void open(Player p) {
+        if (!com.dex.genclans.config.GenSettings.vaultOpen()) {
+            plugin.messages().send(p, "vault-disabled");
+            return;
+        }
         ClanData clan = plugin.manager().of(p.getUniqueId());
         if (clan == null) {
             plugin.messages().send(p, "error-not-in-clan");
@@ -133,6 +137,8 @@ public final class ClanVault implements Listener {
      */
     public ItemStack deposit(UUID clan, ItemStack item) {
         if (item == null || item.getType().isAir()) return null;
+        // vault closed: nothing goes in (GenEvents keeps the rest owed and gives it to the leader later)
+        if (!com.dex.genclans.config.GenSettings.vaultOpen()) return item;
         ClanData data = plugin.manager().clan(clan);
         if (data == null || loading.contains(clan)) return item;
         Holder h = open.get(clan);
