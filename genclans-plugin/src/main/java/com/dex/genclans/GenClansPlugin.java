@@ -282,6 +282,12 @@ public final class GenClansPlugin extends JavaPlugin {
         try {
             clanTabs = com.dex.genclans.gencore.ClanTabs.register(this);
             getLogger().info("Hooked into GenCore: clan tabs added to the main menu");
+            try {
+                // owner 01/12/2026: clan homes go with the old map
+                getServer().getPluginManager().registerEvents(new com.dex.genclans.gencore.MapResetHomes(this), this);
+            } catch (NoClassDefFoundError older) {
+                getLogger().warning("GenCore is older than MapResetEvent: clan homes are not cleared on a map reset");
+            }
         } catch (Throwable t) {
             getLogger().log(Level.WARNING, "Could not add the clan tabs to GenCore's menu", t);
         }
