@@ -123,9 +123,7 @@ vault:
   rows: 6
   title: 'Kho bang | %clan%'
 
-# Home bang hội: Minh Chủ / Phó Bang đặt bằng /clan sethome (xoá: /clan delhome), cả bang dịch chuyển bằng /clan home.
-# Có GenCore: bang có Lõi Cube mà chưa có home (hoặc home cũ không còn trong cube của bang) thì home tự đặt ở chỗ
-# thoáng nhất trong cube của lõi đầu tiên (30/11/2026)
+# Home bang hội: Minh Chủ / Phó Bang đặt bằng /clan sethome (xoá: /clan delhome), cả bang dịch chuyển bằng /clan home
 home:
   # Đứng yên bấy nhiêu giây mới dịch chuyển (di chuyển hoặc bị đánh là huỷ). 0 = dịch chuyển ngay
   warmup-seconds: 3
