@@ -198,8 +198,17 @@ public final class GenActions {
 
     // ------------------------------------------------------------------ member slots
 
-    /** {@code /clan nangcap}: the Minh Chủ buys one more member slot with Vault money. */
+    /** {@code /clan nangcap}: the Minh Chủ buys one more member slot with Vault money (asks first). */
     public void upgradeSlots(Player p) {
+        upgradeSlots(p, true);
+    }
+
+    /**
+     * @param ask false when the caller already showed its own confirm menu (the clan menu upgrades tab).
+     *            A second confirm opened from inside a confirm's action is closed right away by that confirm,
+     *            so nothing happened (owner bug 01/12/2026).
+     */
+    public void upgradeSlots(Player p, boolean ask) {
         ClanData clan = plugin.manager().of(p.getUniqueId());
         if (clan == null) {
             send(p, "error-not-in-clan");
@@ -223,22 +232,28 @@ public final class GenActions {
             return;
         }
         String priceText = Numbers.grouped((long) price);
+        Runnable buy = () -> {
+            ClanData again = plugin.manager().of(p.getUniqueId());
+            if (again == null || !again.uuid().equals(clan.uuid()) || again.maxMembers() != current
+                    || !again.leader().equals(p.getUniqueId())) {
+                send(p, "slots-changed");
+                return;
+            }
+            if (!eco.withdraw(p, price)) {
+                send(p, "slots-not-enough-money", "price", priceText,
+                        "balance", Numbers.grouped((long) eco.balance(p)));
+                plugin.sounds().play(p, "error");
+                return;
+            }
+            plugin.manager().setSlots(again, current + 1, p.getUniqueId());
+            toClan(again, "slots-upgraded", "player", p.getName(), "slots", current + 1, "price", priceText);
+        };
+        if (!ask) {
+            buy.run();
+            return;
+        }
         new ConfirmMenu.Request(plugin, p, "member-upgrade")
                 .placeholders("old", current, "new", current + 1, "price", priceText)
-                .open(() -> {
-                    ClanData again = plugin.manager().of(p.getUniqueId());
-                    if (again != clan || clan.maxMembers() != current || !clan.leader().equals(p.getUniqueId())) {
-                        send(p, "slots-changed");
-                        return;
-                    }
-                    if (!eco.withdraw(p, price)) {
-                        send(p, "slots-not-enough-money", "price", priceText,
-                                "balance", Numbers.grouped((long) eco.balance(p)));
-                        plugin.sounds().play(p, "error");
-                        return;
-                    }
-                    plugin.manager().setSlots(clan, current + 1, p.getUniqueId());
-                    toClan(clan, "slots-upgraded", "player", p.getName(), "slots", current + 1, "price", priceText);
-                });
+                .open(buy);
     }
 }

@@ -621,7 +621,7 @@ public final class ClanTabs {
                 }
                 pane.confirm("buy", cfg.str("slots.confirm-item", "&#FFCC4D+1 chỗ thành viên"), Numbers.money(price),
                         () -> {
-                            plugin.genActions().upgradeSlots(viewer);
+                            plugin.genActions().upgradeSlots(viewer, false);
                             pane.redraw();
                         });
             });
