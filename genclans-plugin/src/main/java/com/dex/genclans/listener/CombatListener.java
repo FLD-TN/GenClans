@@ -66,9 +66,17 @@ public final class CombatListener implements Listener {
         return attacker(event.getDamager());
     }
 
+    private static boolean sameDuel(Player a, Player b) {
+        if (!a.hasMetadata("genpvp-duel") || !b.hasMetadata("genpvp-duel")) return false;
+        String x = a.getMetadata("genpvp-duel").get(0).asString();
+        return !x.isEmpty() && x.equals(b.getMetadata("genpvp-duel").get(0).asString());
+    }
+
     /** The clan of {@code attacker} when it protects {@code victim} from them (same clan, PvP off), else null. */
     private ClanData protecting(Player attacker, Player victim) {
         if (attacker.equals(victim)) return null;
+        // owner 06/12/2026: clan mates / allies may duel each other (GenDuel metadata = match id)
+        if (sameDuel(attacker, victim)) return null;
         ClanData clan = plugin.manager().of(attacker.getUniqueId());
         if (clan == null) return null;
         if (clan.isMember(victim.getUniqueId())) return clan.friendlyFire() ? null : clan;
@@ -151,7 +159,7 @@ public final class CombatListener implements Listener {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim)) return;
-        // duels (GenEvents) give no points
+        // duels (GenDuel fakes the death, this is only a fallback) give no points
         if (victim.hasMetadata("genpvp-duel")) return;
         // GenPvP: kills give no Danh Vọng (it only comes from payouts), so no kill checks / messages either
         if (plugin.points() != null && !plugin.points().earning()) return;
