@@ -85,6 +85,7 @@ help~2:
 ally-error-no-permission:
   chat:
     text: '&#FF6B6BChỉ Minh Chủ và Phó Bang quản lý liên minh'
+    text~2: '&#FF6B6BBạn chưa được bang cho quyền quản lý đồng minh'
 help~3:
   - '&#FFC700&lBang Hội &7- Danh sách lệnh'
   - '&e/clan &7- Mở menu bang hội'
@@ -137,3 +138,27 @@ kill-blocked-same-ip.chat.text~2: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555k
 kill-blocked-network.chat.text~2: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính Tổng điểm mùa: bạn vừa hạ một tài khoản khác cùng mạng với người này.'
 kill-blocked-pair.chat.text~2: '&#FF5555Hạ gục &#FFAA00%victim% &#FF5555không được tính Tổng điểm mùa: bạn đã hạ người này &#FFFFFF%max% &#FF5555lần trong &#FFFFFF%window%&#FF5555.'
 kill-blocked-clan-cap.chat.text~2: '&#FF5555Hạ gục không được tính Tổng điểm mùa: bang hội đã đạt tối đa &#FFFFFF%cap% &#FF5555Danh Vọng từ hạ gục hôm nay.'
+error-not-in-clan:
+  chat:
+    text: '&#FF5555Bạn chưa có bang hội.'
+error-already-in-clan:
+  chat:
+    text: '&#FF5555Bạn đã ở trong một bang hội.'
+error-target-not-member:
+  chat:
+    text: '&#FFAA00%player% &#FF5555không phải thành viên bang hội của bạn.'
+error-no-permission:
+  chat:
+    text: '&#FF5555Vai trò của bạn không có quyền làm việc này.'
+error-clan-full:
+  chat:
+    text: '&#FF5555Bang hội đã đủ &e%max% &#FF5555thành viên.'
+error-no-invite:
+  chat:
+    text: '&#FF5555Bạn không có lời mời nào từ bang hội này.'
+error-unknown-clan:
+  chat:
+    text: '&#FF5555Bang hội không còn tồn tại.'
+ally-error-unknown-clan:
+  chat:
+    text: '&#FF6B6BKhông tìm thấy bang hội này &7(dùng mã bang, xem trong /clan list)'
