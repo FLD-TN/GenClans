@@ -162,3 +162,8 @@ error-unknown-clan:
 ally-error-unknown-clan:
   chat:
     text: '&#FF6B6BKhông tìm thấy bang hội này &7(dùng mã bang, xem trong /clan list)'
+unknown-command.chat.text: '&#FF5555Lệnh không tồn tại. Gõ &e/clan help &#FF5555để xem danh sách lệnh.'
+error-leader-cannot-leave.chat.text: '&#FF5555Minh Chủ không thể rời bang. Hãy chuyển Minh Chủ (&e/clan transfer&#FF5555) hoặc giải tán (&e/clan disband&#FF5555).'
+friendly-fire-blocked.chat.text: '<click:run_command:/clan settings><hover:show_text:"Mở cài đặt bang hội">&#FF5555Bạn không thể tấn công thành viên cùng bang hội! &7PvP trong bang đang tắt, bật trong &eCài đặt bang hội &7(/clan settings).</hover></click>'
+home-none.chat.text~2: '&#FF6B6BBang chưa có home, người có quyền đặt home dùng &e/clan sethome'
+home-invalid.chat.text~2: '&#FF6B6BHome bang không còn nằm trong Cube của bang, hãy đặt lại bằng &e/clan sethome'

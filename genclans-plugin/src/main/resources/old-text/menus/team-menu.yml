@@ -808,3 +808,4 @@ permissions.list.BREAK_CORE.description~3:
   - '&fCho &bthành viên &fphá Lõi Core để'
   - '&fbỏ chiếm Cube của bang.'
 layouts.members.layout~2: ['...O...', '.......', '.MMMMM.', '.......', '.VACBS.']
+slots.poor-message: '&#FF6B6B✘ Bạn không đủ tiền để mua thêm slot'

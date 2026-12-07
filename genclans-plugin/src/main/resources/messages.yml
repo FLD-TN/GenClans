@@ -33,7 +33,7 @@ player-only:
 unknown-command:
   chat:
     enabled: true
-    text: '&#FF5555Lệnh không tồn tại. Gõ &e/clan help &#FF5555để xem danh sách lệnh.'
+    text: '&#FF5555Lệnh không tồn tại. Gõ &e/banghoi help &#FF5555để xem danh sách lệnh.'
   actionbar:
     enabled: false
     text: ''
@@ -210,7 +210,7 @@ error-self:
 error-leader-cannot-leave:
   chat:
     enabled: true
-    text: '&#FF5555Minh Chủ không thể rời bang. Hãy chuyển Minh Chủ (&e/clan transfer&#FF5555) hoặc giải tán (&e/clan disband&#FF5555).'
+    text: '&#FF5555Minh Chủ không thể rời bang. Hãy chuyển Minh Chủ (&e/banghoi transfer&#FF5555) hoặc giải tán (&e/banghoi disband&#FF5555).'
   actionbar:
     enabled: false
     text: ''
@@ -1450,7 +1450,7 @@ shop-list-hidden: '&#FF5555(ẩn)'
 friendly-fire-blocked:
   chat:
     enabled: true
-    text: '<click:run_command:/clan settings><hover:show_text:"Mở cài đặt bang hội">&#FF5555Bạn không thể tấn công thành viên cùng bang hội! &7PvP trong bang đang tắt, bật trong &eCài đặt bang hội &7(/clan settings).</hover></click>'
+    text: '<click:run_command:/clan settings><hover:show_text:"Mở cài đặt bang hội">&#FF5555Bạn không thể tấn công thành viên cùng bang hội! &7PvP trong bang đang tắt, bật trong &eCài đặt bang hội &8(&e/banghoi settings&8)</hover></click>'
   actionbar:
     enabled: false
     text: ''
@@ -2083,7 +2083,7 @@ home-deleted:
 home-none:
   chat:
     enabled: true
-    text: '&#FF6B6BBang chưa có home, người có quyền đặt home dùng &e/clan sethome'
+    text: '&#FF6B6BBang chưa có home, người có quyền đặt home dùng &8(&e/banghoi sethome&8)'
   actionbar:
     enabled: false
     text: ''
@@ -2115,7 +2115,7 @@ home-not-own-cube:
 home-invalid:
   chat:
     enabled: true
-    text: '&#FF6B6BHome bang không còn nằm trong Cube của bang, hãy đặt lại bằng &e/clan sethome'
+    text: '&#FF6B6BHome bang không còn nằm trong Cube của bang, hãy đặt lại &8(&e/banghoi sethome&8)'
   actionbar:
     enabled: false
     text: ''

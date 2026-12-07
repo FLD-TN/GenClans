@@ -390,7 +390,7 @@ slots:
   material: BLAST_FURNACE
   name: '&f+1 &#FFCC4Dchỗ thành viên'
   confirm-item: '&#FFCC4D+1 chỗ thành viên'
-  poor-message: '&#FF6B6B✘ Bạn không đủ tiền để mua thêm slot'
+  poor-message: '&#FF6B6B✘ Không đủ tiền mua thêm chỗ thành viên: cần &a%price%&#FF6B6B, bạn có &a%balance% &8(&e/sell&8)'
   lore:
     - ''
     - '&fTăng giới hạn thành viên'

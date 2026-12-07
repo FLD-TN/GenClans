@@ -616,7 +616,8 @@ public final class ClanTabs {
                     cfg.str("slots.name", "&f+1 &#FFCC4Dchỗ thành viên"), lore), click -> {
                 if (click != ClickType.LEFT || max) return;
                 if (!afford) {
-                    viewer.sendMessage(Text.color(cfg.str("slots.poor-message", "&#FF6B6B✘ Bạn không đủ tiền")));
+                    viewer.sendMessage(Text.color(Text.fill(cfg.str("slots.poor-message", "&#FF6B6B✘ Bạn không đủ tiền"),
+                            "price", Numbers.money(price), "balance", Numbers.money(balance))));
                     return;
                 }
                 pane.confirm("buy", cfg.str("slots.confirm-item", "&#FFCC4D+1 chỗ thành viên"), Numbers.money(price),
