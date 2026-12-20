@@ -396,6 +396,7 @@ public final class GenClansPlugin extends JavaPlugin {
     /** Loads every YAML file; on failure the previous snapshots stay in use. */
     public boolean loadConfigs() {
         try {
+            com.dex.genclans.config.AllyOpenMigration.run(getDataFolder(), getLogger());
             YamlConfiguration configYaml = YamlFiles.load(this, Settings.FILE);
             Settings newSettings = Settings.from(configYaml);
             com.dex.genclans.config.GenSettings newGen = com.dex.genclans.config.GenSettings.from(configYaml);

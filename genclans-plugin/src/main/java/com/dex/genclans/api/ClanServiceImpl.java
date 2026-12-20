@@ -135,9 +135,9 @@ public final class ClanServiceImpl implements ClanService {
         return alliedPlayers(a, b) ? ClanRelation.ALLY : ClanRelation.NONE;
     }
 
-    /** Both players are in clans that are allies. */
+    /** Both players are in clans that are allies, and alliances count in gameplay ({@code ally.friendly}). */
     private boolean alliedPlayers(UUID a, UUID b) {
-        if (!com.dex.genclans.config.GenSettings.alliesOpen()) return false;
+        if (!com.dex.genclans.config.GenSettings.alliesFriendly()) return false;
         ClanSnapshot ca = index.of(a);
         ClanSnapshot cb = index.of(b);
         return ca != null && cb != null && ca.allies().contains(cb.uuid());
@@ -146,7 +146,8 @@ public final class ClanServiceImpl implements ClanService {
     @Override
     public boolean isAlly(UUID clanA, UUID clanB) {
         if (clanA == null || clanB == null || clanA.equals(clanB)) return false;
-        if (!com.dex.genclans.config.GenSettings.alliesOpen()) return false;
+        // ally.friendly false (owner 20/12/2026): allies fight, raid and play events as outsiders
+        if (!com.dex.genclans.config.GenSettings.alliesFriendly()) return false;
         ClanSnapshot a = index.get(clanA);
         return a != null && a.allies().contains(clanB);
     }

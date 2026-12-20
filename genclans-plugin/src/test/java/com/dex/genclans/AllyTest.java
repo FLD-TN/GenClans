@@ -50,6 +50,17 @@ class AllyTest {
     void tearDown() {
         s.close();
         com.dex.genclans.config.GenSettings.forceAlliesOpen(null);
+        com.dex.genclans.config.GenSettings.forceAlliesFriendly(null);
+    }
+
+    @Test
+    void onlyOneAlly() {
+        s.clan(alice, "ally", "Beta");
+        s.clan(bob, "ally", "accept");
+        create(carl, "Gamma");
+        s.clan(carl, "ally", "Alpha");
+        assertFalse(s.allies.pending(alpha.uuid(), s.manager.of(carl.id).uuid()));
+        assertEquals(1, alpha.allies().size());
     }
 
     private ClanData create(FakePlayer p, String name) {
@@ -71,6 +82,11 @@ class AllyTest {
         assertTrue(alpha.allies().contains(beta.uuid()));
         assertTrue(beta.allies().contains(alpha.uuid()));
         assertTrue(alice.got("Đã liên minh với"));
+        // ally.friendly false (20/12/2026): the alliance is chat + menu only, gameplay sees outsiders
+        assertFalse(s.plugin.service().isAlly(alpha.uuid(), beta.uuid()));
+        assertEquals(ClanRelation.NONE, s.plugin.service().relation(alice.id, bob.id));
+        assertFalse(s.plugin.service().isFriendly(alice.id, bob.id));
+        com.dex.genclans.config.GenSettings.forceAlliesFriendly(true);
         assertTrue(s.plugin.service().isAlly(alpha.uuid(), beta.uuid()));
         assertEquals(ClanRelation.ALLY, s.plugin.service().relation(alice.id, bob.id));
         assertTrue(s.plugin.service().isFriendly(alice.id, bob.id));
@@ -80,6 +96,7 @@ class AllyTest {
 
     @Test
     void closedAlliances() {
+        com.dex.genclans.config.GenSettings.forceAlliesFriendly(true);
         s.clan(alice, "ally", "Beta");
         s.clan(bob, "ally", "accept");
         assertTrue(s.plugin.service().isAlly(alpha.uuid(), beta.uuid()));

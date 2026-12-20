@@ -96,14 +96,17 @@ backup:
 # ---------------------------------------------------------------- GenPvP
 # Liên minh giữa các bang hội
 ally:
-  # Tạm đóng liên minh (chủ server 30/11/2026): false = không có lệnh /clan ally, nút / menu đồng minh, chat đồng minh;
-  # liên minh đã có không còn tác dụng (vẫn lưu, bật lại true là có lại)
-  enabled: false
+  # Liên minh (mở lại 20/12/2026). false = không có lệnh /clan ally, nút / menu đồng minh, chat đồng minh;
+  # liên minh đã có vẫn lưu, bật lại true là có lại
+  enabled: true
   # Số đồng minh tối đa của 1 bang
-  max: 5
+  max: 1
   # Lời mời liên minh hết hạn sau (giây)
   request-seconds: 300
-  # true = thành viên 2 bang đồng minh vẫn đánh nhau được
+  # false = đồng minh chỉ có chat + menu đồng minh; 2 bang vẫn đánh nhau, raid nhau, độc lập trong mọi sự kiện
+  # (bom, trụ, buff, bùa, Cứ Điểm...). true = đồng minh được tính như phe mình ở các chỗ đó
+  friendly: false
+  # Chỉ dùng khi friendly: true. true = thành viên 2 bang đồng minh vẫn đánh nhau được
   pvp: false
   # Chat đồng minh: /clan ally chan bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
   chat-format: '&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'

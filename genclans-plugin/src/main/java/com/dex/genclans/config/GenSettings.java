@@ -25,11 +25,31 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
                           String vaultTitle, int homeWarmup, int homeCooldown, boolean homeOwnCube) {
 
     /**
-     * {@code ally.enabled} (owner 30/11/2026: alliances closed for now): false = no ally commands, menus, chat or
+     * {@code ally.enabled} (owner 30/11/2026: closed; reopened 20/12/2026 with max 1 ally, see {@link #alliesFriendly}): false = no ally commands, menus, chat or
      * messages, and alliances already formed count for nothing (kept in the database for when they open again).
      * Static so the API and listeners read it without the settings object.
      */
-    private static volatile boolean alliesOpen = false;
+    private static volatile boolean alliesOpen = true;
+
+    /**
+     * {@code ally.friendly} (owner 20/12/2026: false): false = an alliance is only the ally chat, the ally menu and the
+     * list; allied clans still fight, raid each other and stay apart in every event (bombs, turrets, totems, pets,
+     * outposts...). The API ({@code isAlly}, {@code isFriendly}, {@code relation}) then reports them as outsiders, so
+     * every GenPvP plugin treats them so. true = allies count as friends there (the old behaviour).
+     */
+    private static volatile boolean alliesFriendly = false;
+
+    /** Tests: forces {@link #alliesFriendly()} whatever config.yml says ({@code null} = config.yml). */
+    private static volatile Boolean forcedFriendly;
+
+    public static boolean alliesFriendly() {
+        Boolean f = forcedFriendly;
+        return alliesOpen() && (f != null ? f : alliesFriendly);
+    }
+
+    public static void forceAlliesFriendly(Boolean friendly) {
+        forcedFriendly = friendly;
+    }
 
     /** {@code vault.enabled} (owner 01/12/2026: clan vault closed): false = no /clan kho, no vault button. */
     private static volatile boolean vaultOpen = false;
@@ -51,9 +71,10 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
     }
 
     public static GenSettings from(YamlConfiguration y) {
-        alliesOpen = YamlFiles.bool(y, "ally.enabled", false);
+        alliesOpen = YamlFiles.bool(y, "ally.enabled", true);
+        alliesFriendly = YamlFiles.bool(y, "ally.friendly", false);
         vaultOpen = YamlFiles.bool(y, "vault.enabled", false);
-        int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 5));
+        int max = (int) Math.max(0, YamlFiles.integer(y, "ally.max", 1));
         int request = (int) Math.max(10, YamlFiles.integer(y, "ally.request-seconds", 300));
         boolean pvp = YamlFiles.bool(y, "ally.pvp", false);
         String shortcut = YamlFiles.string(y, "ally.chat-shortcut", "@");

@@ -80,8 +80,9 @@ public final class CombatListener implements Listener {
         ClanData clan = plugin.manager().of(attacker.getUniqueId());
         if (clan == null) return null;
         if (clan.isMember(victim.getUniqueId())) return clan.friendlyFire() ? null : clan;
-        // GenClans: allied clans never hurt each other unless ally.pvp is on
-        if (plugin.genSettings().allyPvp() || !com.dex.genclans.config.GenSettings.alliesOpen()) return null;
+        // allied clans fight each other (owner 20/12/2026, ally.friendly false); with ally.friendly true they only
+        // do when ally.pvp is on
+        if (plugin.genSettings().allyPvp() || !com.dex.genclans.config.GenSettings.alliesFriendly()) return null;
         ClanData other = plugin.manager().of(victim.getUniqueId());
         return other != null && clan.allies().contains(other.uuid()) ? clan : null;
     }

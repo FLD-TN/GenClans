@@ -47,11 +47,16 @@ public interface ClanService {
 
     /**
      * True when {@code b} is an ally of {@code a} for CrazyEnchantments: same player, same clan or allied clans.
-     * Clan members are allies even when the clan has friendly fire on (§10.1).
+     * Clan members are allies even when the clan has friendly fire on (§10.1). Allied clans only count while
+     * {@code ally.friendly} is true.
      */
     boolean isFriendly(UUID a, UUID b);
 
-    /** True when the two clans are allies (liên minh). False for the same clan or a null id. */
+    /**
+     * True when the two clans are allies (liên minh) that count as friends in gameplay. False for the same clan, a null
+     * id, or while {@code ally.friendly} is false (GenPvP 20/12/2026: allies still fight, raid and play events apart;
+     * the alliance itself is {@link Clan#allies()}).
+     */
     boolean isAlly(UUID clanA, UUID clanB);
 
     /** Clans ordered by points (highest first), at most {@code limit}. */
