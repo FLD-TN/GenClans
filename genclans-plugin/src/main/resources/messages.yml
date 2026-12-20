@@ -693,7 +693,7 @@ chat-mode-off:
 spy-on:
   chat:
     enabled: true
-    text: '&#55FF55Đã bật xem chat của mọi bang hội.'
+    text: '&#55FF55Đã bật xem chat của mọi bang hội và chat đồng minh.'
   actionbar:
     enabled: false
     text: ''
@@ -701,7 +701,7 @@ spy-on:
 spy-off:
   chat:
     enabled: true
-    text: '&#FFFFFFĐã tắt xem chat của mọi bang hội.'
+    text: '&#FFFFFFĐã tắt xem chat của mọi bang hội và chat đồng minh.'
   actionbar:
     enabled: false
     text: ''
@@ -1810,7 +1810,7 @@ admin-help:
   - '&e/clanadmin kho give|giveshop <clan|player> <mã|tên> ... | view <mã> &7- Kho'
   - '&e/clanadmin boost start|stop <clan|player> <mã|tên> <loại> ... &7- Boost bang hội'
   - '&e/clanadmin history <mã> &7- Xem lịch sử của một bang'
-  - '&e/clanadmin spy &7- Xem chat mọi bang'
+  - '&e/clanadmin spy &7- Xem chat mọi bang và chat đồng minh'
   - '&e/clanadmin reload'
 
 info:

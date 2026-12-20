@@ -193,7 +193,18 @@ public final class GenActions {
             if (ally != null) to.addAll(Names.online(ally));
         }
         for (Player p : to) p.sendMessage(line);
-        Bukkit.getConsoleSender().sendMessage(line);
+        // staff with /clanadmin spy on (genclans.spy) who are not in the chat see it too, like the clan chat
+        Component spy = ClanChat.format(com.dex.genclans.config.GenSettings.allySpyFormat(), info, sender.getName(),
+                message, clan.name().placeholder());
+        java.util.Set<UUID> reached = new java.util.HashSet<>();
+        for (Player p : to) reached.add(p.getUniqueId());
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!reached.contains(p.getUniqueId()) && plugin.playerSettings().isSpy(p.getUniqueId())
+                    && p.hasPermission("genclans.spy")) {
+                p.sendMessage(spy);
+            }
+        }
+        Bukkit.getConsoleSender().sendMessage(spy);
     }
 
     // ------------------------------------------------------------------ member slots

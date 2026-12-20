@@ -70,7 +70,17 @@ public record GenSettings(int allyMax, int allyRequestSeconds, boolean allyPvp, 
         forcedOpen = open;
     }
 
+    static final String DEFAULT_ALLY_SPY_FORMAT =
+            "&#FF5555Giám sát &7| &#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%";
+    /** {@code ally.spy-format}: the ally chat as staff with {@code /clanadmin spy} on see it (owner 20/12/2026). */
+    private static volatile String allySpyFormat = DEFAULT_ALLY_SPY_FORMAT;
+
+    public static String allySpyFormat() {
+        return allySpyFormat;
+    }
+
     public static GenSettings from(YamlConfiguration y) {
+        allySpyFormat = YamlFiles.string(y, "ally.spy-format", DEFAULT_ALLY_SPY_FORMAT);
         alliesOpen = YamlFiles.bool(y, "ally.enabled", true);
         alliesFriendly = YamlFiles.bool(y, "ally.friendly", false);
         vaultOpen = YamlFiles.bool(y, "vault.enabled", false);

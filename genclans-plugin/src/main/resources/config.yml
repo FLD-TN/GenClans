@@ -111,6 +111,8 @@ ally:
   pvp: false
   # Chat đồng minh: /clan ally chat bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
   chat-format: '&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'
+  # Chat đồng minh mà admin đang bật /clanadmin spy (quyền genclans.spy) nhìn thấy, như chat bang
+  spy-format: '&#FF5555Giám sát &7| &#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'
 
 # Slot thành viên: bang mới có default-max-members (perks.yml) slot.
 # Minh Chủ mua thêm bằng /clan nangcap hoặc nút trong /clan. <số slot>: <giá để lên số slot đó>

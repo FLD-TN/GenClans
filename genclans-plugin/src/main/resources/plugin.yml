@@ -30,7 +30,7 @@ permissions:
     description: Chat bang hội (/cc, phím tắt !)
     default: true
   genclans.spy:
-    description: Xem chat của mọi bang (/clanadmin spy)
+    description: Xem chat của mọi bang và chat đồng minh (/clanadmin spy)
     default: op
   genclans.rename.bypasscooldown:
     description: Đổi tên clan không chờ cooldown

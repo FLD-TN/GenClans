@@ -183,5 +183,14 @@ class AllyTest {
         s.plugin.genActions().allyChat(alice.player, "xin chào");
         assertTrue(bob.got("xin chào"), bob.messages.toString());
         assertFalse(carl.got("xin chào"));
+        // staff with /clanadmin spy on see it with the spy format; spy off or no permission: nothing
+        FakeServer.FakePlayer staff = s.join("Staff", "genclans.spy", "genclans.admin");
+        s.plugin.genActions().allyChat(alice.player, "bí mật");
+        assertFalse(staff.got("bí mật"));
+        s.admin(staff.player, "spy");
+        s.plugin.genActions().allyChat(alice.player, "bí mật 2");
+        assertTrue(staff.got("Giám sát | [Đồng minh]"), staff.messages.toString());
+        assertTrue(staff.got("bí mật 2"));
+        assertFalse(carl.got("bí mật 2"));
     }
 }
