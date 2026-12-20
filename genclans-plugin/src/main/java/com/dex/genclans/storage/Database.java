@@ -148,6 +148,8 @@ public final class Database {
             addColumn(c, "clans", "owned_icons", "TEXT NOT NULL DEFAULT ''");
             addColumn(c, "clans", "minh_huy", "INTEGER NOT NULL DEFAULT 0");
             addColumn(c, "clans", "home", "TEXT NOT NULL DEFAULT ''");
+            // owner 20/12/2026: allies cannot hit each other unless both clans turn it on in /clan settings
+            addColumn(c, "clans", "ally_pvp", "INTEGER NOT NULL DEFAULT 0");
             st.execute("""
                     CREATE TABLE IF NOT EXISTS members (
                         player        TEXT    PRIMARY KEY,
@@ -441,7 +443,7 @@ public final class Database {
             Map<UUID, ClanData> clans = new LinkedHashMap<>();
             try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery(
                     "SELECT uuid, key, name, flag, description, leader, created_at, friendly_fire, points, max_members, "
-                            + "last_rename, icon, owned_icons, minh_huy, home FROM clans ORDER BY created_at")) {
+                            + "last_rename, icon, owned_icons, minh_huy, home, ally_pvp FROM clans ORDER BY created_at")) {
                 while (rs.next()) {
                     UUID uuid = UUID.fromString(rs.getString(1));
                     ClanName name = names.apply(rs.getString(3)).withKey(rs.getString(2));
@@ -455,6 +457,7 @@ public final class Database {
                     }
                     clan.minhHuy(rs.getLong(14));
                     clan.home(rs.getString(15));
+                    clan.allyPvp(rs.getInt(16) != 0);
                     clans.put(uuid, clan);
                 }
             }
@@ -545,6 +548,18 @@ public final class Database {
                 ps.setString(13, r.ownedIcons());
                 ps.setLong(14, r.minhHuy());
                 ps.setString(15, r.home());
+                ps.executeUpdate();
+            }
+            return null;
+        });
+    }
+
+    /** Only the ally PvP switch of {@code /clan settings} (not part of {@link ClanRow}). */
+    public void saveAllyPvp(UUID clan, boolean on) {
+        write("ally pvp of clan " + clan + " = " + on, c -> {
+            try (PreparedStatement ps = c.prepareStatement("UPDATE clans SET ally_pvp = ? WHERE uuid = ?")) {
+                ps.setInt(1, on ? 1 : 0);
+                ps.setString(2, clan.toString());
                 ps.executeUpdate();
             }
             return null;

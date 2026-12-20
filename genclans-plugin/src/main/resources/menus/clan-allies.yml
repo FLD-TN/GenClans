@@ -59,9 +59,10 @@ items:
     material: BOOK
     name: '&#7FDBFFĐồng minh'
     lore:
-      - '&#BFC7D5Đồng minh vẫn đánh nhau và'
-      - '&#BFC7D5raid base nhau được, chỉ'
-      - '&#BFC7D5chat chung bằng &f/clan ally chat'
+      - '&#BFC7D5Đồng minh không đánh nhau'
+      - '&#BFC7D5(bật trong &f/clan settings&#BFC7D5),'
+      - '&#BFC7D5vẫn raid base nhau được.'
+      - '&#BFC7D5Chat chung: &f/clan ally chat'
       - ''
       - '&#FFD166Thông tin:'
       - '&7&l◦&7 Đồng minh: &f%count%&7/&f%max%'

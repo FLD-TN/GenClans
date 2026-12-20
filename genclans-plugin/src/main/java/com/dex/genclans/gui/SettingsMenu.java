@@ -72,6 +72,10 @@ public final class SettingsMenu extends LayoutMenu {
             plugin.actions().toggleFriendlyFire(viewer);
             refresh();
         }, toggle("pvp", "pvp", clan.friendlyFire()));
+        placeStatic('A', click -> {
+            plugin.actions().toggleAllyPvp(viewer);
+            refresh();
+        }, toggle("pvp", "ally_pvp", clan.allyPvp()));
         placeStatic('C', click -> {
             plugin.actions().toggleChatMode(viewer);
             refresh();

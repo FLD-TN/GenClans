@@ -688,6 +688,18 @@ public final class ClanManager {
         return true;
     }
 
+    /** The ally PvP switch (same role permission as clan PvP). */
+    public Outcome setAllyPvp(UUID actor, boolean enabled) {
+        ClanData clan = of(actor);
+        if (clan == null) return Outcome.NOT_IN_CLAN;
+        if (!can(clan, actor, RolePermission.MODIFY_FRIENDLY_FIRE)) return Outcome.NO_PERMISSION;
+        if (clan.allyPvp() == enabled) return Outcome.OK;
+        clan.allyPvp(enabled);
+        db.saveAllyPvp(clan.uuid(), enabled);
+        publish(clan);
+        return Outcome.OK;
+    }
+
     public Outcome setFriendlyFire(UUID actor, boolean enabled) {
         ClanData clan = of(actor);
         if (clan == null) return Outcome.NOT_IN_CLAN;

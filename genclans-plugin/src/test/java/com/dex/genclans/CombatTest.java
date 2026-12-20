@@ -139,6 +139,37 @@ class CombatTest {
     }
 
     @Test
+    void alliesCannotHitEachOtherUntilBothClansAllowIt() {
+        s.clan(a, "ally", "Beta");
+        s.clan(b, "ally", "accept");
+        assertTrue(alpha.allies().contains(beta.uuid()));
+        CombatListener listener = new CombatListener(s.plugin);
+        java.util.function.Supplier<Boolean> hit = () -> {
+            EntityDamageByEntityEvent e = mock(EntityDamageByEntityEvent.class);
+            when(e.getEntity()).thenReturn(b.player);
+            when(e.getDamager()).thenReturn(a.player);
+            final boolean[] cancelled = {false};
+            org.mockito.Mockito.doAnswer(inv -> {
+                cancelled[0] = inv.getArgument(0);
+                return null;
+            }).when(e).setCancelled(org.mockito.ArgumentMatchers.anyBoolean());
+            listener.onDamage(e);
+            return cancelled[0];
+        };
+        assertTrue(hit.get(), "default: allies protected");
+        s.plugin.actions().toggleAllyPvp(a.player);
+        assertTrue(alpha.allyPvp());
+        assertTrue(hit.get(), "only one clan turned it on");
+        s.plugin.actions().toggleAllyPvp(b.player);
+        assertFalse(hit.get(), "both clans on: they fight");
+        s.plugin.actions().toggleAllyPvp(b.player);
+        assertTrue(hit.get());
+        // a Thành Viên cannot switch it
+        s.plugin.actions().toggleAllyPvp(a2.player);
+        assertTrue(alpha.allyPvp());
+    }
+
+    @Test
     void friendlyFireCoversCausedDamageAndHarmfulPotions() {
         PotionEffect poison = mock(PotionEffect.class);
         PotionEffect healing = mock(PotionEffect.class);

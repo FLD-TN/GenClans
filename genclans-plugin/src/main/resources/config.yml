@@ -103,10 +103,11 @@ ally:
   max: 1
   # Lời mời liên minh hết hạn sau (giây)
   request-seconds: 300
-  # false = đồng minh chỉ có chat + menu đồng minh; 2 bang vẫn đánh nhau, raid nhau, độc lập trong mọi sự kiện
+  # false = đồng minh chỉ có chat + menu đồng minh (+ không đánh nhau nếu chưa bật PvP đồng minh); 2 bang vẫn raid nhau, độc lập trong mọi sự kiện
   # (bom, trụ, buff, bùa, Cứ Điểm...). true = đồng minh được tính như phe mình ở các chỗ đó
   friendly: false
-  # Chỉ dùng khi friendly: true. true = thành viên 2 bang đồng minh vẫn đánh nhau được
+  # Không còn dùng (20/12/2026): đánh nhau giữa đồng minh do từng bang bật trong /clan settings (PvP đồng minh),
+  # mặc định tắt, cả 2 bang cùng bật mới đánh nhau được
   pvp: false
   # Chat đồng minh: /clan ally chat bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
   chat-format: '&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'

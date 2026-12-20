@@ -625,6 +625,22 @@ friendly-fire-enabled:
     enabled: false
     text: ''
 
+ally-pvp-enabled:
+  chat:
+    enabled: true
+    text: '&#FFAA00%player% &#FFFFFFđã &cBẬT &#FFFFFFPvP đồng minh (cả 2 bang cùng bật mới đánh nhau được).'
+  actionbar:
+    enabled: false
+    text: ''
+
+ally-pvp-disabled:
+  chat:
+    enabled: true
+    text: '&#FFAA00%player% &#FFFFFFđã &#55FF55TẮT &#FFFFFFPvP đồng minh.'
+  actionbar:
+    enabled: false
+    text: ''
+
 friendly-fire-disabled:
   chat:
     enabled: true
@@ -2052,7 +2068,7 @@ ally-hit-blocked:
     text: ''
   actionbar:
     enabled: true
-    text: '&#FF6B6B&f%player% &#FF6B6Blà đồng minh, không đánh được'
+    text: '&#FF6B6B&f%player% &#FF6B6Blà đồng minh, không đánh được &8(&e/clan settings&8)'
 
 # ---------------------------------------------------------------- home bang hội (/clan sethome, /clan home)
 # Home tự đặt khi bang có Lõi Cube mà chưa có home. %x% %y% %z%

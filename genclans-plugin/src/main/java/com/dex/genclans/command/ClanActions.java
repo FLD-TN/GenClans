@@ -613,6 +613,22 @@ public final class ClanActions {
         return true;
     }
 
+    /** {@code /clan settings} -> PvP đồng minh. */
+    public void toggleAllyPvp(Player p) {
+        ClanData clan = manager().of(p.getUniqueId());
+        if (clan == null) {
+            fail(p, Outcome.NOT_IN_CLAN);
+            return;
+        }
+        boolean enable = !clan.allyPvp();
+        Outcome o = manager().setAllyPvp(p.getUniqueId(), enable);
+        if (o != Outcome.OK) {
+            fail(p, o);
+            return;
+        }
+        toClan(clan, enable ? "ally-pvp-enabled" : "ally-pvp-disabled", "player", p.getName());
+    }
+
     public void toggleFriendlyFire(Player p) {
         ClanData clan = manager().of(p.getUniqueId());
         if (clan == null) {

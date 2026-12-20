@@ -1,5 +1,5 @@
 # GenClans — menus/settings.yml: cài đặt bang hội
-# Layout: R = đổi tên, F = cờ, V = PvP trong bang, C = chat bang, S = âm báo chat, M = âm báo thành viên mới,
+# Layout: R = đổi tên, F = cờ, V = PvP trong bang, A = PvP đồng minh, C = chat bang, S = âm báo chat, M = âm báo thành viên mới,
 # I = icon bang hội, O = các vai trò, Z = Danh Vọng, B = quay lại, L = rời bang, D = giải tán, . = ô trống
 
 # Không sửa dòng này (xem giải thích trong menus/clan-detail.yml)
@@ -9,7 +9,7 @@ title: 'Cài đặt bang hội'
 rows: 3
 
 layout:
-  - 'RF...VCSM'
+  - 'RF..AVCSM'
   - '.........'
   - 'OZ..B..LD'
 
@@ -42,6 +42,16 @@ items:
       - ''
       - '%pvp_enabled%'
       - '%pvp_disabled%'
+  A:
+    material: BLUE_BANNER
+    name: '&#4DA6FFPvP đồng minh'
+    lore:
+      - '&#FFFFFFCho thành viên đánh nhau'
+      - '&#FFFFFFvới bang đồng minh.'
+      - '&#AAAAAACả 2 bang phải cùng bật.'
+      - ''
+      - '%ally_pvp_enabled%'
+      - '%ally_pvp_disabled%'
   C:
     material: BELL
     name: '&#FFFF55Chat bang hội'

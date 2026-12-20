@@ -74,6 +74,8 @@ public final class ClanData {
     private UUID leader;
     private final long createdAt;
     private boolean friendlyFire;
+    /** Members may hit members of allied clans (both clans must have it on); off by default (owner 20/12/2026). */
+    private boolean allyPvp;
     private long points;
     private int maxMembers;
     private long lastRename;
@@ -149,6 +151,14 @@ public final class ClanData {
 
     public void friendlyFire(boolean friendlyFire) {
         this.friendlyFire = friendlyFire;
+    }
+
+    public boolean allyPvp() {
+        return allyPvp;
+    }
+
+    public void allyPvp(boolean allyPvp) {
+        this.allyPvp = allyPvp;
     }
 
     public long points() {

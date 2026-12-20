@@ -196,3 +196,4 @@ home-invalid.chat.text~2: '&#FF6B6BHome bang không còn nằm trong Cube của 
   - '&e/clan list &7/ &etop &7- Danh sách / bảng xếp hạng'
   - '&e/clan disband &7- Giải tán bang hội'
 'ally-chat-mode-on.chat.text': '&#4DA6FFĐã bật chat đồng minh. Gõ &e/clan ally chan &#4DA6FFlần nữa để tắt.'
+ally-hit-blocked.actionbar.text: '&#FF6B6B&f%player% &#FF6B6Blà đồng minh, không đánh được'
