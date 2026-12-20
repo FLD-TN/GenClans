@@ -32,7 +32,7 @@ public final class ChatListener implements Listener {
         UUID id = player.getUniqueId();
         if (plugin.index().of(id) == null) return;
         String text = Text.plain(event.message());
-        // alliance chat mode (/clan ally chan, owner 23/11/2026; no more /ac or '@' for one line)
+        // alliance chat mode (/clan ally chat, owner 23/11/2026; no more /ac or '@' for one line)
         if (plugin.playerSettings().get(id).allyMode() && com.dex.genclans.config.GenSettings.alliesOpen()) {
             if (text.isBlank()) return;
             event.setCancelled(true);

@@ -157,12 +157,12 @@ public final class ClanCommand implements TabExecutor {
         return true;
     }
 
-    static final List<String> ALLY_ACTIONS = List.of("accept", "deny", "remove", "chan");
+    static final List<String> ALLY_ACTIONS = List.of("accept", "deny", "remove", "chat");
 
     /**
      * {@code /clan ally} opens the alliance menu, {@code /clan ally <mã>} sends a request,
      * {@code /clan ally accept|deny [mã]} answers one, {@code /clan ally remove <mã>} ends an alliance,
-     * {@code /clan ally chan} switches the alliance chat mode on / off.
+     * {@code /clan ally chat} (old word chan still works) switches the alliance chat mode on / off.
      */
     private void ally(Player p, String[] args) {
         if (!com.dex.genclans.config.GenSettings.alliesOpen()) {

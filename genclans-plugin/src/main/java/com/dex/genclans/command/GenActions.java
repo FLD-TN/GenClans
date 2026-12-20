@@ -151,7 +151,7 @@ public final class GenActions {
     }
 
     /**
-     * {@code /clan ally chan}: every line typed goes to the alliance chat (the clan and its allies) until it is run
+     * {@code /clan ally chat}: every line typed goes to the alliance chat (the clan and its allies) until it is run
      * again; clan chat mode goes off. Replaces {@code /ac} (owner 23/11/2026).
      */
     public void toggleAllyMode(Player p) {

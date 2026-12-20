@@ -108,7 +108,7 @@ ally:
   friendly: false
   # Chỉ dùng khi friendly: true. true = thành viên 2 bang đồng minh vẫn đánh nhau được
   pvp: false
-  # Chat đồng minh: /clan ally chan bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
+  # Chat đồng minh: /clan ally chat bật / tắt (mọi tin gõ ra đi vào chat đồng minh). %clan% %player% %message%
   chat-format: '&#4DA6FF[Đồng minh] &8[%clan%&8] &#A8D8FF%player%&8: &#DDEEFF%message%'
 
 # Slot thành viên: bang mới có default-max-members (perks.yml) slot.
